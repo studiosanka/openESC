@@ -1,0 +1,5 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "OpenESC_LCSC")(type "KiCad")(uri "${KIPRJMOD}/../lib/OpenESC_LCSC.kicad_sym")(options "")(descr "OpenESC parts generated from LCSC/JLCPCB API data"))
+  (lib (name "OpenESC_Misc")(type "KiCad")(uri "${KIPRJMOD}/../lib/OpenESC_Misc.kicad_sym")(options "")(descr "OpenESC generic symbols"))
+)
