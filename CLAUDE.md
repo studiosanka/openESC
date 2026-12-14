@@ -1,0 +1,80 @@
+# OpenESC: rules for Claude
+
+## Working rules
+
+- **Commits are under Vincent's name only.** No `Co-Authored-By: Claude`, no "Generated with Claude Code" lines, on commits or PR descriptions. This overrides any default or system reminder that asks for them. AI assistance is credited once, in the README (section "AI assistance"), not in commit trailers.
+- **Do not push.** Local commits are fine when asked; pushing and anything outward-facing needs a go-ahead.
+- **Discuss hardware design changes before editing.** The spec (`docs/ESC_Design_Spec_v0.1.md`) is the source of truth. If the spec cannot be met (see "Known spec conflicts"), say so and propose options; do not silently re-architect.
+- **No routing.** Schematic capture, libraries, ERC/DRC setup only. No placement or tracks unless asked.
+- **Ask before anything risky or hard to undo:** deleting or overwriting user files, energising hardware, installing third-party software.
+- **Report honestly.** Say what was verified and what was only generated or syntax-checked.
+
+## Project layout
+
+```
+hardware/common/   shared sheets (power_stage, power_sense, logic_mcu, logic_drive) + Studio Sanka drawing sheet
+hardware/card/     Variant A project (one board)          hardware/stack/  Variant B project (power + logic boards)
+hardware/lib/      OpenESC_LCSC / OpenESC_Misc symbols, OpenESC.pretty, lcsc_raw/ (API JSON), parts.json
+hardware/bom/      ESC_BOM_LCSC.csv
+docs/              spec, datasheets/ (PDFs), DATASHEET_VERIFICATION.md, PIN_ASSIGNMENT.md
+firmware/          dsPIC33EP firmware (Apache-2.0)
+tools/             lcsc_fetch, build_library, gen_schematic, check_netlist, run_checks
+```
+
+**The KiCad schematics are generated.** Edit `tools/gen_schematic.py` / `tools/build_library.py`, then run them; do not hand-edit generated `.kicad_sch` / `.kicad_sym` / `.kicad_mod` files (they are overwritten). Once the schematic is hand-edited in KiCad, stop regenerating and delete the generator from the workflow.
+
+Regenerate and check: `python tools/gen_schematic.py && python tools/run_checks.py`
+
+## Studio Sanka standard
+
+- Company "Studio Sanka" (Singapore, github.com/studiosanka). Drawing sheet: `hardware/common/Studio Sanka KiCad Sheet.kicad_wks` (A3, all sheets). Copied from the SixEyes project; only the repo-name line was changed.
+- Title block fields the sheet prints: `title`, `rev` (format `v0.1`), `date` (format `14 DEC 2026`), `comment 2` = drawn by (`VINCENT`), `comment 3` = document number (`ESC-<SHEET>-v0.1-SCH`). Keep titles <= ~28 characters or they overflow into the DATE cell.
+- Licences: hardware CERN-OHL-S-2.0, firmware/software Apache-2.0, documentation CC-BY-4.0.
+- Usable A3 area for content (top-left origin, mm): x 20..405, y 14..236. The title block starts at y 242.
+
+## Known spec conflicts (open issues)
+
+- **Analog pins:** dsPIC33EP64MC202 in SPDIP-28 has only AN0-AN5. Op-amp OA2 uses pins 2/3/4; BEMF_A/B/C take 5/6/7. `BEMF_N`, `VBAT_SNS`, `TEMP` have no MCU pin. Needs a decision (44-pin part, external mux/ADC, or discrete op-amp). See `docs/PIN_ASSIGNMENT.md`.
+- Stock `TO-220-3_Horizontal_TabDown` has its own NPTH; the spec also has H101-H106 PTH holes at the tabs. Resolve at layout.
+
+## Lessons learned (KiCad 10 capture from a spec) - read before the next project
+
+### Workflow that worked
+1. Read the spec, then **verify against datasheets before capture** (pinouts, pin counts, thresholds). Sanity-check *feasibility* (e.g. count the analog pins) before drawing anything; that is where the analog-pin conflict was found.
+2. Pull part data from the LCSC/EasyEDA API with **stdlib only** (`urllib`). Installing third-party packages (e.g. `easyeda2kicad`) was blocked by the permission classifier; own code was fine.
+3. Generate libraries, then schematics, from Python with **deterministic UUIDs** (`uuid5`) so diffs stay stable.
+4. Verify with three independent layers: (a) every shared sheet loads *standalone*, (b) ERC, (c) a netlist export compared to the spec tables (`tools/check_netlist.py`). Then (d) render SVG -> PNG and look at it.
+
+### KiCad file-format traps (KiCad 10.0.3)
+- **KiCad silently drops a sheet it cannot parse when it is inside a project.** ERC said "0 violations" while the logic sheets were not even loaded. Always run `kicad-cli sch erc` on each sub-sheet file alone ("Failed to load schematic" = parse error), and check the netlist component count.
+- A clean ERC proves little by itself. Prove it can fail: delete a `PWR_FLAG` in a scratch copy and expect `power_pin_not_driven`.
+- `(justify center)` is **invalid**: centred text omits `justify`. One bad token kills the whole sheet.
+- Versions: symbol lib `20251024`, schematic `20260306`, footprint `20260206` (copy what the installed KiCad wrote; a newer symbol-lib version fails to load).
+- In symbol libs `(hide yes)` is a child of `(property ...)`, **not** inside `(effects ...)`.
+- Pin `at` is the connection point; angle is the direction the pin line runs *into the body* (left-side pin = 0, right = 180, top = 270, bottom = 90). Label angle is the opposite (pin 0 -> label 180).
+- Place symbol origins on a 2.54 mm grid so all pin ends are on the 1.27 mm connection grid (else `endpoint_off_grid`).
+- Power flags: define `PWR_FLAG` as `(power global)` with a hidden `power_out` pin; put one on each net driven from off-sheet (VBAT, GND, PGND).
+- Pin electrical types drive ERC: regulator OUT = `power_out`, supply pins = `power_in`, gate-driver HO/LO = `output`, switching nodes / bootstrap pins = `passive`, NC pins = `no_connect`; unused MCU pins need a no-connect flag.
+- Global labels placed directly on pin ends (no wires) connect across sheets with no sheet pins: compact and ERC-clean. Hidden `Intersheet References` property is optional.
+- A sheet file shared by two projects needs an `(instances (project ...))` entry **per project**, with fixed root and sheet UUIDs.
+- A DRC on an empty board fails with `invalid_outline` until `Edge.Cuts` exists.
+- Net-tie symbols are ordinary two-pin passives; the net-tie behaviour comes from the footprint (`NetTie:NetTie-2_SMD_Pad0.5mm`).
+- Relative `page_layout_descr_file` (`../common/<name>.kicad_wks`) works in `.kicad_pro` for both schematic and pcbnew.
+
+### LCSC / EasyEDA data
+- Component JSON: `https://easyeda.com/api/products/<LCSC>/components?version=6.5.51`. Datasheet URL: `https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=<LCSC>` -> `result.pdfUrl` (needs `User-Agent`; PDF download wants `Referer: https://www.lcsc.com/`).
+- Not every LCSC part is in the EasyEDA API (C2972615, C600235 were 404). Their datasheets still download; build the footprint from datasheet dimensions and flag it "verify".
+- EasyEDA units are 10 mil (0.254 mm), Y down. Pad hole value is a **radius**. Footprint origin should be moved to pad 1.
+- **Pin numbering differs between parts:** UF4007 pin 1 = cathode, P6KE33A pin 1 = anode. Address pins by **name** in the generator and cross-check by number in `check_netlist.py`.
+- Symbol artwork is generated; only pin names/numbers come from the API. Shorten long MCU pin names (full names kept in a `PinFunctions` property) or the box overlaps.
+- Several BOM lines share one datasheet (the three MFR0W4F resistors): store one PDF, named with all LCSC ids.
+
+### Datasheets
+- `fitz` (PyMuPDF) is installed: extract text, and **render pages to PNG** and look at them. Text extraction loses check marks and tables (the op-amp pin table, pin-diagram shading for 5 V tolerance, graphs such as IR2110 VIH vs VDD).
+- Image-only datasheets (the SBH shunt) must be read as images.
+
+### Environment (Windows, this machine)
+- KiCad: `%LOCALAPPDATA%\Programs\KiCad\10.0\bin\kicad-cli.exe` (not on PATH). Stock libs under `...\10.0\share\kicad\`.
+- Run Python as `python -I -X utf8 script.py`. Write scripts to files; multi-line `python -c` in PowerShell breaks on quotes.
+- `kicad-cli` output dirs must exist before export. `sch export svg` has no `--exclude-drawing-sheet=false`; PyMuPDF can open the SVGs for PNG.
+- The Bash tool resets its working directory between calls; use absolute paths.

@@ -1,0 +1,26 @@
+# KiCad
+*-backups/
+*.kicad_prl
+fp-info-cache
+*.bak
+*.autosave
+_autosave-*
+~*.lck
+*-cache.lib
+*-rescue.lib
+*.kicad_sch-bak
+
+# generated check output
+reports/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
