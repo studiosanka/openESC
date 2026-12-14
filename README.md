@@ -1,0 +1,107 @@
+# OpenESC
+
+**An open-source, through-hole BLDC electronic speed controller: 3S-6S LiPo, 30 A continuous, sensorless, bidirectional.**
+
+A [Studio Sanka](https://studio-sanka.vercel.app/) project. Designed to be built and repaired at home: every part is through-hole and available from LCSC/JLCPCB.
+
+> **Work in progress.** Schematic capture is done and passes ERC and the spec cross-check. There is **no PCB layout yet** and **no firmware yet**. Nothing has been built or tested. There is an open hardware issue (analog pins, below) that needs a decision before layout.
+
+## Two board variants
+
+One schematic, two projects. Net names are identical.
+
+| | Variant A: Card | Variant B: Stack |
+|---|---|---|
+| Project | [`hardware/card/`](hardware/card) | [`hardware/stack/`](hardware/stack) |
+| Construction | One flat board, power and logic side by side | Power board + logic board joined by 2.54 mm headers (J101/J102/J201/J202) |
+| Target size | ~60 x 110 mm | 60 x 60 mm per board (panel ~60 x 125 mm) |
+| Use | Thinnest, many ESCs on a shared cold plate | Field repair: swap the power board |
+
+Both share the same sheets in [`hardware/common/`](hardware/common) (power stage, power sense, logic MCU, logic gate drive and supplies). Only the interface sheet differs.
+
+## Key specs (target)
+
+| | |
+|---|---|
+| Input | 3S-6S LiPo (4S-6S recommended), 28 V absolute max |
+| Current | 30 A continuous with an aluminium plate, 40 A burst for 5 s |
+| MCU | dsPIC33EP64MC202-E/SP (SPDIP-28), 70 MIPS |
+| Gate drive | 3 x IR2110, 6 x IRFB3206PBF |
+| Control input | RC PWM 1000-2000 µs, DShot300/600 |
+| Sensing | Low-side 1 mΩ shunt + on-chip op-amp, back-EMF dividers |
+
+Full detail: [`docs/ESC_Design_Spec_v0.1.md`](docs/ESC_Design_Spec_v0.1.md).
+
+## Status
+
+| Item | State |
+|---|---|
+| Schematic (both variants) | Done. ERC: 0 violations. Spec cross-check: pass |
+| Custom library from LCSC/JLCPCB API | Done (15 BOM parts + generic symbols). 2 footprints built from datasheets, **verify** |
+| Datasheet verification | Done for the critical parts: [`docs/DATASHEET_VERIFICATION.md`](docs/DATASHEET_VERIFICATION.md) |
+| PCB layout, routing | **Not started.** Boards have 4 layers, outline placeholder and DRC rules only |
+| Thermal simulation | Not started |
+| Firmware | **Not started.** Plan in [`firmware/`](firmware) |
+| Hardware built / tested | No |
+
+### Open issue: analog pins
+
+The 28-pin MCU has only six analog inputs. After the op-amp (3 pins) and the three back-EMF inputs, there is **no pin for battery voltage, temperature or the virtual neutral**. A decision is needed (external op-amp frees the pins; an analog mux also works). See [`docs/PIN_ASSIGNMENT.md`](docs/PIN_ASSIGNMENT.md).
+
+### Open issue: current-sense offset
+
+The on-chip op-amp offset is ±30 mV max, equal to the 30 mV full-scale shunt signal. Firmware must calibrate zero current at start-up.
+
+## Repository map
+
+```
+hardware/
+  card/      KiCad project, Variant A
+  stack/     KiCad project, Variant B
+  common/    shared schematic sheets + Studio Sanka drawing sheet
+  lib/       OpenESC_LCSC and OpenESC_Misc symbols, OpenESC.pretty footprints, raw LCSC data
+  bom/       ESC_BOM_LCSC.csv
+docs/        design spec, datasheets (PDFs), verification notes, pin assignment
+firmware/    dsPIC firmware (plan only)
+tools/       library builder, schematic generator, ERC/DRC runner
+```
+
+## Open the design
+
+Open `hardware/card/openesc-card.kicad_pro` or `hardware/stack/openesc-stack.kicad_pro` in **KiCad 10**. The schematic is generated from the spec by `tools/gen_schematic.py`; see [`CLAUDE.md`](CLAUDE.md) for the workflow and the lessons learned.
+
+## ERC and DRC
+
+```
+python tools/run_checks.py            # both variants; reports in reports/
+python tools/run_checks.py card       # one variant
+python tools/run_checks.py --parity   # also schematic <-> PCB parity (fails until the PCB is populated)
+```
+
+It runs: a load test of every shared sheet, ERC, a netlist cross-check against the spec tables (`tools/check_netlist.py`), and DRC with the project rules (`*.kicad_dru`: 0.5 mm power clearance on outer layers, 0.3 mm inner, via 0.3/0.6 mm, 0.5 mm gate traces, <= 0.25 mm sense traces). Needs `kicad-cli` (KiCad 10); set `KICAD_CLI` if it is not found.
+
+## Rebuild the library from LCSC
+
+```
+python tools/lcsc_fetch.py       # LCSC/EasyEDA API: component data + datasheets for every BOM line
+python tools/build_library.py    # symbols + footprints
+python tools/gen_schematic.py    # schematics + projects
+```
+
+Python 3, standard library only.
+
+## AI assistance
+
+This project was built with AI assistance. The schematic generator, library tooling, check scripts and the first drafts of the notes in `docs/` were written with **Claude** (Anthropic) running in Claude Code, under direction and review by Vincent Santosa. Pin functions and ratings were checked against the datasheets in `docs/datasheets/`, but a human should still review everything before building. Commits carry no AI co-author trailer; credit is given here instead.
+
+## Licences
+
+| Files | Licence |
+|---|---|
+| Hardware design files (`hardware/`) | [CERN-OHL-S-2.0](hardware/LICENSE) |
+| Firmware and software (`firmware/`, `tools/`) | [Apache-2.0](LICENSE) |
+| Documentation (`docs/`) | [CC-BY-4.0](docs/LICENSE) |
+
+The KiCad library in `hardware/lib/` contains symbols and footprints converted from third-party (LCSC/EasyEDA) data. They are not covered by the licences above; see [CONTRIBUTING.md](CONTRIBUTING.md). Datasheets in `docs/datasheets/` belong to their manufacturers.
+
+(c) 2026 Studio Sanka. Singapore. [github.com/studiosanka](https://github.com/studiosanka)
