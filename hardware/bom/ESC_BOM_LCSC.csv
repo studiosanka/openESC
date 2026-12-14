@@ -1,0 +1,16 @@
+Designator,Quantity,Manufacturer Part Number,Manufacturer,Description,Package,LCSC Part Number,Notes
+U1,1,dsPIC33EP64MC202-E/SP,Microchip,"dsPIC33EP 16-bit DSC, 64KB, motor control PWM",SPDIP-28 (300mil),C647284,"Replaces 32KB -I/SP (1000 MOQ). Same pinout, E = extended temp"
+"U2,U3,U4",3,IR2110PBF,Infineon,"High/low side gate driver, 500V, 2A",PDIP-14,C2967,
+"Q1,Q2,Q3,Q4,Q5,Q6",6,IRFB3206PBF,Infineon,"N-MOSFET 60V, ~3mOhm",TO-220AB,C2642,
+U5,1,L7812CV,STMicroelectronics,12V linear regulator 1.5A,TO-220,C105651,Gate drive rail
+U6,1,LD1117V33,STMicroelectronics,3.3V LDO regulator 800mA,TO-220,C283467,MCU rail
+"C1,C2",2,EKY-500ETD471MJ30S,Nippon Chemi-Con,"470uF 50V low-ESR aluminium electrolytic, 105C",Radial D10xL30mm,C2972615,Bulk caps at bridge
+"C3-C15",13,CD1H106KC9IER2F100,Dersonic,"10uF 50V X5R ceramic, radial",Radial P=5.08mm,C2761740,"Half-bridge (3), bootstrap (3), IR2110 VCC (3), regulators (3), dsPIC VCAP (1)"
+"C16-C23",8,C322C104K5R5TA7301,KEMET,"100nF 50V X7R ceramic, radial",Radial P=5.08mm,C600235,"IR2110 VCC (3), dsPIC VDD/AVDD (4), shunt filter (1)"
+"D1-D9",9,UF4007,luJing,"Ultrafast rectifier 1A 1000V",DO-41,C54426167,"Bootstrap (3), gate turn-off (6)"
+D10,1,P6KE33A,RUILON,"TVS 33V unidirectional, 600W",DO-15,C10256,Optional input clamp
+LED1,1,XL-302SURD,XINGLIGHT,"LED 3mm red",THT D=3mm,C2895470,Status
+"R1-R6",6,MFR0W4F100JA50,UNI-ROYAL,"10 Ohm 1/4W 1% metal film",Axial D2.2xL6.5mm,C57437,Gate resistors
+"R7-R21",15,MFR0W4F1002A50,UNI-ROYAL,"10k 1/4W 1% metal film",Axial D2.2xL6.5mm,C57436,"Pulldowns, MCLR, BEMF top, neutral star, batt top, signal pulldown"
+"R22-R28",7,MFR0W4F1001A50,UNI-ROYAL,"1k 1/4W 1% metal film",Axial D2.2xL6.5mm,C57435,"BEMF bottom, batt bottom, signal series, LED, shunt filter"
+RS1,1,SBH-M-R001F,Shenzhen Yezhan Elec.,"1mOhm 3W 1% current shunt, through-hole",THT,C695946,Low-side current sense
