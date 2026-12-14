@@ -46,7 +46,7 @@ Full detail: [`docs/ESC_Design_Spec_v0.1.md`](docs/ESC_Design_Spec_v0.1.md).
 
 ### Open issue: analog pins
 
-The 28-pin MCU has only six analog inputs. After the op-amp (3 pins) and the three back-EMF inputs, there is **no pin for battery voltage, temperature or the virtual neutral**. A decision is needed (external op-amp frees the pins; an analog mux also works). See [`docs/PIN_ASSIGNMENT.md`](docs/PIN_ASSIGNMENT.md).
+The 28-pin MCU has only six analog inputs. After the op-amp (3 pins) and the three back-EMF inputs, there is **no pin for battery voltage, temperature or the virtual neutral**. A decision is needed. Current plan: external op-amp (fits all but `BEMF_N`, with no spare pin); a different DIP MCU with more analog inputs is under consideration. See [`docs/PIN_ASSIGNMENT.md`](docs/PIN_ASSIGNMENT.md).
 
 ### Open issue: current-sense offset
 

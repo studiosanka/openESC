@@ -42,10 +42,17 @@ Options (needs a decision, not made here):
 
 1. **dsPIC33EP64MC204** (44-pin): more analog pins, but TQFP/QFN, not through-hole. Breaks the DIY goal.
 2. **External analog mux** (e.g. CD4051, DIP-16) on one AN pin for `VBAT_SNS`/`TEMP`/`BEMF_N`: slow signals only, one extra THT part.
-3. **Drop the on-chip op-amp** for an external one (e.g. LM358/MCP6002, DIP-8): frees pins 2, 3, 4 for `VBAT_SNS`, `TEMP`, `BEMF_N`. Note the op-amp offset below.
+3. **Drop the on-chip op-amp** for an external one (e.g. MCP6002 or LM358, DIP-8). Frees pins 2, 3, 4, **but the op-amp output still needs one ADC pin**. Net budget on the 6 analog pins: `OA_OUT`, `BEMF_A/B/C`, `VBAT_SNS`, `TEMP` = 6, so it fits with **zero spare** and `BEMF_N` still unassigned (compute the neutral in firmware). Also removes the ±30 mV on-chip op-amp offset, but see the single-supply caveat below.
+4. **Different MCU in a DIP package with more analog pins**, e.g. dsPIC30F4011 (PDIP-40, 9 analog inputs, 6 PWM outputs with hardware dead time, no on-chip op-amp so it needs the external op-amp too). See the discussion in the project notes; not yet decided.
 
-Recommendation: option 3 or option 2. Option 3 also removes the ±30 mV on-chip op-amp offset.
+Correction (2026-12-14): an earlier version of this file said option 3 frees pins for all of `VBAT_SNS`, `TEMP` and `BEMF_N`. That was wrong: it forgot the op-amp output pin.
+
+Current decision: **option 3 for now** (external op-amp), MCU choice still open.
 
 ## Current-sense risk: op-amp offset
 
 CM42: op-amp offset ±30 mV max (±5 mV typ). Full scale is 30 mV (30 A x 1 mΩ). With gain 11 the worst-case offset error is ±30 A. Typical (±5 mV) is ±5 A. Firmware must measure the zero-current offset at start-up (drivers off) and subtract it; consider 2 mΩ or higher gain.
+
+### Single-supply caveat for an external op-amp
+
+A 3.3 V single-supply op-amp cannot output below its saturation voltage (a few mV for rail-to-rail types, ~20 mV for LM358). If its input offset is negative, the zero-current output clips at ~0 V and the firmware cannot measure the offset. Use a rail-to-rail input/output part with low offset, or add a small positive bias to the sense node. Choose and verify the part against its datasheet before capture.
