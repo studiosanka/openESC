@@ -167,14 +167,6 @@
       {
         "netclass": "Sense",
         "pattern": "OA_*"
-      },
-      {
-        "netclass": "Sense",
-        "pattern": "VBAT_SNS"
-      },
-      {
-        "netclass": "Sense",
-        "pattern": "TEMP"
       }
     ]
   },
@@ -223,7 +215,7 @@
   ],
   "text_variables": {
     "VARIANT": "Card",
-    "REV": "v0.1"
+    "REV": "v0.2"
   },
   "tuning_profiles": {
     "meta": {

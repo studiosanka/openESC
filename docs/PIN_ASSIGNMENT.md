@@ -1,11 +1,11 @@
 # MCU pin assignment: dsPIC33EP64MC202-E/SP (SPDIP-28)
 
-Pin functions are from the Microchip datasheet pin diagram (DS70000657J, p5). Used by `tools/gen_schematic.py` (`MCU_NETS`).
+Pin functions are from the Microchip datasheet pin diagram (DS70000657J, p5). Used by `tools/gen_schematic.py` (`MCU_NETS`). Decision for spec v0.2: **"option A", minimum parts** (below).
 
 | Pin | Datasheet function | Net | 5 V tol. | Note |
 |---|---|---|---|---|
 | 1 | MCLR | `MCLR` | yes | 10 k pull-up R201, ICSP |
-| 2 | AN0 / OA2OUT / RA0 | `OA_OUT` | no | Op-amp 2 output (ADC reads it internally) |
+| 2 | AN0 / OA2OUT / RA0 | `OA_OUT` | no | Op-amp 2 output (the ADC reads it internally) |
 | 3 | AN1 / C2IN1+ / RA1 | `ISNS_F` | no | Op-amp 2 non-inverting input |
 | 4 | AN2 / C2IN1- / RB0 | `OA_FB` | no | Op-amp 2 inverting input (R204/R205 node) |
 | 5 | AN3 / OA1OUT / RB1 | `BEMF_A` | no | ADC |
@@ -17,42 +17,35 @@ Pin functions are from the Microchip datasheet pin diagram (DS70000657J, p5). Us
 | 11 | FLT32 / RP36 / RB4 | `SIG_MCU` | **yes** | Input capture via PPS (RC PWM / DShot) |
 | 12 | RP20 / RA4 | `TLM` | no | UART TX via PPS |
 | 13, 28 | VDD, AVDD | `+3V3` | | |
-| 14 | PGED2 / RB5 | `PGED` | yes | ICSP data (ICS = PGD2 in config bits) |
+| 14 | PGED2 / RB5 | `PGED` | yes | ICSP data (config bit `ICS = PGD2`) |
 | 15 | PGEC2 / RB6 | `PGEC` | yes | ICSP clock |
-| 16, 17, 18 | RB7, RB8, RB9 | no-connect | | Free |
+| 16, 17, 18 | RB7, RB8, RB9 | no-connect | | Free (digital only) |
 | 20 | VCAP | `VCAP` | | 10 µF ceramic C216 |
 | 21 / 22 | PWM3H / PWM3L (RB10/RB11) | `CH_IN` / `CL_IN` | yes | |
 | 23 / 24 | PWM2H / PWM2L (RB12/RB13) | `BH_IN` / `BL_IN` | yes | |
 | 25 / 26 | PWM1H / PWM1L (RB14/RB15) | `AH_IN` / `AL_IN` | yes | |
 
-## OPEN ISSUE: not enough analog pins
+## Analog budget (why option A)
 
-The 28-pin part has **six analog inputs (AN0-AN5, pins 2-7)**. The op-amp needs three of them (2, 3, 4). The spec asks for six more analog signals; only three fit:
+The 28-pin part has **six analog inputs (AN0-AN5, pins 2-7)**. The on-chip op-amp takes three of them (2, 3, 4); the three back-EMF inputs take the rest (5, 6, 7). The original spec also wanted battery voltage, a virtual neutral and a temperature input, which cannot fit.
 
-| Signal | Status |
-|---|---|
-| `BEMF_A`, `BEMF_B`, `BEMF_C` | Assigned (pins 5, 6, 7) |
-| `BEMF_N` virtual neutral | **No pin.** Firmware can compute the neutral from the three phase samples (4 S&H, simultaneous sampling), so the star network is optional |
-| `VBAT_SNS` | **No pin.** Undervoltage cutoff has no direct measurement |
-| `TEMP` (NTC, optional) | **No pin.** Over-temperature protection unavailable |
+**Option A (chosen, minimum parts):** keep the MCU and the on-chip op-amp, and derive the extras instead of adding parts.
 
-The nets, dividers and header pins still exist in the schematic so the board does not change if one of the fixes below is chosen.
+| Signal | How it is obtained | Removed parts |
+|---|---|---|
+| Battery voltage | Sampled from the divider of the phase driven **high**, during the PWM on-time (phase = VBAT less the FET drop). Not readable with the drivers off or at very low duty: hold the last value | R206, R207 |
+| Virtual neutral | Computed in firmware from the three phase samples (needs simultaneous sampling: 10-bit mode, four S&H) | R119, R120, R121 |
+| FET temperature | Not measured. Use a conservative current-over-time limit | RT101, R211 |
 
-Options (needs a decision, not made here):
+Also removed: test point TP8. J102/J202 pins 8 and 12 (formerly BEMF_N and TEMP) are reserved no-connects so the header pinout does not change. Net: **8 parts fewer, none added**.
 
-1. **dsPIC33EP64MC204** (44-pin): more analog pins, but TQFP/QFN, not through-hole. Breaks the DIY goal.
-2. **External analog mux** (e.g. CD4051, DIP-16) on one AN pin for `VBAT_SNS`/`TEMP`/`BEMF_N`: slow signals only, one extra THT part.
-3. **Drop the on-chip op-amp** for an external one (e.g. MCP6002 or LM358, DIP-8). Frees pins 2, 3, 4, **but the op-amp output still needs one ADC pin**. Net budget on the 6 analog pins: `OA_OUT`, `BEMF_A/B/C`, `VBAT_SNS`, `TEMP` = 6, so it fits with **zero spare** and `BEMF_N` still unassigned (compute the neutral in firmware). Also removes the ±30 mV on-chip op-amp offset, but see the single-supply caveat below.
-4. **Different MCU in a DIP package with more analog pins**, e.g. dsPIC30F4011 (PDIP-40, 9 analog inputs, 6 PWM outputs with hardware dead time, no on-chip op-amp so it needs the external op-amp too). See the discussion in the project notes; not yet decided.
+Options considered and not chosen: an external op-amp (its output still needs an ADC pin, so it fits with zero spare and no BEMF_N), an analog mux, a 44-pin dsPIC (not through-hole), and a different MCU in DIP (e.g. dsPIC30F4011, 9 analog inputs). Any of these can be revisited without changing the power stage; in Variant B only the logic board changes.
 
-Correction (2026-12-14): an earlier version of this file said option 3 frees pins for all of `VBAT_SNS`, `TEMP` and `BEMF_N`. That was wrong: it forgot the op-amp output pin.
+## Consequences to design for
 
-Current decision: **option 3 for now** (external op-amp), MCU choice still open.
-
-## Current-sense risk: op-amp offset
-
-CM42: op-amp offset ±30 mV max (±5 mV typ). Full scale is 30 mV (30 A x 1 mΩ). With gain 11 the worst-case offset error is ±30 A. Typical (±5 mV) is ±5 A. Firmware must measure the zero-current offset at start-up (drivers off) and subtract it; consider 2 mΩ or higher gain.
-
-### Single-supply caveat for an external op-amp
-
-A 3.3 V single-supply op-amp cannot output below its saturation voltage (a few mV for rail-to-rail types, ~20 mV for LM358). If its input offset is negative, the zero-current output clips at ~0 V and the firmware cannot measure the offset. Use a rail-to-rail input/output part with low offset, or add a small positive bias to the sense node. Choose and verify the part against its datasheet before capture.
+1. **Sampling is PWM-synchronous.** Trigger the ADC from the PWM so the high phase is sampled in its on-window. Settling after the switching edge is estimated at 1-2 µs (not measured), which implies a minimum duty of roughly 8% at 20 kHz.
+2. **Undervoltage cutoff works only while driving.** Consider a short test pulse before start, or accept that the start-up check is missing.
+3. **Computed neutral accuracy** depends on divider matching (1% parts: estimated up to a few degrees of commutation timing).
+4. **No over-temperature protection.** Derate the continuous current. The MCU's on-chip temperature measurement (CTMU) is only a weak proxy.
+5. **Op-amp offset (CM42): ±30 mV max, ±5 mV typ**, against a 30 mV full-scale signal (30 A x 1 mΩ). With gain 11 the uncalibrated worst case is ±30 A. Measure the zero-current offset at start-up with the drivers off and subtract it. Check that a negative offset does not clip at the op-amp output; consider a higher gain or a 2 mΩ shunt.
+6. **Overcurrent protection is firmware-only.** Pin 11 (FLT32, the PWM fault input) carries the signal input, and no comparator is free, so there is no hardware trip. Verify firmware latency and FET survival in a locked-rotor test on a current-limited supply.

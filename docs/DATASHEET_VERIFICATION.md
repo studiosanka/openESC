@@ -9,7 +9,7 @@ Checked 2026-12-14 against the PDFs in [`datasheets/`](datasheets/). "Seen" mean
 | dsPIC33EP64MC202 (SPDIP-28) | All 28 pin numbers/functions (p5 pin diagram) | **Match** the spec §4.1 and the LCSC symbol |
 | | 5 V tolerant pins (dark squares, p5) | Pins 1, 11, 14, 15, 17, 18, 21-26. `SIG_MCU` on pin 11 (RB4/RP36, remappable, non-analog) **meets** the spec rule |
 | | ICSP pair | PGED2/PGEC2 = pins 14/15, digital, not shared with analog **ok** |
-| | Analog inputs on 28-pin | **Only six (AN0-AN5)**, p1. Spec needs more. See [PIN_ASSIGNMENT.md](PIN_ASSIGNMENT.md) |
+| | Analog inputs on 28-pin | **Only six (AN0-AN5)**, p1. The original spec needed more; resolved in v0.2, see [PIN_ASSIGNMENT.md](PIN_ASSIGNMENT.md) |
 | | Op-amps on 28-pin | OA1 and OA2 available, OA3 not (p357). Inputs: CxIN1+ non-inverting, CxIN1- inverting, OAxOUT/ANx output (Fig 25-1) |
 | | Op-amp common-mode range | AVSS to AVDD (CM40, p462): a ground-referenced low-side shunt is **ok** |
 | | **Op-amp offset** | **±30 mV max, ±5 mV typ (CM42)**. Full-scale shunt signal is 30 mV. Gain 11 turns max offset into ±330 mV = ±30 A. **Needs zero-current calibration in firmware** and is a risk to the current limit |
@@ -36,10 +36,10 @@ Checked 2026-12-14 against the PDFs in [`datasheets/`](datasheets/). "Seen" mean
 | CD1H106KC9IER2F100 | Lead spacing | 5.08 mm ±0.8 (datasheet) matches the converted footprint |
 | UF4007, XL-302SURD, MFR0W4F resistors | Pin names/numbers from LCSC only; datasheets stored, **not checked** in detail |
 
-## Spec corrections to carry into v0.2
+## Spec corrections found by this review
 
-1. **Analog pin budget** (see PIN_ASSIGNMENT.md): the 28-pin MCU cannot serve BEMF_A/B/C + BEMF_N + VBAT_SNS + TEMP + the op-amp.
-2. **Op-amp offset** ±30 mV is as large as the full-scale signal. Add firmware zero calibration and consider a higher shunt value or gain.
+1. **Analog pin budget:** the 28-pin MCU cannot serve BEMF_A/B/C + BEMF_N + VBAT_SNS + TEMP + the op-amp. **Resolved in spec v0.2** by deriving VBAT and the neutral in firmware and dropping temperature sensing (`PIN_ASSIGNMENT.md`).
+2. **Op-amp offset** ±30 mV is as large as the full-scale signal. **Open:** firmware zero calibration; consider a higher gain or a larger shunt.
 3. Diode and capacitor pin numbering differs per part (UF4007 pin 1 = cathode, P6KE33A pin 1 = anode). Net names, not pin numbers, are the contract.
 
 ## Library provenance

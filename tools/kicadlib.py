@@ -4,8 +4,12 @@ import uuid as _uuid
 FONT = "(effects (font (size 1.27 1.27)))"
 
 
-def uid():
-    return str(_uuid.uuid4())
+_NS = _uuid.UUID("5a11c0de-0e5c-4e5c-9e5c-0000000000b2")
+
+
+def uid(*key):
+    """Deterministic uuid (uuid5) so regenerating libraries gives stable diffs."""
+    return str(_uuid.uuid5(_NS, "/".join(str(k) for k in key)))
 
 
 def q(s):
@@ -121,6 +125,11 @@ class Fp:
         self.attr = attr
         self.items = []
         self.bbox = [1e9, 1e9, -1e9, -1e9]
+        self._n = 0
+
+    def _uid(self):
+        self._n += 1
+        return uid(self.name, self._n)
 
     def _bb(self, x, y, w=0, h=0):
         self.bbox[0] = min(self.bbox[0], x - w / 2)
@@ -141,23 +150,23 @@ class Fp:
         at = "(at %s %s%s)" % (f(x), f(y), (" " + f(rot)) if rot else "")
         extra = " (remove_unused_layers no)" if False else ""
         self.items.append("(pad %s %s %s %s (size %s %s)%s %s%s (uuid %s))"
-                          % (q(num), kind, shape, at, f(w), f(h), d, layers, extra, q(uid())))
+                          % (q(num), kind, shape, at, f(w), f(h), d, layers, extra, q(self._uid())))
 
     def line(self, x1, y1, x2, y2, layer="F.SilkS", width=0.15):
         self.items.append("(fp_line (start %s %s) (end %s %s) (stroke (width %s) (type solid)) (layer %s) (uuid %s))"
-                          % (f(x1), f(y1), f(x2), f(y2), f(width), q(layer), q(uid())))
+                          % (f(x1), f(y1), f(x2), f(y2), f(width), q(layer), q(self._uid())))
         if layer in ("F.SilkS", "F.Fab"):
             self._bb(x1, y1)
             self._bb(x2, y2)
 
     def circle(self, x, y, r, layer="F.SilkS", width=0.15, fill="none"):
         self.items.append("(fp_circle (center %s %s) (end %s %s) (stroke (width %s) (type solid)) (fill %s) (layer %s) (uuid %s))"
-                          % (f(x), f(y), f(x + r), f(y), f(width), fill, q(layer), q(uid())))
+                          % (f(x), f(y), f(x + r), f(y), f(width), fill, q(layer), q(self._uid())))
         self._bb(x, y, 2 * r, 2 * r)
 
     def text(self, s, x, y, layer="F.SilkS", hide=False):
         self.items.append("(fp_text user %s (at %s %s) (layer %s) (effects (font (size 1 1) (thickness 0.15))) (uuid %s))"
-                          % (q(s), f(x), f(y), q(layer), q(uid())))
+                          % (q(s), f(x), f(y), q(layer), q(self._uid())))
 
     def render(self, tstamps=True):
         x1, y1, x2, y2 = self.bbox
@@ -176,7 +185,7 @@ class Fp:
         for it in self.items:
             L.append("\t" + it)
         L.append("\t(fp_rect (start %s %s) (end %s %s) (stroke (width 0.05) (type solid)) (fill none) (layer \"F.CrtYd\") (uuid %s))"
-                 % (f(x1 - m), f(y1 - m), f(x2 + m), f(y2 + m), q(uid())))
+                 % (f(x1 - m), f(y1 - m), f(x2 + m), f(y2 + m), q(self._uid())))
         L.append("\t(embedded_fonts no)")
         L.append(")")
         return "\n".join(L) + "\n"

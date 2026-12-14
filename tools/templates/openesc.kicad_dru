@@ -1,5 +1,5 @@
 (version 1)
-# OpenESC custom DRC rules - from docs/ESC_Design_Spec_v0.1.md section 6.1 / 6.4
+# OpenESC custom DRC rules - from docs/ESC_Design_Spec.md section 6.1 / 6.4
 # KiCad evaluates rules last-to-first; the first match wins, so the most specific rules are at the bottom.
 
 (rule "Power islands: >=0.5 mm on outer layers"

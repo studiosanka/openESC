@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cross-check an exported KiCad netlist against the spec tables (docs/ESC_Design_Spec_v0.1.md).
+"""Cross-check an exported KiCad netlist against the spec tables (docs/ESC_Design_Spec.md).
 
     kicad-cli sch export netlist --format kicadsexpr -o out.net openesc-card.kicad_sch
     python tools/check_netlist.py out.net
@@ -76,9 +76,6 @@ def main(path):
         expect("R%d" % rt, 2, "BEMF_" + ph)
         expect("R%d" % rb, 1, "BEMF_" + ph)
         expect("R%d" % rb, 2, "GND")
-    for k, ph in enumerate("ABC"):
-        expect("R%d" % (119 + k), 1, "BEMF_" + ph)
-        expect("R%d" % (119 + k), 2, "BEMF_N")
     # 4.1 MCU
     mcu = {1: "MCLR", 8: "GND", 13: "+3V3", 19: "GND", 20: "VCAP", 27: "GND", 28: "+3V3",
            25: "AH_IN", 26: "AL_IN", 23: "BH_IN", 24: "BL_IN", 21: "CH_IN", 22: "CL_IN",
@@ -110,8 +107,7 @@ def main(path):
     expect("C216", 1, "VCAP")
     # 4.5
     pairs = {"R203": ("ISENSE_P", "ISNS_F"), "C219": ("ISNS_F", "ISENSE_N"), "R204": ("OA_OUT", "OA_FB"),
-             "R205": ("OA_FB", "ISENSE_N"), "R206": ("VBAT", "VBAT_SNS"), "R207": ("VBAT_SNS", "GND"),
-             "R211": ("+3V3", "TEMP"), "R208": ("SIG_IN", "SIG_MCU"), "R209": ("SIG_MCU", "GND"),
+             "R205": ("OA_FB", "ISENSE_N"), "R208": ("SIG_IN", "SIG_MCU"), "R209": ("SIG_MCU", "GND"),
              "R210": ("LED_DRV", "LED_A"), "R201": ("MCLR", "+3V3")}
     for r, (a, b) in pairs.items():
         expect(r, 1, a)
@@ -124,10 +120,22 @@ def main(path):
     # Variant B headers (only if present)
     if "J101" in comps:
         gate = ["GND", "LO_A", "PHASE_A", "HO_A", "GND", "LO_B", "PHASE_B", "HO_B", "GND", "LO_C", "PHASE_C", "HO_C"]
-        sense = ["VBAT", "VBAT", "GND", "GND", "BEMF_A", "BEMF_B", "BEMF_C", "BEMF_N", "GND", "ISENSE_P", "ISENSE_N", "TEMP"]
+        sense = ["VBAT", "VBAT", "GND", "GND", "BEMF_A", "BEMF_B", "BEMF_C", None, "GND", "ISENSE_P", "ISENSE_N", None]
         for j, lst in (("J101", gate), ("J201", gate), ("J102", sense), ("J202", sense)):
             for i, n in enumerate(lst):
-                expect(j, i + 1, n)
+                if n is None:  # reserved pin: must be unconnected
+                    got = pin2net.get((j, str(i + 1)))
+                    if got is not None and not got.lstrip("/").startswith("unconnected"):
+                        bad.append("%s.%d should be unconnected, is on %s" % (j, i + 1, got))
+                else:
+                    expect(j, i + 1, n)
+    # removed in spec v0.2 (option A): none of these may exist
+    for gone in ("R119", "R120", "R121", "R206", "R207", "R211", "RT101", "TP8"):
+        if gone in comps:
+            bad.append("%s should have been removed (spec v0.2)" % gone)
+    for gone in ("BEMF_N", "VBAT_SNS", "TEMP"):
+        if gone in nets:
+            bad.append("net %s should not exist (spec v0.2)" % gone)
     # BOM counts (spec section 10)
     cnt = {}
     for r, v in comps.items():

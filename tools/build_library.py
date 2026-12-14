@@ -224,7 +224,7 @@ def misc_symbols():
     out.append(s)
 
     s = Sym("WirePad", ref="P", value="Pad", footprint="OpenESC:WirePad_14AWG_Drill2.2_Pad4.5",
-            desc="Solder wire pad, 1 pin (2.2 mm drill, 4.5 mm pad)")
+            desc="Solder wire pad, 1 pin (2.2 mm drill, 4.5 mm pad)", in_bom=False)
     s.circle(0, 0, 1.27)
     s.pin("passive", "1", "1", -3.81, 0, 0, 2.54)
     out.append(s)
@@ -254,15 +254,6 @@ def misc_symbols():
         for i in range(n):
             s.pin("passive", i + 1, "Pin_%d" % (i + 1), -5.08, y0 - i * 2.54, 0, 3.81)
         out.append(s)
-
-    s = Sym("NTC", ref="RT", value="NTC 10k B3950",
-            footprint="Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm",
-            desc="NTC thermistor 10k B~3950, THT (optional/DNP) - LCSC part TBD", props={"LCSC": "TBD"})
-    s.rect(-1.016, -2.54, 1.016, 2.54, fill="none")
-    s.poly([(-2.54, -2.54), (-2.54, -1.27), (2.54, 1.27)])
-    s.pin("passive", "1", "~", 0, 3.81, 270, 1.27)
-    s.pin("passive", "2", "~", 0, -3.81, 90, 1.27)
-    out.append(s)
 
     s = Sym("PWR_FLAG", ref="#FLG", value="PWR_FLAG", desc="Power flag (marks a net as driven)", power=True,
             in_bom=False, on_board=False)

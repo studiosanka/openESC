@@ -1,7 +1,9 @@
-# Open-Source Through-Hole BLDC ESC — Design Spec v0.1
+# Open-Source Through-Hole BLDC ESC — Design Spec v0.2
 
-Status: draft for schematic capture and layout
+Status: schematic captured, layout not started
 Date: 2026-12-14
+
+**Revision 0.2 (2026-12-14): minimum-parts sensing.** Battery voltage, virtual neutral and FET temperature are no longer measured by dedicated circuits (the 28-pin MCU has only six analog pins). See §12 and `docs/PIN_ASSIGNMENT.md`.
 
 ---
 
@@ -36,8 +38,8 @@ Net names are identical in both variants. Recommended KiCad structure: hierarchi
 | Telemetry | Optional UART TX pad |
 | MCU | dsPIC33EP64MC202-E/SP, 3.3 V, internal FRC + PLL, 70 MIPS |
 | Gate drive | 3 × IR2110, VCC = +12 V (L7812), VDD (logic) = +3V3, bootstrap high side |
-| Sensing | DC bus current (1 mΩ low-side shunt + on-chip op-amp), battery voltage, 3 phases + virtual neutral, optional FET temperature (NTC) |
-| Firmware protections | Overcurrent, undervoltage, stall, signal loss → stop, over-temperature (if NTC fitted) |
+| Sensing | DC bus current (1 mΩ low-side shunt + on-chip op-amp), 3 phase voltages (back-EMF dividers). Battery voltage is read from the high-side phase divider during PWM on-time; the neutral is computed in firmware (v0.2). **No temperature sensor** |
+| Firmware protections | Overcurrent, undervoltage (measured while a phase is driven high), stall, signal loss → stop. No over-temperature sensing in v0.2: use a conservative current-over-time limit |
 | Signal input level | 3.3 V or 5 V logic (input must go to a 5 V-tolerant, non-analog pin) |
 
 ---
@@ -56,12 +58,9 @@ Net names are identical in both variants. Recommended KiCad structure: hierarchi
 | `AH_IN AL_IN BH_IN BL_IN CH_IN CL_IN` | PWM signals, MCU → driver |
 | `DRV_SD` | Driver shutdown, shared by all three drivers (high = outputs off) |
 | `BEMF_A/B/C` | Divided phase voltages |
-| `BEMF_N` | Virtual neutral (star of divided phases) |
 | `ISENSE_P` | Kelvin tap, PGND side of shunt |
 | `ISENSE_N` | Kelvin tap, GND side of shunt |
 | `ISNS_F` | Filtered current sense, into op-amp |
-| `VBAT_SNS` | Divided battery voltage |
-| `TEMP` | NTC sense (optional) |
 | `+12V`, `+3V3` | Regulated rails |
 | `SIG_IN` / `SIG_MCU` | Control input at pad / at MCU pin |
 | `TLM` | Telemetry UART TX |
@@ -121,7 +120,7 @@ The pulldowns live on the power board so the FETs stay off when the logic board 
 
 Bulk caps go to PGND (not GND) so the switching ripple circulates locally and does not pass through the shunt.
 
-### 3.4 Back-EMF dividers and neutral
+### 3.4 Back-EMF dividers
 
 | Ref | Value | Connection |
 |---|---|---|
@@ -131,19 +130,13 @@ Bulk caps go to PGND (not GND) so the switching ripple circulates locally and do
 | R116 | 1 kΩ | BEMF_B – GND |
 | R117 | 10 kΩ | PHASE_C – BEMF_C |
 | R118 | 1 kΩ | BEMF_C – GND |
-| R119 | 10 kΩ | BEMF_A – BEMF_N |
-| R120 | 10 kΩ | BEMF_B – BEMF_N |
-| R121 | 10 kΩ | BEMF_C – BEMF_N |
 
 Scale: 25.2 V → 2.29 V (ratio 1/11). Max measurable 36.3 V.
 
-### 3.5 Temperature (optional, DNP-able)
+v0.2: the R119–R121 neutral star is removed. Firmware computes the neutral from the three phase samples (needs simultaneous sampling: 10-bit mode, four sample-and-holds). Battery voltage is sampled from the divider of whichever phase is driven high during the PWM on-time (phase = VBAT less the FET drop); it cannot be read with the drivers off or at very low duty (hold the last value).
 
-| Ref | Value | Connection |
-|---|---|---|
-| RT101 | 10 kΩ NTC (B≈3950), THT | TEMP – GND. Placed touching/between Q102 and Q104 (centre of the hot zone) |
-
-Pull-up R211 is on the logic board.
+### 3.5 Temperature
+Removed in v0.2 (RT101 and R211 deleted; no spare analog pin). Use a current-over-time limit. The MCU's on-chip temperature measurement is only a weak proxy for FET temperature.
 
 ### 3.6 Pads and holes
 
@@ -167,7 +160,7 @@ J101, J102: 1×12 straight male 2.54 mm headers on the power board top (pinout i
 
 ### 4.1 MCU — U201 dsPIC33EP64MC202-E/SP (SPDIP-28)
 
-Pins I'm confident of are listed with numbers; **every pin number must be checked against the datasheet pin diagram before capture.** Pins marked *assign* need you to pick one from the datasheet.
+All pin numbers were checked against the datasheet pin diagram (`docs/DATASHEET_VERIFICATION.md`). The final assignment, including the former *assign* rows, is in the table below and in `docs/PIN_ASSIGNMENT.md`.
 
 | Pin | Function | Net |
 |---|---|---|
@@ -180,20 +173,17 @@ Pins I'm confident of are listed with numbers; **every pin number must be checke
 | 25 / 26 | PWM1H / PWM1L | AH_IN / AL_IN |
 | 23 / 24 | PWM2H / PWM2L | BH_IN / BL_IN |
 | 21 / 22 | PWM3H / PWM3L | CH_IN / CL_IN |
-| assign | ANx | BEMF_A |
-| assign | ANx | BEMF_B |
-| assign | ANx | BEMF_C |
-| assign | ANx (or comparator ref input) | BEMF_N |
-| assign | OAxIN+ | ISNS_F |
-| assign | OAxIN− | OA_FB (R204/R205 node) |
-| assign | OAxOUT (also routed to ADC internally) | OA_OUT |
-| assign | ANx | VBAT_SNS |
-| assign | ANx | TEMP |
-| assign | RPx, **5 V tolerant, non-analog** (input capture via PPS) | SIG_MCU |
-| assign | RPx (UART TX via PPS) | TLM |
-| assign | GPIO | DRV_SD |
-| assign | GPIO | LED_DRV |
-| assign | PGECx / PGEDx (one matched pair, not shared with analog inputs above) | PGEC / PGED |
+| 5 / 6 / 7 | AN3 / AN4 / AN5 | BEMF_A / BEMF_B / BEMF_C |
+| 3 | OA2IN+ (C2IN1+, AN1) | ISNS_F |
+| 4 | OA2IN− (C2IN1−, AN2) | OA_FB (R204/R205 node) |
+| 2 | OA2OUT (AN0, also routed to ADC internally) | OA_OUT |
+| 11 | RP36 / RB4, **5 V tolerant, non-analog** (input capture via PPS) | SIG_MCU |
+| 12 | RP20 / RA4 (UART TX via PPS) | TLM |
+| 9 | RA2 (GPIO) | DRV_SD |
+| 10 | RA3 (GPIO) | LED_DRV |
+| 14 / 15 | PGED2 / PGEC2 (digital pair, not shared with analog inputs) | PGED / PGEC |
+
+All six analog pins (AN0–AN5) are used. Pins 16–18 are free (digital only).
 
 Unused OSC1/OSC2: no crystal; available as GPIO.
 
@@ -247,9 +237,6 @@ Pinout (verify against datasheet): 1 LO, 2 COM, 3 VCC, 4 NC, 5 VS, 6 VB, 7 HO, 8
 | C219 | 100 nF | ISNS_F – ISENSE_N | Filter cap referenced to the Kelvin return |
 | R204 | 10 kΩ | OA_OUT – OA_FB | Op-amp feedback |
 | R205 | 1 kΩ | OA_FB – ISENSE_N | Gain = 11 → 30 A × 1 mΩ = 30 mV → 330 mV |
-| R206 | 10 kΩ | VBAT – VBAT_SNS | Battery divider |
-| R207 | 1 kΩ | VBAT_SNS – GND | 25.2 V → 2.29 V |
-| R211 | 10 kΩ | +3V3 – TEMP | NTC pull-up (DNP if RT101 not fitted) |
 | R208 | 1 kΩ | SIG_IN – SIG_MCU | Input series resistor |
 | R209 | 10 kΩ | SIG_MCU – GND | Pulldown: no signal = stop |
 | R210 | 1 kΩ | LED_DRV – LED201 anode | |
@@ -294,11 +281,11 @@ On the power board, route each `PHASE_x` header pin from the **high-side source 
 | Pin | Net | Pin | Net |
 |---|---|---|---|
 | 1 | VBAT | 7 | BEMF_C |
-| 2 | VBAT | 8 | BEMF_N |
+| 2 | VBAT | 8 | reserved (NC) |
 | 3 | GND | 9 | GND |
 | 4 | GND | 10 | ISENSE_P |
 | 5 | BEMF_A | 11 | ISENSE_N |
-| 6 | BEMF_B | 12 | TEMP |
+| 6 | BEMF_B | 12 | reserved (NC) |
 
 Logic board draws < 100 mA from VBAT; two pins are plenty. **No high current crosses the headers.**
 
@@ -344,7 +331,7 @@ In a typical 4-layer stackup, L1–L2 and L3–L4 are tightly coupled (thin prep
 ```
 
 - C103/C104/C105: one per column, placed to bridge that column's VBAT tab area and its low-side source/PGND with the shortest possible loop.
-- BEMF dividers R113–R121: at the column edges nearest the header (B) or logic section (A). Top resistor near the phase island, divided node toward the logic side.
+- BEMF dividers R113–R118: at the column edges nearest the header (B) or logic section (A). Top resistor near the phase island, divided node toward the logic side.
 - RS101 between the PGND strip and the battery-negative pad; Kelvin traces from its inner pad edges, routed as a tight pair.
 
 **Logic section / board (60 × 60 mm in B; ~60 × 50 in A):**
@@ -364,7 +351,7 @@ In a typical 4-layer stackup, L1–L2 and L3–L4 are tightly coupled (thin prep
 8. **Snap line (Variant B).** No copper within 1 mm of the break; inner planes pulled back 1 mm. 3 mouse-bite tabs, each 5 mm wide, 5 × 0.5 mm NPTH holes at 0.8 mm pitch, inset into the board edge. No traces cross the break.
 
 ### 6.5 Test points (THT loop or 1 mm pads)
-TP1 +12V, TP2 +3V3, TP3 GND (hook), TP4–TP6 PHASE_A/B/C (power section, on L1 near motor pads), TP7 ISNS_F, TP8 BEMF_N, TP9 DRV_SD.
+TP1 +12V, TP2 +3V3, TP3 GND (hook), TP4–TP6 PHASE_A/B/C (power section, on L1 near motor pads), TP7 ISNS_F, TP9 DRV_SD (TP8 BEMF_N removed in v0.2; number not reused).
 
 ### 6.6 Silkscreen
 Project name + version + variant letter, "3S–6S / 30 A", large BAT+ / BAT− / A / B / C, pin-1 marks on all headers, ICSP pin 1, mating orientation arrow (B), "DO NOT power without logic board" warning (B power board), designators on all parts.
@@ -456,11 +443,10 @@ Per ESC:
 | Item | Current CSV | This spec | Change |
 |---|---|---|---|
 | 100 nF | 8 | 9 (C207–C212, C217–C219) | +1 |
-| 10 kΩ | 15 | 17 (R107–R113, R115, R117, R119–R121, R201, R202, R204, R206, R209) + R211 if NTC = 18 | +2 (+3) |
-| 1 kΩ | 7 | 8 (R114, R116, R118, R203, R205, R207, R208, R210) | +1 |
+| 10 kΩ | 15 | 13 (R107–R113, R115, R117, R201, R202, R204, R209) | −2 |
+| 1 kΩ | 7 | 7 (R114, R116, R118, R203, R205, R208, R210) | — |
 | 10 µF | 13 | 13 (C103–C105, C201–C206, C213–C216) | — |
 | UF4007 | 9 | 9 (D101–D106, D201–D203) | — |
-| 10 kΩ NTC THT | — | 1 (RT101, optional) | new |
 | 1×12 male 2.54 header | — | 2 (Variant B) | new |
 | 1×12 female 2.54 header | — | 2 (Variant B) | new |
 | Nylon M3 screws/nuts, 11 mm standoffs, thermal pad sheet, Al plate | — | per build | non-LCSC |
@@ -477,6 +463,10 @@ Per ESC:
 - [ ] Fab stackup: prepreg/core thicknesses, copper weights, cost of 2 oz outer.
 - [ ] Actual mated height of the DuPont headers you buy → standoff length.
 - [ ] Thermal tool results vs. hand calc and thermocouple.
+- [ ] (v0.2) VBAT-from-phase sampling: settling time after the switching edge, minimum duty at which it is valid, accuracy vs a meter.
+- [ ] (v0.2) Op-amp zero-current offset calibration (datasheet offset ±30 mV max vs 30 mV full scale) and negative-offset clipping at the op-amp output.
+- [ ] (v0.2) Computed neutral: accuracy with 1 % dividers, simultaneous sampling in 10-bit mode.
+- [ ] (v0.2) No hardware overcurrent trip: confirm firmware latency and FET survival in a locked-rotor test with a current-limited supply.
 - [ ] C101/C102 lying-flat height vs. stack gap (B).
 
 ---
@@ -486,3 +476,4 @@ Per ESC:
 | Version | Date | Notes |
 |---|---|---|
 | 0.1 | 2026-12-14 | First draft: two variants (Card / Stack), full netlist, layout and thermal guidance |
+| 0.2 | 2026-12-14 | Minimum-parts sensing (option A). Removed R119–R121 (neutral star), R206/R207 (battery divider), R211 and RT101 (NTC), TP8. Removed nets BEMF_N, VBAT_SNS, TEMP. J102/J202 pins 8 and 12 reserved (NC). Pin assignment finalised. Reason: the 28-pin dsPIC has six analog pins, three taken by the op-amp |

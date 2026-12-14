@@ -4,7 +4,7 @@
 
 - **Commits are under Vincent's name only.** No `Co-Authored-By: Claude`, no "Generated with Claude Code" lines, on commits or PR descriptions. This overrides any default or system reminder that asks for them. AI assistance is credited once, in the README (section "AI assistance"), not in commit trailers.
 - **Do not push.** Local commits are fine when asked; pushing and anything outward-facing needs a go-ahead.
-- **Discuss hardware design changes before editing.** The spec (`docs/ESC_Design_Spec_v0.1.md`) is the source of truth. If the spec cannot be met (see "Known spec conflicts"), say so and propose options; do not silently re-architect.
+- **Discuss hardware design changes before editing.** The spec (`docs/ESC_Design_Spec.md`) is the source of truth. If the spec cannot be met (see "Known spec conflicts"), say so and propose options; do not silently re-architect.
 - **No routing.** Schematic capture, libraries, ERC/DRC setup only. No placement or tracks unless asked.
 - **Ask before anything risky or hard to undo:** deleting or overwriting user files, energising hardware, installing third-party software.
 - **Report honestly.** Say what was verified and what was only generated or syntax-checked.
@@ -23,7 +23,7 @@ tools/             lcsc_fetch, build_library, gen_schematic, check_netlist, run_
 
 **The KiCad schematics are generated.** Edit `tools/gen_schematic.py` / `tools/build_library.py`, then run them; do not hand-edit generated `.kicad_sch` / `.kicad_sym` / `.kicad_mod` files (they are overwritten). Once the schematic is hand-edited in KiCad, stop regenerating and delete the generator from the workflow.
 
-Regenerate and check: `python tools/gen_schematic.py && python tools/run_checks.py`
+Regenerate and check: `python tools/gen_schematic.py && python tools/gen_bom.py && python tools/run_checks.py`
 
 ## Studio Sanka standard
 
@@ -32,9 +32,11 @@ Regenerate and check: `python tools/gen_schematic.py && python tools/run_checks.
 - Licences: hardware CERN-OHL-S-2.0, firmware/software Apache-2.0, documentation CC-BY-4.0.
 - Usable A3 area for content (top-left origin, mm): x 20..405, y 14..236. The title block starts at y 242.
 
-## Known spec conflicts (open issues)
+## Design decisions and open risks
 
-- **Analog pins:** dsPIC33EP64MC202 in SPDIP-28 has only AN0-AN5. Op-amp OA2 uses pins 2/3/4; BEMF_A/B/C take 5/6/7. `BEMF_N`, `VBAT_SNS`, `TEMP` have no MCU pin. Needs a decision (44-pin part, external mux/ADC, or discrete op-amp). See `docs/PIN_ASSIGNMENT.md`.
+- **Spec v0.2 (option A, minimum parts):** the 28-pin dsPIC has six analog pins; the op-amp takes three. Battery voltage is read from the high-side phase during PWM on-time, the neutral is computed in firmware, no temperature sensor. Removed R119-R121, R206, R207, R211, RT101, TP8; J102/J202 pins 8 and 12 are reserved. See `docs/PIN_ASSIGNMENT.md`. The user chose this for a DIY board after being told the costs; do not re-open it without a reason.
+- **Op-amp offset** (±30 mV max vs a 30 mV full-scale signal) needs zero-current calibration in firmware.
+- **No hardware overcurrent trip** (pin 11, the PWM fault input, carries the signal input). Firmware-only protection.
 - Stock `TO-220-3_Horizontal_TabDown` has its own NPTH; the spec also has H101-H106 PTH holes at the tabs. Resolve at layout.
 
 ## Lessons learned (KiCad 10 capture from a spec) - read before the next project
@@ -42,7 +44,7 @@ Regenerate and check: `python tools/gen_schematic.py && python tools/run_checks.
 ### Workflow that worked
 1. Read the spec, then **verify against datasheets before capture** (pinouts, pin counts, thresholds). Sanity-check *feasibility* (e.g. count the analog pins) before drawing anything; that is where the analog-pin conflict was found.
 2. Pull part data from the LCSC/EasyEDA API with **stdlib only** (`urllib`). Installing third-party packages (e.g. `easyeda2kicad`) was blocked by the permission classifier; own code was fine.
-3. Generate libraries, then schematics, from Python with **deterministic UUIDs** (`uuid5`) so diffs stay stable.
+3. Generate libraries, then schematics, from Python with **deterministic UUIDs** (`uuid5`) everywhere, footprints included (a random `uuid4` in the footprint writer made every `.kicad_mod` change on each run). Check: run the generator twice and compare hashes.
 4. Verify with three independent layers: (a) every shared sheet loads *standalone*, (b) ERC, (c) a netlist export compared to the spec tables (`tools/check_netlist.py`). Then (d) render SVG -> PNG and look at it.
 
 ### KiCad file-format traps (KiCad 10.0.3)
@@ -59,6 +61,7 @@ Regenerate and check: `python tools/gen_schematic.py && python tools/run_checks.
 - A sheet file shared by two projects needs an `(instances (project ...))` entry **per project**, with fixed root and sheet UUIDs.
 - A DRC on an empty board fails with `invalid_outline` until `Edge.Cuts` exists.
 - Net-tie symbols are ordinary two-pin passives; the net-tie behaviour comes from the footprint (`NetTie:NetTie-2_SMD_Pad0.5mm`).
+- The drawing sheet is a **project** setting, not a schematic one: a shared sheet opened alone gets KiCad's default frame unless a same-named `.kicad_pro` sits beside it (generated stubs in `hardware/common/`). Verify by exporting each sheet standalone and grepping the SVG for the sheet's text.
 - Relative `page_layout_descr_file` (`../common/<name>.kicad_wks`) works in `.kicad_pro` for both schematic and pcbnew.
 
 ### LCSC / EasyEDA data

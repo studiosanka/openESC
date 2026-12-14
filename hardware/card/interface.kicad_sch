@@ -4,7 +4,7 @@
 	(generator_version "1.0")
 	(uuid "8716e35c-cdff-5aa8-80a8-920ee23c34eb")
 	(paper "A3")
-	(title_block (title "OpenESC Interface (Card)") (date "14 DEC 2026") (rev "v0.1") (company "Studio Sanka") (comment 2 "VINCENT") (comment 3 "ESC-IFC-CARD-v0.1-SCH"))
+	(title_block (title "OpenESC Interface (Card)") (date "14 DEC 2026") (rev "v0.2") (company "Studio Sanka") (comment 2 "VINCENT") (comment 3 "ESC-IFC-CARD-v0.2-SCH"))
 	(lib_symbols
 	)
 	(text "VARIANT A (CARD): NO INTERFACE CONNECTORS" (exclude_from_sim no) (at 20 25 0) (effects (font (size 3 3) bold) (justify left bottom)) (uuid "4d9b8916-f54e-5a8b-bcd6-ebd8f41bf5d2"))

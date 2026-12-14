@@ -4,7 +4,7 @@
 
 A [Studio Sanka](https://studio-sanka.vercel.app/) project. Designed to be built and repaired at home: every part is through-hole and available from LCSC/JLCPCB.
 
-> **Work in progress.** Schematic capture is done and passes ERC and the spec cross-check. There is **no PCB layout yet** and **no firmware yet**. Nothing has been built or tested. There is an open hardware issue (analog pins, below) that needs a decision before layout.
+> **Work in progress.** Schematic capture is done and passes ERC and the spec cross-check. There is **no PCB layout yet** and **no firmware yet**. Nothing has been built or tested. The sensing was cut to a minimum-parts design (below); its trade-offs need a bench check before layout is trusted.
 
 ## Two board variants
 
@@ -28,9 +28,9 @@ Both share the same sheets in [`hardware/common/`](hardware/common) (power stage
 | MCU | dsPIC33EP64MC202-E/SP (SPDIP-28), 70 MIPS |
 | Gate drive | 3 x IR2110, 6 x IRFB3206PBF |
 | Control input | RC PWM 1000-2000 µs, DShot300/600 |
-| Sensing | Low-side 1 mΩ shunt + on-chip op-amp, back-EMF dividers |
+| Sensing | Low-side 1 mΩ shunt + on-chip op-amp, three back-EMF dividers. Battery voltage and neutral are derived in firmware; no temperature sensor |
 
-Full detail: [`docs/ESC_Design_Spec_v0.1.md`](docs/ESC_Design_Spec_v0.1.md).
+Full detail: [`docs/ESC_Design_Spec.md`](docs/ESC_Design_Spec.md) (v0.2).
 
 ## Status
 
@@ -44,11 +44,11 @@ Full detail: [`docs/ESC_Design_Spec_v0.1.md`](docs/ESC_Design_Spec_v0.1.md).
 | Firmware | **Not started.** Plan in [`firmware/`](firmware) |
 | Hardware built / tested | No |
 
-### Open issue: analog pins
+### Design decision: minimum-parts sensing (spec v0.2)
 
-The 28-pin MCU has only six analog inputs. After the op-amp (3 pins) and the three back-EMF inputs, there is **no pin for battery voltage, temperature or the virtual neutral**. A decision is needed. Current plan: external op-amp (fits all but `BEMF_N`, with no spare pin); a different DIP MCU with more analog inputs is under consideration. See [`docs/PIN_ASSIGNMENT.md`](docs/PIN_ASSIGNMENT.md).
+The 28-pin MCU has only six analog inputs, three of which the on-chip op-amp uses. Instead of adding parts, v0.2 derives the rest in firmware: battery voltage from the high-side phase divider during PWM on-time, the neutral from the three phase samples, and no temperature sensor. That removed 8 parts and added none. Costs: no battery reading with the drivers off or at very low duty, no over-temperature protection, and **no hardware overcurrent trip** (protection is firmware-only). Details and the alternatives considered: [`docs/PIN_ASSIGNMENT.md`](docs/PIN_ASSIGNMENT.md).
 
-### Open issue: current-sense offset
+### Open risk: current-sense offset
 
 The on-chip op-amp offset is ±30 mV max, equal to the 30 mV full-scale shunt signal. Firmware must calibrate zero current at start-up.
 
@@ -60,7 +60,7 @@ hardware/
   stack/     KiCad project, Variant B
   common/    shared schematic sheets + Studio Sanka drawing sheet
   lib/       OpenESC_LCSC and OpenESC_Misc symbols, OpenESC.pretty footprints, raw LCSC data
-  bom/       ESC_BOM_LCSC.csv
+  bom/       ESC_BOM_LCSC.csv (input), OpenESC_<variant>_BOM_LCSC.csv (generated from the schematic)
 docs/        design spec, datasheets (PDFs), verification notes, pin assignment
 firmware/    dsPIC firmware (plan only)
 tools/       library builder, schematic generator, ERC/DRC runner
