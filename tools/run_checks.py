@@ -20,7 +20,7 @@ HW = ROOT / "hardware"
 OUT = ROOT / "reports"
 NAME = "openesc"
 PRJ = HW / "openesc"
-SHARED = ["power_stage", "power_sense", "logic_mcu", "logic_drive"]
+SHARED = [NAME]
 
 
 def find_cli():
@@ -63,8 +63,8 @@ def summarise(report, label):
 def main():
     OUT.mkdir(exist_ok=True)
     fails = 0
-    # shared sheets must load on their own (KiCad silently drops a sheet it cannot parse inside a project)
-    print("== shared sheets load check")
+    # the sheet must load (KiCad silently drops a sheet it cannot parse when it is inside a hierarchy)
+    print("== schematic load check")
     for s in SHARED:
         rc, out = run("sch", "erc", "--format", "json", "-o", str(OUT / "_load.json"), str(PRJ / (s + ".kicad_sch")))
         ok = "Failed to load" not in out

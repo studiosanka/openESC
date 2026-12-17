@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Generate the OpenESC KiCad project (one design, card and stack builds) from the design spec.
 
-    hardware/openesc/   the project: root, power_stage, power_sense, logic_mcu, logic_drive, interface
-                        (interface = J101/J102/J201/J202, field Build=Stack, not fitted in the card build)
+    hardware/openesc/openesc.kicad_sch   ONE A3 sheet: power stage, DC bus, MCU, gate drivers, supplies, headers
+                                         (headers J101/J102/J201/J202 carry Build=Stack: not fitted in the card build)
 
-All connectivity is expressed with global net labels placed on the pin ends (no wires), so the
-schematic is a netlist-accurate capture of docs/ESC_Design_Spec.md. No PCB routing is done.
-Every sheet is A3 and uses the Studio Sanka drawing sheet (hardware/openesc/Studio Sanka KiCad Sheet.kicad_wks).
+Passives are wired to their ICs where the circuit is local (gate networks, back-EMF dividers, bootstrap, DC bus,
+regulator caps); everything else uses global net labels placed on the pin ends. The schematic is a netlist-accurate
+capture of docs/ESC_Design_Spec.md (tools/check_netlist.py verifies it). No PCB routing is done here.
+Uses the Studio Sanka drawing sheet (hardware/openesc/Studio Sanka KiCad Sheet.kicad_wks).
 
 The generator is deterministic (uuid5), so re-running it produces stable diffs.
 Run:  python tools/gen_schematic.py
@@ -31,22 +32,11 @@ DRAWN = "VINCENT"
 PROJECT = "openesc"
 ROOT_UUID = "0e5c0000-0000-4000-8000-000000000e5c"
 OUTDIR = HW / "openesc"
-# key -> (uuid, sheet name, file, page, document-number code)
-SHEETS = {
-    "power_stage": ("11111111-0000-4000-8000-0000000000a1", "Power stage", "power_stage.kicad_sch", "2", "PWR1"),
-    "power_sense": ("11111111-0000-4000-8000-0000000000a2", "Power sense and pads", "power_sense.kicad_sch", "3", "PWR2"),
-    "logic_mcu": ("22222222-0000-4000-8000-0000000000a1", "Logic MCU and I/O", "logic_mcu.kicad_sch", "4", "LOG1"),
-    "logic_drive": ("22222222-0000-4000-8000-0000000000a2", "Logic gate drive and supplies", "logic_drive.kicad_sch", "5", "LOG2"),
-    "interface": ("33333333-0000-4000-8000-0000000000a3", "Interface", "interface.kicad_sch", "6", "IFC"),
-}
+G = 1.27  # connection grid
 
 
 def U(*key):
     return str(uuid.uuid5(NS, "/".join(str(k) for k in key)))
-
-
-def docno(code):
-    return "ESC-%s-%s-SCH" % (code, REV)
 
 
 LABEL_ANGLE = {0: 180, 180: 0, 270: 90, 90: 270}
@@ -59,16 +49,25 @@ def J(just):
     return "" if just == "center" else " (justify %s)" % just
 
 
+def snap(v):
+    return round(round(v / G) * G, 4)
+
+
 class Sheet:
-    def __init__(self, key, title):
-        self.key, self.title = key, title
+    def __init__(self, title):
+        self.key, self.title = "main", title
         self.body = []
         self.used = {}
         self.refs = {}
+        self.pins = {}      # ref -> {pin number or name: (x, y)}
+        self.segs = []      # wire segments
+        self.pin_ends = []  # every symbol pin end (for junctions)
 
     def _inst(self, ref):
-        return "(instances (project %s (path %s (reference %s) (unit 1))))" % (
-            q(PROJECT), q("/%s/%s" % (ROOT_UUID, SHEETS[self.key][0])), q(ref))
+        return "(instances (project %s (path %s (reference %s) (unit 1))))" % (q(PROJECT), q("/" + ROOT_UUID), q(ref))
+
+    def pin(self, ref, key):
+        return self.pins[ref][key]
 
     def label(self, net, x, y, angle):
         self.body.append(
@@ -84,10 +83,18 @@ class Sheet:
         self.body.append("(text %s (exclude_from_sim no) (at %s %s 0) (effects (font (size %s %s)%s) (justify left bottom)) (uuid %s))"
                          % (q(s), f(x), f(y), f(size), f(size), " bold" if bold else "", q(U(self.key, "txt", s, x, y))))
 
-    def place(self, libsym, ref, value, x, y, nets, fp=None, props=None, dnp=False, big=False):
+    def wire(self, *pts):
+        for a, b in zip(pts, pts[1:]):
+            a, b = (round(a[0], 3), round(a[1], 3)), (round(b[0], 3), round(b[1], 3))
+            assert a[0] == b[0] or a[1] == b[1], "wire must be orthogonal: %s -> %s" % (a, b)
+            if a != b:
+                self.segs.append((a, b))
+
+    def place(self, libsym, ref, value, x, y, nets, fp=None, props=None, dnp=False, rot=0, tleft=False, toff=None):
+        """nets: pin number/name -> net name (global label on the pin end), "NC" (no-connect flag) or None (wired by the caller)."""
         lib, sym = BL.ALL_SYMS[libsym]
         self.used[libsym] = (lib, sym)
-        x, y = round(x / 2.54) * 2.54, round(y / 2.54) * 2.54  # keep pin ends on the 1.27 mm connection grid
+        x, y = snap(x), snap(y)
         assert ref not in self.refs, "duplicate ref " + ref
         self.refs[ref] = x
         pr = {"Reference": ref, "Value": value, "Footprint": fp or sym.footprint, "Datasheet": sym.datasheet,
@@ -95,14 +102,18 @@ class Sheet:
         pr.update(sym.props)
         if props:
             pr.update(props)
-        lines = ["(symbol (lib_id %s) (at %s %s 0) (unit 1) (exclude_from_sim no) (in_bom %s) (on_board %s) (dnp %s) (fields_autoplaced yes) (uuid %s)"
-                 % (q(lib + ":" + libsym), f(x), f(y), "yes" if sym.in_bom else "no", "yes" if sym.on_board else "no",
+        lines = ["(symbol (lib_id %s) (at %s %s %d) (unit 1) (exclude_from_sim no) (in_bom %s) (on_board %s) (dnp %s) (fields_autoplaced yes) (uuid %s)"
+                 % (q(lib + ":" + libsym), f(x), f(y), rot, "yes" if sym.in_bom else "no", "yes" if sym.on_board else "no",
                     "yes" if dnp else "no", q(U(self.key, "sym", ref)))]
         wide = len(sym.pins) > 3 or libsym.startswith("Conn")
         ymax = max([p[4] for p in sym.pins] + [3.81])
         ymin = min([p[4] for p in sym.pins] + [-3.81])
         if wide:
             rx, ry, rj, vx, vy, vj = x, y - ymax - 3.5, "center", x, y - ymin + 3.5, "center"
+        elif toff:
+            rx, ry, rj, vx, vy, vj = x + toff[0], y + toff[1], "left", x + toff[0], y + toff[1] + 2.0, "left"
+        elif tleft:
+            rx, ry, rj, vx, vy, vj = x - 3.0, y - 1.5, "right", x - 3.0, y + 1.5, "right"
         else:
             rx, ry, rj, vx, vy, vj = x + 3.0, y - 1.5, "left", x + 3.0, y + 1.5, "left"
         hide = "(hide yes) " if "#" in ref else ""
@@ -119,218 +130,270 @@ class Sheet:
         self.body.append(" ".join(lines))
         unknown = set(nets) - {p[1] for p in sym.pins} - {p[2] for p in sym.pins}
         assert not unknown, "%s: unknown pins %s" % (ref, unknown)
+        self.pins[ref] = {}
         for typ, num, name, px, py, ang, ln, hidden in sym.pins:
             if typ == "no_connect":
                 continue
-            net = nets.get(num, nets.get(name))
-            if net is None:
+            if rot == 180:
+                px, py, ang = -px, -py, (ang + 180) % 360
+            sx, sy = round(x + px, 3), round(y - py, 3)
+            self.pins[ref][num] = self.pins[ref][name] = (sx, sy)
+            self.pin_ends.append((sx, sy))
+            if num in nets:
+                net = nets[num]
+            elif name in nets:
+                net = nets[name]
+            else:
                 raise SystemExit("%s pin %s (%s) has no net" % (ref, num, name))
-            sx, sy = x + px, y - py
+            if net is None:
+                continue
             if net == "NC":
                 self.noconn(sx, sy)
             else:
                 self.label(net, sx, sy, LABEL_ANGLE[ang])
 
+    def _wires(self):
+        """Split wires at every point that lies on them, drop duplicates, add junctions where 3+ things meet."""
+        segs = set()
+        for a, b in self.segs:
+            segs.add((a, b) if a <= b else (b, a))
+        pts = set(self.pin_ends)
+        for a, b in segs:
+            pts.add(a)
+            pts.add(b)
+        out = set()
+        for a, b in segs:
+            inside = []
+            for p in pts:
+                if p in (a, b):
+                    continue
+                if a[0] == b[0] == p[0] and min(a[1], b[1]) < p[1] < max(a[1], b[1]):
+                    inside.append(p)
+                if a[1] == b[1] == p[1] and min(a[0], b[0]) < p[0] < max(a[0], b[0]):
+                    inside.append(p)
+            chain = sorted([a, b] + inside)
+            for u, v in zip(chain, chain[1:]):
+                out.add((u, v))
+        deg = {}
+        for a, b in out:
+            deg[a] = deg.get(a, 0) + 1
+            deg[b] = deg.get(b, 0) + 1
+        for p in self.pin_ends:
+            if p in deg:
+                deg[p] += 1
+        return sorted(out), sorted(p for p, d in deg.items() if d >= 3)
+
     def render(self):
+        wires, junctions = self._wires()
         out = ["(kicad_sch", "\t(version 20260306)", '\t(generator "openesc_tools")', '\t(generator_version "1.0")',
-               "\t(uuid %s)" % q(U(self.key, "sheet")), '\t(paper "A3")',
+               "\t(uuid %s)" % q(ROOT_UUID), '\t(paper "A3")',
                "\t(title_block (title %s) (date %s) (rev %s) (company \"Studio Sanka\") (comment 2 %s) (comment 3 %s))"
-               % (q(self.title), q(DATE), q(REV), q(DRAWN), q(docno(SHEETS[self.key][4]))), "\t(lib_symbols"]
+               % (q(self.title), q(DATE), q(REV), q(DRAWN), q("ESC-SCH-%s" % REV)), "\t(lib_symbols"]
         for name, (lib, sym) in sorted(self.used.items()):
             out.append("\t\t" + sym.render(prefix=lib + ":", indent="\t\t"))
         out.append("\t)")
         out.extend("\t" + b for b in self.body)
+        for a, b in wires:
+            out.append("\t(wire (pts (xy %s %s) (xy %s %s)) (stroke (width 0) (type default)) (uuid %s))"
+                       % (f(a[0]), f(a[1]), f(b[0]), f(b[1]), q(U(self.key, "wire", a, b))))
+        for p in junctions:
+            out.append("\t(junction (at %s %s) (diameter 0) (color 0 0 0 0) (uuid %s))" % (f(p[0]), f(p[1]), q(U(self.key, "jn", p))))
+        out.append('\t(sheet_instances (path "/" (page "1")))')
         out.append("\t(embedded_fonts no)")
         out.append(")")
         return "\n".join(out) + "\n"
 
 
-# =============================================================================================
-# POWER (spec section 3)
-# =============================================================================================
-def build_power_stage():
-    s = Sheet("power_stage", "OpenESC Power Stage")
-    s.text("POWER STAGE (100-series), spec 3.1-3.3. Nets are global labels; see docs/ESC_Design_Spec.md", 20, 22, 3.0, True)
-    s.text("3.1-3.2  Half-bridges and gate networks", 20, 32, 2.0, True)
-    for i, ph in enumerate("ABC"):
-        x0 = 100 + i * 115
-        hi, lo = 62, 117
-        s.text("Phase " + ph, x0 - 50, 46, 2.0, True)
-        s.place("IRFB3206PBF", "Q%d" % (101 + 2 * i), "IRFB3206PBF", x0, hi, {"G": "G_%sH" % ph, "D": "VBAT", "S": "PHASE_" + ph})
-        s.place("IRFB3206PBF", "Q%d" % (102 + 2 * i), "IRFB3206PBF", x0, lo, {"G": "G_%sL" % ph, "D": "PHASE_" + ph, "S": "PGND"})
-        # gate resistor | turn-off diode (anode = gate side, cathode = driver side) | pulldown (high side: gate->source)
-        s.place("MFR0W4F100JA50", "R%d" % (101 + 2 * i), "10R", x0 - 24, hi, {"1": "HO_" + ph, "2": "G_%sH" % ph})
-        s.place("UF4007", "D%d" % (101 + 2 * i), "UF4007", x0 - 40, hi, {"A": "G_%sH" % ph, "K": "HO_" + ph})
-        s.place("MFR0W4F1002A50", "R%d" % (107 + 2 * i), "10k", x0 - 56, hi, {"1": "G_%sH" % ph, "2": "PHASE_" + ph})
-        s.place("MFR0W4F100JA50", "R%d" % (102 + 2 * i), "10R", x0 - 24, lo, {"1": "LO_" + ph, "2": "G_%sL" % ph})
-        s.place("UF4007", "D%d" % (102 + 2 * i), "UF4007", x0 - 40, lo, {"A": "G_%sL" % ph, "K": "LO_" + ph})
-        s.place("MFR0W4F1002A50", "R%d" % (108 + 2 * i), "10k", x0 - 56, lo, {"1": "G_%sL" % ph, "2": "PGND"})
-    s.text("3.3  DC bus, shunt, protection", 20, 150, 2.0, True)
-    y = 178
-    s.place("EKY-500ETD471MJ30S", "C101", "470uF/50V", 40, y, {"1": "VBAT", "2": "PGND"})
-    s.place("EKY-500ETD471MJ30S", "C102", "470uF/50V", 60, y, {"1": "VBAT", "2": "PGND"})
-    for k, c in enumerate((103, 104, 105)):
-        s.place("CD1H106KC9IER2F100", "C%d" % c, "10uF/50V", 85 + 15 * k, y, {"1": "VBAT", "2": "PGND"})
-    s.place("P6KE33A", "D107", "P6KE33A", 145, y, {"A": "GND", "K": "VBAT"})
-    s.place("SBH-M-R001F", "RS101", "1mR 3W", 200, y, {"1": "PGND", "3": "PGND", "2": "GND", "4": "GND"})
-    s.place("NetTie_2", "NT101", "NetTie", 250, y, {"A": "PGND", "B": "ISENSE_P"})
-    s.place("NetTie_2", "NT102", "NetTie", 290, y, {"A": "GND", "B": "ISENSE_N"})
-    s.text("PGND and GND join only through RS101. Kelvin taps via NT101 / NT102.", 200, 160, 1.5)
-    s.text("Power flags: nets driven from outside the schematic", 20, 200, 1.5)
-    for k, n in enumerate(("VBAT", "GND", "PGND")):
-        s.place("PWR_FLAG", "#FLG10%d" % (k + 1), "PWR_FLAG", 60 + 30 * k, 215, {"1": n})
-    return s
-
-
-def build_power_sense():
-    s = Sheet("power_sense", "OpenESC Power Sense")
-    s.text("POWER SENSE AND PADS (100-series), spec 3.4-3.6", 20, 22, 3.0, True)
-    s.text("3.4  Back-EMF dividers (25.2 V -> 2.29 V, ratio 1/11). Neutral and VBAT are derived in firmware (v0.2)", 20, 36, 2.0, True)
-    y = 62
-    x = 40
-    for ph, (rt, rb) in zip("ABC", ((113, 114), (115, 116), (117, 118))):
-        s.place("MFR0W4F1002A50", "R%d" % rt, "10k", x, y, {"1": "PHASE_" + ph, "2": "BEMF_" + ph})
-        s.place("MFR0W4F1001A50", "R%d" % rb, "1k", x + 14, y, {"1": "BEMF_" + ph, "2": "GND"})
-        x += 32
-    s.text("3.6  Wire pads (14 AWG), test points", 20, 95, 2.0, True)
-    pads = (("P101", "VBAT", "BAT+"), ("P102", "GND", "BAT-"), ("P103", "PHASE_A", "MOT A"), ("P104", "PHASE_B", "MOT B"), ("P105", "PHASE_C", "MOT C"))
-    for k, (r, n, v) in enumerate(pads):
-        s.place("WirePad", r, v, 40 + 35 * k, 120, {"1": n})
-    for k, (r, n) in enumerate((("TP4", "PHASE_A"), ("TP5", "PHASE_B"), ("TP6", "PHASE_C"))):
-        s.place("TestPoint", r, "TP " + n, 240 + 20 * k, 120, {"1": n})
-    s.text("3.6  FET tab bolts (3.2 mm PTH in each tab pad). No board mounting holes (v0.4)", 20, 155, 2.0, True)
-    tab = ["VBAT", "PHASE_A", "VBAT", "PHASE_B", "VBAT", "PHASE_C"]
-    for k in range(6):
-        s.place("MountingHole_Pad", "H%d" % (101 + k), "Tab bolt Q%d (%s)" % (101 + k, tab[k]), 40 + 30 * k, 185, {"1": tab[k]})
-    s.text("NOTE: gen_pcb.py drops the stock TO-220 TabDown footprint NPTH so H101-H106 (PTH, tied to the tab net) replace it.", 20, 215, 1.5)
-    return s
-
-
-# =============================================================================================
-# LOGIC (spec section 4)
-# =============================================================================================
 MCU_NETS = {
-    "1": "MCLR", "2": "OA_OUT", "3": "ISNS_F", "4": "OA_FB", "5": "BEMF_A", "6": "BEMF_B", "7": "BEMF_C",
+    "1": None, "2": "OA_OUT", "3": "ISNS_F", "4": "OA_FB", "5": "BEMF_A", "6": "BEMF_B", "7": "BEMF_C",
     "8": "GND", "9": "DRV_SD", "10": "LED_DRV", "11": "SIG_MCU", "12": "TLM", "13": "+3V3", "14": "PGED",
     "15": "PGEC", "16": "NC", "17": "NC", "18": "NC", "19": "GND", "20": "VCAP", "21": "CH_IN", "22": "CL_IN",
     "23": "BH_IN", "24": "BL_IN", "25": "AH_IN", "26": "AL_IN", "27": "GND", "28": "+3V3",
 }
-
-
-def build_logic_mcu():
-    s = Sheet("logic_mcu", "OpenESC Logic MCU")
-    s.text("LOGIC MCU AND I/O (200-series), spec 4.1, 4.5, 4.6. Pin map: docs/PIN_ASSIGNMENT.md", 20, 22, 3.0, True)
-    s.place("dsPIC33EP64MC202-E_SP", "U201", "dsPIC33EP64MC202-E/SP", 110, 85, MCU_NETS)
-    s.text("ANALOG BUDGET (spec v0.2): the 28-pin part has 6 analog pins. OA2 uses pins 2,3,4; BEMF_A/B/C use 5,6,7.", 20, 145, 1.5, True)
-    s.text("VBAT is read from the high-side phase divider during PWM on-time; neutral is computed in firmware; no temperature sensor.", 20, 150, 1.5)
-    s.text("OA2: IN+ = pin 3 (ISNS_F), IN- = pin 4 (OA_FB), OUT = pin 2 (OA_OUT). Pins 16-18 unused. Pins 9/10 (OSC) used as GPIO.", 20, 155, 1.5)
-    s.text("4.6  Pads, ICSP, test points, mounting", 200, 34, 2.0, True)
-    s.place("WirePad", "P201", "SIG", 230, 55, {"1": "SIG_IN"})
-    s.place("WirePad", "P202", "GND", 265, 55, {"1": "GND"})
-    s.place("WirePad", "P203", "TLM", 300, 55, {"1": "TLM"})
-    s.place("Conn_01x06", "J203", "ICSP (pads)", 365, 70, {"1": "MCLR", "2": "+3V3", "3": "GND", "4": "PGED", "5": "PGEC", "6": "NC"})
-    s.text("J203: 1 MCLR, 2 +3V3, 3 GND, 4 PGED (RB5), 5 PGEC (RB6), 6 NC", 330, 100, 1.5)
-    for k, (r, n) in enumerate((("TP1", "+12V"), ("TP2", "+3V3"), ("TP3", "GND"), ("TP7", "ISNS_F"), ("TP9", "DRV_SD"))):
-        s.place("TestPoint", r, "TP " + n, 215 + 18 * k, 115, {"1": n})
-    s.text("4.5  Sensing and I/O", 20, 175, 2.0, True)
-    y = 200
-    sens = [
-        ("MFR0W4F1001A50", "R203", "1k", {"1": "ISENSE_P", "2": "ISNS_F"}),
-        ("C322C104K5R5TA7301", "C219", "100nF/50V", {"1": "ISNS_F", "2": "ISENSE_N"}),
-        ("MFR0W4F1002A50", "R204", "10k", {"1": "OA_OUT", "2": "OA_FB"}),
-        ("MFR0W4F1001A50", "R205", "1k", {"1": "OA_FB", "2": "ISENSE_N"}),
-        ("MFR0W4F1001A50", "R208", "1k", {"1": "SIG_IN", "2": "SIG_MCU"}),
-        ("MFR0W4F1002A50", "R209", "10k", {"1": "SIG_MCU", "2": "GND"}),
-        ("MFR0W4F1001A50", "R210", "1k", {"1": "LED_DRV", "2": "LED_A"}),
-        ("XL-302SURD", "LED201", "RED 3mm", {"A": "LED_A", "K": "GND"}),
-        ("MFR0W4F1002A50", "R201", "10k", {"1": "MCLR", "2": "+3V3"}),
-    ]
-    for k, (lib, ref, val, nets) in enumerate(sens):
-        s.place(lib, ref, val, 30 + 20 * k, y, nets)
-    return s
-
-
-def build_logic_drive():
-    s = Sheet("logic_drive", "OpenESC Logic Drive")
-    s.text("GATE DRIVE AND SUPPLIES (200-series), spec 4.2-4.4", 20, 22, 3.0, True)
-    s.text("4.2-4.3  IR2110 drivers, bootstrap and decoupling", 20, 34, 2.0, True)
-    for i, ph in enumerate("ABC"):
-        y = 62 + 55 * i
-        s.place("IR2110PBF", "U%d" % (202 + i), "IR2110PBF", 150, y, {
-            "1": "LO_" + ph, "2": "GND", "3": "+12V", "5": "PHASE_" + ph, "6": "VB_" + ph, "7": "HO_" + ph,
-            "9": "+3V3", "10": ph + "H_IN", "11": "DRV_SD", "12": ph + "L_IN", "13": "GND"})
-        bx = 225
-        s.place("UF4007", "D%d" % (201 + i), "UF4007", bx, y, {"A": "+12V", "K": "VB_" + ph})
-        s.place("CD1H106KC9IER2F100", "C%d" % (201 + i), "10uF/50V", bx + 16, y, {"1": "VB_" + ph, "2": "PHASE_" + ph})
-        s.place("CD1H106KC9IER2F100", "C%d" % (204 + i), "10uF/50V", bx + 32, y, {"1": "+12V", "2": "GND"})
-        s.place("C322C104K5R5TA7301", "C%d" % (207 + i), "100nF/50V", bx + 48, y, {"1": "+12V", "2": "GND"})
-        s.place("C322C104K5R5TA7301", "C%d" % (210 + i), "100nF/50V", bx + 64, y, {"1": "+3V3", "2": "GND"})
-    s.place("MFR0W4F1002A50", "R202", "10k", 340, 62, {"1": "DRV_SD", "2": "+3V3"})
-    s.text("R202: drivers disabled until the MCU pulls SD low", 325, 45, 1.5)
-    s.text("4.4  Supplies", 20, 185, 2.0, True)
-    s.place("L7812CV", "U205", "L7812CV", 60, 215, {"IN": "VBAT", "OUT": "+12V", "GND": "GND"})
-    s.place("LD1117V33", "U206", "LD1117V33", 150, 215, {"IN": "+12V", "OUT": "+3V3", "GND": "GND"})
-    s.text("U205 tab = GND.  U206 tab = +3V3 (own island, NOT GND).  Different pinouts.", 20, 195, 1.5)
-    caps = [("C213", "VBAT", "GND", "10uF/50V", "CD1H106KC9IER2F100"), ("C214", "+12V", "GND", "10uF/50V", "CD1H106KC9IER2F100"),
-            ("C215", "+3V3", "GND", "10uF/50V", "CD1H106KC9IER2F100"), ("C216", "VCAP", "GND", "10uF/50V", "CD1H106KC9IER2F100"),
-            ("C217", "+3V3", "GND", "100nF/50V", "C322C104K5R5TA7301"), ("C218", "+3V3", "GND", "100nF/50V", "C322C104K5R5TA7301")]
-    for k, (r, a, b, v, lib) in enumerate(caps):
-        s.place(lib, r, v, 220 + 18 * k, 215, {"1": a, "2": b})
-    return s
-
-
-# =============================================================================================
-# INTERFACE SHEETS (spec section 5)
-# =============================================================================================
 GATE = {1: "GND", 2: "LO_A", 3: "PHASE_A", 4: "HO_A", 5: "GND", 6: "LO_B", 7: "PHASE_B", 8: "HO_B", 9: "GND",
         10: "LO_C", 11: "PHASE_C", 12: "HO_C"}
 SENSE = {1: "VBAT", 2: "VBAT", 3: "GND", 4: "GND", 5: "BEMF_A", 6: "BEMF_B", 7: "BEMF_C", 8: "NC", 9: "GND",
          10: "ISENSE_P", 11: "ISENSE_N", 12: "NC"}
+R10, R10K, R1K = "MFR0W4F100JA50", "MFR0W4F1002A50", "MFR0W4F1001A50"
+C10U, C100N, C470 = "CD1H106KC9IER2F100", "C322C104K5R5TA7301", "EKY-500ETD471MJ30S"
 
 
-def build_interface():
-    s = Sheet("interface", "OpenESC Interface")
-    s.text("STACK-BUILD INTERFACE: 1x12 2.54 mm HEADERS, spec section 5", 20, 25, 3.0, True)
-    s.text("Not fitted in the card build (panel left whole). Fitted in the stack build (panel snapped at the break line). Field Build = Stack.", 20, 36, 1.5)
-    s.text("Mated pairs: J101 <-> J201 (gate), J102 <-> J202 (sense/power). Male on the power half top, female on the logic half bottom. No high current crosses the headers.", 20, 42, 1.5)
-    for k, (ref, val, nets) in enumerate((("J101", "Gate (male, power half)", GATE), ("J201", "Gate (female, logic half)", GATE),
-                                          ("J102", "Sense/Power (male, power half)", SENSE), ("J202", "Sense/Power (female, logic half)", SENSE))):
-        s.place("Conn_01x12", ref, val, 60 + 95 * k, 100, {str(i): n for i, n in nets.items()},
-                fp=("Connector_PinSocket_2.54mm:PinSocket_1x12_P2.54mm_Vertical" if ref in ("J201", "J202") else None),
-                props={"Build": "Stack"})
-    s.text("Each header pad connects only to the nets of its own half; the same nets also cross the snap line as tracks (card build). The snap cuts those tracks.", 20, 138, 1.5)
-    s.text("J102/J202 pins 8 and 12 are reserved (no connect): BEMF_N and TEMP were removed in spec v0.2.", 20, 144, 1.5)
-    s.text("Power side: route PHASE_x header pins from the HIGH-SIDE SOURCE pin of each FET (Kelvin), not the motor pad.", 20, 150, 1.5)
-    s.text("Mark pin 1 on both halves and add an asymmetric feature so the stack cannot be mated rotated 180 degrees.", 20, 156, 1.5)
+def build_main():
+    s = Sheet("OpenESC")
+    P, T = s.place, s.text
+    T("OPENESC  3S-6S / 30 A THROUGH-HOLE BLDC ESC  -  ONE DESIGN, TWO BUILDS (CARD / STACK)", 24, 20, 3.0, True)
+
+    # ================================================================== POWER STAGE (spec 3.1, 3.2, 3.4, 3.6)
+    T("3.1-3.2  Half-bridges, gate networks, back-EMF dividers (1/11)", 24, 28, 1.8, True)
+    for i, ph in enumerate("ABC"):
+        xc = 66.0 + 74.0 * i
+        yh, yl = 45.72, 66.04
+        qh, ql = "Q%d" % (101 + 2 * i), "Q%d" % (102 + 2 * i)
+        P("IRFB3206PBF", qh, "IRFB3206PBF", xc, yh, {"G": None, "D": "VBAT", "S": None})
+        P("IRFB3206PBF", ql, "IRFB3206PBF", xc, yl, {"G": None, "D": None, "S": "PGND"})
+        sx, shy = s.pin(qh, "S")
+        _, dly = s.pin(ql, "D")
+        s.wire((sx, shy), (sx, dly))                     # PHASE node: hi source -> lo drain
+        s.label("PHASE_" + ph, sx, shy + 5.08, 180)
+        yj = shy + 2.54
+        xb = sx + 10.16
+        P(R10K, "R%d" % (113 + 2 * i), "10k", xb, yj + 3.81, {"1": None, "2": None}, tleft=True)
+        P(R1K, "R%d" % (114 + 2 * i), "1k", xb, yj + 11.43, {"1": None, "2": "GND"}, tleft=True)
+        s.wire((sx, yj), (xb, yj))
+        s.label("BEMF_" + ph, xb, yj + 7.62, 0)
+        P("TestPoint", "TP%d" % (4 + i), "TP", sx + 5.08, yj - 1.27, {"1": None}, toff=(2.5, -3.0))
+        for hi in (True, False):
+            q_ = qh if hi else ql
+            gx, gy = s.pin(q_, "G")
+            rg, dd, rp = (101 + 2 * i, 101 + 2 * i, 107 + 2 * i) if hi else (102 + 2 * i, 102 + 2 * i, 108 + 2 * i)
+            xr, xd, xp = gx - 7.62, gx - 20.32, gx - 33.02
+            P(R10, "R%d" % rg, "10R", xr, gy - 3.81, {"1": None, "2": None})
+            P("UF4007", "D%d" % dd, "UF4007", xd, gy - 3.81, {"A": None, "K": None}, rot=180)
+            P(R10K, "R%d" % rp, "10k", xp, gy - 3.81, {"1": None, "2": ("PHASE_" + ph) if hi else "PGND"}, rot=180)
+            s.wire((xp, gy), (gx, gy))                   # gate rail: Rpd, D anode, Rg, FET gate
+            ytop = gy - 7.62
+            s.wire((xd, ytop), (xr, ytop))               # driver rail: D cathode, Rg
+            xm = gx - 13.97
+            s.wire((xm, ytop), (xm, ytop - 3.81))
+            s.label(("HO_" if hi else "LO_") + ph, xm, ytop - 3.81, 90)
+            s.label("G_%s%s" % (ph, "H" if hi else "L"), xp, gy, 180)
+        P("WirePad", "P%d" % (103 + i), "MOT " + ph, xc + 10.16, 86.36, {"1": "PHASE_" + ph})
+        for k, (rr, net) in enumerate(((101 + 2 * i, "VBAT"), (102 + 2 * i, "PHASE_" + ph))):
+            P("MountingHole_Pad", "H%d" % rr, "tab Q%d" % rr, xc - 22.86 + 25.4 * k, 99.06, {"1": net})
+    T("3.6  Motor pads, FET tab bolts (3.2 mm PTH tied to the tab net)", 24, 80, 1.8, True)
+
+    # ================================================================== DC BUS, SHUNT, PROTECTION (spec 3.3)
+    T("3.3  DC bus, shunt, protection. PGND and GND join only through RS101", 236, 28, 1.8, True)
+    yv, yp, yc = 44.45, 69.85, 57.15
+    xs = [251.46 + 15.24 * k for k in range(5)]
+    for k, x in enumerate(xs):
+        ref = "C10%d" % (k + 1)
+        if k < 2:
+            P(C470, ref, "470uF/50V", x, yc, {"1": None, "2": None})
+        else:
+            P(C10U, ref, "10uF/50V", x, yc, {"1": None, "2": None})
+        s.wire((x, yv), s.pin(ref, "1"))
+        s.wire(s.pin(ref, "2"), (x, yp))
+    xd7 = xs[-1] + 15.24
+    P("P6KE33A", "D107", "P6KE33A", xd7, yc, {"A": "GND", "K": None}, rot=180)
+    s.wire((xd7, yv), s.pin("D107", "K"))
+    s.wire((xs[0], yv), (xd7, yv))
+    s.wire((xs[0], yp), (xs[-1], yp))
+    s.label("VBAT", xs[0], yv, 180)
+    s.label("PGND", xs[0], yp, 180)
+    P("PWR_FLAG", "#FLG101", "PWR_FLAG", xs[0] + 7.62, yv, {"1": None})
+    P("PWR_FLAG", "#FLG102", "PWR_FLAG", xs[0] + 7.62, yp, {"1": None})
+    ax, ay = s.pin("D107", "A")
+    P("PWR_FLAG", "#FLG103", "PWR_FLAG", ax, ay, {"1": None})
+    P("SBH-M-R001F", "RS101", "1mR 3W", 274.32, 91.44, {"1": "PGND", "3": "PGND", "2": "GND", "4": "GND"})
+    P("NetTie_2", "NT101", "NetTie", 317.5, 88.9, {"A": "PGND", "B": "ISENSE_P"}, toff=(-2.5, -5.5))
+    P("NetTie_2", "NT102", "NetTie", 317.5, 101.6, {"A": "GND", "B": "ISENSE_N"}, toff=(-2.5, -5.5))
+    T("Shunt and Kelvin taps (net ties)", 244, 80, 1.5)
+    P("WirePad", "P101", "BAT+", 254.0, 116.84, {"1": "VBAT"})
+    P("WirePad", "P102", "BAT-", 289.56, 116.84, {"1": "GND"})
+
+    # ================================================================== STACK-BUILD HEADERS (spec 5)
+    T("5  Stack-build headers (Build=Stack)", 340, 28, 1.8, True)
+    for ref, val, nets, x, y in (("J101", "Gate (male)", GATE, 370.84, 48.26), ("J201", "Gate (female)", GATE, 396.24, 48.26),
+                                 ("J102", "Sense (male)", SENSE, 370.84, 99.06), ("J202", "Sense (female)", SENSE, 396.24, 99.06)):
+        P("Conn_01x12", ref, val, x, y, {str(i): n for i, n in nets.items()},
+          fp=("Connector_PinSocket_2.54mm:PinSocket_1x12_P2.54mm_Vertical" if ref in ("J201", "J202") else None), props={"Build": "Stack"})
+
+    # ================================================================== MCU (spec 4.1, 4.5, 4.6)
+    T("4.1  MCU dsPIC33EP64MC202 and sensing (pin map: docs/PIN_ASSIGNMENT.md)", 24, 125, 1.8, True)
+    mx, my = 88.9, 166.37
+    nets = dict(MCU_NETS)
+    P("dsPIC33EP64MC202-E_SP", "U201", "dsPIC33EP64MC202-E/SP", mx, my, nets)
+    p1x, p1y = s.pin("U201", "1")
+    xr = p1x - 7.62
+    P(R10K, "R201", "10k", xr, p1y - 3.81, {"1": None, "2": "+3V3"}, rot=180)
+    s.wire((p1x, p1y), (xr, p1y))
+    s.label("MCLR", p1x - 3.81, p1y, 90)
+    for k, (lib, ref, val, n) in enumerate((
+            (R1K, "R203", "1k", {"1": "ISENSE_P", "2": "ISNS_F"}), (C100N, "C219", "100nF/50V", {"1": "ISNS_F", "2": "ISENSE_N"}),
+            (R10K, "R204", "10k", {"1": "OA_OUT", "2": "OA_FB"}), (R1K, "R205", "1k", {"1": "OA_FB", "2": "ISENSE_N"}))):
+        P(lib, ref, val, 306.0 + 12.7 * k, 203.0, n)
+    T("OA2 current amplifier: R203/C219 filter, R204/R205 gain", 300, 186, 1.3)
+    # LED and signal input chains (stacked, end-to-end)
+    P(R1K, "R210", "1k", 33.02, 198.12, {"1": "LED_DRV", "2": None})
+    P("XL-302SURD", "LED201", "RED 3mm", 33.02, 205.74, {"A": None, "K": "GND"})
+    s.label("LED_A", 33.02, 201.93, 180)
+    P(R1K, "R208", "1k", 58.42, 198.12, {"1": "SIG_IN", "2": None})
+    P(R10K, "R209", "10k", 58.42, 205.74, {"1": None, "2": "GND"})
+    s.label("SIG_MCU", 58.42, 201.93, 180)
+    P("WirePad", "P201", "SIG", 36.83, 226.06, {"1": "SIG_IN"})
+    P("WirePad", "P202", "GND", 62.23, 226.06, {"1": "GND"})
+    P("WirePad", "P203", "TLM", 87.63, 226.06, {"1": "TLM"})
+    # MCU decoupling: three caps wired to a +3V3 rail and a GND rail
+    cyy = 205.74
+    cxs = [101.6, 116.84, 132.08]
+    for x, (lib, ref, val) in zip(cxs, ((C10U, "C215", "10uF/50V"), (C100N, "C217", "100nF/50V"), (C100N, "C218", "100nF/50V"))):
+        P(lib, ref, val, x, cyy, {"1": None, "2": None})
+    ty, by = s.pin("C215", "1")[1], s.pin("C215", "2")[1]
+    s.wire((cxs[0], ty), (cxs[-1], ty))
+    s.wire((cxs[0], by), (cxs[-1], by))
+    s.label("+3V3", cxs[0], ty, 180)
+    s.label("GND", cxs[0], by, 180)
+    P(C10U, "C216", "10uF/50V", 134.62, 182.88, {"1": "VCAP", "2": "GND"})
+    P("Conn_01x06", "J203", "ICSP (pads)", 372.11, 205.74, {"1": "MCLR", "2": "+3V3", "3": "GND", "4": "PGED", "5": "PGEC", "6": "NC"})
+    T("J203: 1 MCLR, 2 +3V3, 3 GND, 4 PGED, 5 PGEC, 6 NC", 330, 190, 1.3)
+    P("TestPoint", "TP7", "TP", 124.46, 140.97, {"1": "ISNS_F"}, toff=(2.5, -3.0))
+
+    # ================================================================== GATE DRIVERS (spec 4.2, 4.3)
+    T("4.2-4.3  IR2110 drivers, bootstrap, decoupling", 150, 117, 1.8, True)
+    for k, ph in enumerate("ABC"):
+        cx, cy = 165.1 + 88.9 * k, 139.7
+        u = "U%d" % (202 + k)
+        P("IR2110PBF", u, "IR2110PBF", cx, cy, {"1": "LO_" + ph, "2": "GND", "3": "+12V", "5": None, "6": None, "7": "HO_" + ph,
+                                                 "9": "+3V3", "10": ph + "H_IN", "11": "DRV_SD", "12": ph + "L_IN", "13": "GND"})
+        vsx, vsy = s.pin(u, "5")
+        vbx, vby = s.pin(u, "6")
+        xj = vsx - 8.89
+        xc_ = xj - 10.16
+        xd = xj - 5.08
+        cb, db = "C%d" % (201 + k), "D%d" % (201 + k)
+        P(C10U, cb, "10uF/50V", xc_, vsy + 3.81, {"1": None, "2": None}, rot=180, tleft=True)   # pin1 (VB) bottom, pin2 (VS) top
+        P("UF4007", db, "UF4007", xd, vby + 8.89, {"A": "+12V", "K": None}, rot=180)
+        s.wire((vsx, vsy), s.pin(cb, "2"))                                   # VS -> bootstrap cap top
+        s.wire((vbx, vby), (xj, vby), (xj, vby + 5.08), s.pin(cb, "1"))      # VB -> cap bottom
+        s.wire((xd, vby + 5.08), s.pin(db, "K"))
+        s.label("PHASE_" + ph, xc_, vsy, 180)
+        s.label("VB_" + ph, xc_ + 2.54, vby + 5.08, 270)
+        # decoupling cluster below the IC
+        yy = cy + 26.67
+        c4, c7, c10 = cx - 12.7, cx - 2.54, cx + 10.16
+        P(C10U, "C%d" % (204 + k), "10uF/50V", c4, yy, {"1": None, "2": None})
+        P(C100N, "C%d" % (207 + k), "100nF/50V", c7, yy, {"1": None, "2": None})
+        P(C100N, "C%d" % (210 + k), "100nF/50V", c10, yy, {"1": "+3V3", "2": None})
+        t_, b_ = s.pin("C%d" % (204 + k), "1")[1], s.pin("C%d" % (204 + k), "2")[1]
+        s.wire((c4, t_), (c7, t_))
+        s.wire((c4, b_), (c10, b_))
+        s.label("+12V", c4, t_, 180)
+        s.label("GND", c4, b_, 180)
+    P(R10K, "R202", "10k", 381.0, 139.7, {"1": "DRV_SD", "2": "+3V3"})
+    P("TestPoint", "TP9", "TP", 391.16, 139.7, {"1": "DRV_SD"}, toff=(2.5, -3.0))
+    T("R202: drivers disabled until the MCU pulls SD low", 366, 128, 1.3)
+
+    # ================================================================== SUPPLIES (spec 4.4)
+    T("4.4  Supplies. U205 tab = GND; U206 tab = +3V3 (own island, NOT GND). Different pinouts.", 150, 196, 1.8, True)
+    ry = 214.63
+    P("L7812CV", "U205", "L7812CV", 152.4, ry, {"IN": None, "OUT": None, "GND": "GND"})
+    P("LD1117V33", "U206", "LD1117V33", 231.14, ry, {"IN": None, "OUT": "+3V3", "GND": "GND"})
+    ix, iy = s.pin("U205", "IN")
+    ox, oy = s.pin("U205", "OUT")
+    P(C10U, "C213", "10uF/50V", ix - 10.16, iy + 3.81, {"1": None, "2": "GND"})
+    s.wire(s.pin("C213", "1"), (ix, iy))
+    s.label("VBAT", ix - 5.08, iy, 90)
+    jx, jy = s.pin("U206", "IN")
+    s.wire((ox, oy), (jx, jy))
+    P(C10U, "C214", "10uF/50V", ox + 12.7, oy + 3.81, {"1": None, "2": "GND"})
+    s.wire((ox + 12.7, oy), s.pin("C214", "1"))
+    P("TestPoint", "TP1", "TP", ox + 27.94, oy - 1.27, {"1": None}, toff=(2.5, -3.0))
+    s.label("+12V", ox + 40.64, oy, 90)
+    s.pins["U206"]  # OUT carries the +3V3 label
+    P("TestPoint", "TP2", "TP", 270.0, ry - 5.08, {"1": "+3V3"}, toff=(2.5, -3.0))
+    P("TestPoint", "TP3", "TP", 285.0, ry - 5.08, {"1": "GND"}, toff=(2.5, -3.0))
     return s
-
-
-# =============================================================================================
-# ROOT SHEETS + PROJECT FILES
-# =============================================================================================
-def build_root():
-    name = PROJECT
-    title = "OpenESC"
-    out = ["(kicad_sch", "\t(version 20260306)", '\t(generator "openesc_tools")', '\t(generator_version "1.0")',
-           "\t(uuid %s)" % q(ROOT_UUID), '\t(paper "A3")',
-           "\t(title_block (title %s) (date %s) (rev %s) (company \"Studio Sanka\") (comment 2 %s) (comment 3 %s))"
-           % (q(title), q(DATE), q(REV), q(DRAWN), q(docno("ROOT"))),
-           "\t(lib_symbols)"]
-    for n, (key, (suid, nm, file, page, code)) in enumerate(SHEETS.items()):
-        x, y = 30 + (n % 2) * 100, 50 + (n // 2) * 40
-        out.append("\t(sheet (at %s %s) (size 80 22) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) "
-                   "(stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0)) (uuid %s) "
-                   "(property \"Sheetname\" %s (at %s %s 0) (effects (font (size 1.27 1.27)) (justify left bottom))) "
-                   "(property \"Sheetfile\" %s (at %s %s 0) (effects (font (size 1.27 1.27)) (justify left top))) "
-                   "(instances (project %s (path %s (page %s)))))"
-                   % (x, y, q(suid), q(nm), x, f(y - 0.7), q(file), x, f(y + 22.6), q(name), q("/" + ROOT_UUID), q(page)))
-    out.append('\t(text "OPENESC - %s" (exclude_from_sim no) (at 30 30 0) (effects (font (size 4 4) bold) (justify left bottom)) (uuid %s))'
-               % ("ONE DESIGN, TWO BUILDS: CARD / STACK", q(U("root", "t1"))))
-    out.append('\t(text "Open-source through-hole BLDC ESC, 3S-6S / 30 A. Generated by tools/gen_schematic.py from docs/ESC_Design_Spec.md" (exclude_from_sim no) (at 30 38 0) (effects (font (size 1.8 1.8))) (uuid %s))' % q(U("root", "t2")))
-    out.append('\t(sheet_instances (path "/" (page "1")))')
-    out.append("\t(embedded_fonts no)")
-    out.append(")")
-    return "\n".join(out) + "\n"
 
 
 def netclasses():
@@ -358,8 +421,7 @@ def write_project():
     d = OUTDIR
     d.mkdir(parents=True, exist_ok=True)
     name = PROJECT
-    (d / (name + ".kicad_sch")).write_text(build_root(), encoding="utf-8")
-    (d / "interface.kicad_sch").write_text(build_interface().render(), encoding="utf-8")
+    (d / (name + ".kicad_sch")).write_text(build_main().render(), encoding="utf-8")
     lib = "${KIPRJMOD}/../lib/"
     (d / "sym-lib-table").write_text(
         "(sym_lib_table\n  (version 7)\n"
@@ -374,7 +436,7 @@ def write_project():
     pro["net_settings"]["classes"] = classes
     pro["net_settings"]["netclass_patterns"] = pats
     pro["text_variables"] = {"REV": REV}
-    pro["sheets"] = [[ROOT_UUID, "Root"]] + [[v[0], v[1]] for v in SHEETS.values()]
+    pro["sheets"] = [[ROOT_UUID, "Root"]]
     wks = WKS
     pro["schematic"]["page_layout_descr_file"] = wks
     pro["pcbnew"]["page_layout_descr_file"] = wks
@@ -390,11 +452,8 @@ def main():
     BL.main()
     BL_CAT.update(json.loads((HW / "lib" / "parts.json").read_text(encoding="utf-8")))
     OUTDIR.mkdir(parents=True, exist_ok=True)
-    for key, fn in (("power_stage", build_power_stage), ("power_sense", build_power_sense),
-                    ("logic_mcu", build_logic_mcu), ("logic_drive", build_logic_drive)):
-        (OUTDIR / (key + ".kicad_sch")).write_text(fn().render(), encoding="utf-8")
     write_project()
-    print("generated: hardware/openesc/ (root + 4 sheets + interface)")
+    print("generated: hardware/openesc/openesc.kicad_sch (one A3 sheet)")
 
 
 if __name__ == "__main__":

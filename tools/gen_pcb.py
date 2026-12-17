@@ -61,7 +61,7 @@ def read_netlist():
         ref = sexpr.first(c, "ref")[1]
         sp = sexpr.first(c, "sheetpath")
         comps[ref] = dict(value=sexpr.first(c, "value")[1], fp=sexpr.first(c, "footprint")[1],
-                          path=sexpr.first(sp, "tstamps")[1] + sexpr.first(c, "tstamps")[1],
+                          path=sexpr.first(sp, "tstamps")[1].rstrip("/") + "/" + sexpr.first(c, "tstamps")[1],
                           sheet=sexpr.first(c, "property" ) and "", build="")
         for fl in sexpr.find(sexpr.first(c, "fields") or [], "field"):
             if len(fl) > 2:
