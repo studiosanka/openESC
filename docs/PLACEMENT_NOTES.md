@@ -4,7 +4,7 @@
 
 ## What the draft shows
 
-- **The 60 x 60 mm halves in the spec do not fit these through-hole parts.** The six TO-220 FETs (10.5 x 21 mm each), the axial gate-network parts and the 470 uF caps need a power half of roughly 60 x 60 mm for the FET rows alone, before the bulk caps, shunt, five wire pads and the BEMF dividers. The draft uses **60 x 100 mm per half**, panel 60 x 205 mm (halves 100 mm, snap gap 5 mm). The logic half is also about 60 x 90 mm of real content (MCU, three IR2110, two regulators, ~35 small parts). Both halves are 100 mm so the mounting holes and headers line up.
+- **The 60 x 60 mm halves in the spec do not fit these through-hole parts.** Each TO-220 FET with its tab is 10.5 x 21 mm and the axial gate-network parts are 12.7 mm long, so the six FETs and their gate networks alone take about 60 x 45 mm. The bulk caps, shunt, five wire pads, BEMF dividers and J102 need another 30+ mm. The logic half (MCU 36 x 11 mm, three IR2110, two regulators, about 35 small parts) is similar. The draft uses **60 x 100 mm per half** (panel 60 x 205 mm with the 5 mm snap gap); both halves are equal so mounting holes and headers line up. Much of that is slack from the quick packing; a hand layout should recover some.
 - Spec section 0 still says 60 x 60 mm and about 60 x 125 mm. **That is not changed yet; it needs your decision** (options: accept ~60 x 100 halves, widen the board, use vertical-mount passives, or a smaller FET package).
 - Tab bolts H101-H106 replace the stock TO-220 footprint's NPTH (removed in the board file only), so the tab hole is a 3.2 mm PTH tied to the tab net, as the spec asks. Their pad is 4.4 mm, their courtyard is dropped.
 
