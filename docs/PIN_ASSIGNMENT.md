@@ -39,7 +39,7 @@ The 28-pin part has **six analog inputs (AN0-AN5, pins 2-7)**. The on-chip op-am
 
 Also removed: test point TP8. J102/J202 pins 8 and 12 (formerly BEMF_N and TEMP) are reserved no-connects so the header pinout does not change. Net: **8 parts fewer, none added**.
 
-Options considered and not chosen: an external op-amp (its output still needs an ADC pin, so it fits with zero spare and no BEMF_N), an analog mux, a 44-pin dsPIC (not through-hole), and a different MCU in DIP (e.g. dsPIC30F4011, 9 analog inputs). Any of these can be revisited without changing the power stage; in Variant B only the logic board changes.
+Options considered and not chosen: an external op-amp (its output still needs an ADC pin, so it fits with zero spare and no BEMF_N), an analog mux, a 44-pin dsPIC (not through-hole), and a different MCU in DIP (e.g. dsPIC30F4011, 9 analog inputs). Any of these can be revisited without changing the power stage; in the stack build only the logic board changes.
 
 ## Consequences to design for
 

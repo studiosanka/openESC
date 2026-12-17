@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cross-check an exported KiCad netlist against the spec tables (docs/ESC_Design_Spec.md).
 
-    kicad-cli sch export netlist --format kicadsexpr -o out.net openesc-card.kicad_sch
+    kicad-cli sch export netlist --format kicadsexpr -o out.net openesc.kicad_sch
     python tools/check_netlist.py out.net
 
 Exit code 0 = every assertion holds. This is an independent check of the generator: ERC cannot tell
@@ -117,8 +117,8 @@ def main(path):
     # J203
     for p, n in {1: "MCLR", 2: "+3V3", 3: "GND", 4: "PGED", 5: "PGEC"}.items():
         expect("J203", p, n)
-    # Variant B headers (only if present)
-    if "J101" in comps:
+    # stack-build headers (always on the schematic; Build=Stack, not fitted in the card build)
+    if True:
         gate = ["GND", "LO_A", "PHASE_A", "HO_A", "GND", "LO_B", "PHASE_B", "HO_B", "GND", "LO_C", "PHASE_C", "HO_C"]
         sense = ["VBAT", "VBAT", "GND", "GND", "BEMF_A", "BEMF_B", "BEMF_C", None, "GND", "ISENSE_P", "ISENSE_N", None]
         for j, lst in (("J101", gate), ("J201", gate), ("J102", sense), ("J202", sense)):

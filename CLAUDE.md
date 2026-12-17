@@ -12,10 +12,10 @@
 ## Project layout
 
 ```
-hardware/common/   shared sheets (power_stage, power_sense, logic_mcu, logic_drive) + Studio Sanka drawing sheet
-hardware/card/     Variant A project (one board)          hardware/stack/  Variant B project (power + logic boards)
+hardware/openesc/  the one KiCad project: root + power_stage, power_sense, logic_mcu, logic_drive, interface + Studio Sanka drawing sheet
+                   (one panel; card build = left whole, stack build = snapped, headers J101/J102/J201/J202 fitted)
 hardware/lib/      OpenESC_LCSC / OpenESC_Misc symbols, OpenESC.pretty, lcsc_raw/ (API JSON), parts.json
-hardware/bom/      ESC_BOM_LCSC.csv
+hardware/bom/      ESC_BOM_LCSC.csv (input), OpenESC_{card,stack}_BOM_LCSC.csv (generated)
 docs/              spec, datasheets/ (PDFs), DATASHEET_VERIFICATION.md, PIN_ASSIGNMENT.md
 firmware/          dsPIC33EP firmware (Apache-2.0)
 tools/             lcsc_fetch, build_library, gen_schematic, check_netlist, run_checks
@@ -27,12 +27,14 @@ Regenerate and check: `python tools/gen_schematic.py && python tools/gen_bom.py 
 
 ## Studio Sanka standard
 
-- Company "Studio Sanka" (Singapore, github.com/studiosanka). Drawing sheet: `hardware/common/Studio Sanka KiCad Sheet.kicad_wks` (A3, all sheets). Copied from the SixEyes project; only the repo-name line was changed.
-- Title block fields the sheet prints: `title`, `rev` (format `v0.1`), `date` (format `14 DEC 2026`), `comment 2` = drawn by (`VINCENT`), `comment 3` = document number (`ESC-<SHEET>-v0.1-SCH`). Keep titles <= ~28 characters or they overflow into the DATE cell.
+- Company "Studio Sanka" (Singapore, github.com/studiosanka). Drawing sheet: `hardware/openesc/Studio Sanka KiCad Sheet.kicad_wks` (A3, all sheets). Copied from the SixEyes project; only the repo-name line was changed.
+- Title block fields the sheet prints: `title`, `rev` (format `v0.3`), `date` (format `14 DEC 2026`), `comment 2` = drawn by (`VINCENT`), `comment 3` = document number (`ESC-<SHEET>-v0.3-SCH`). Keep titles <= ~28 characters or they overflow into the DATE cell.
 - Licences: hardware CERN-OHL-S-2.0, firmware/software Apache-2.0, documentation CC-BY-4.0.
 - Usable A3 area for content (top-left origin, mm): x 20..405, y 14..236. The title block starts at y 242.
 
 ## Design decisions and open risks
+
+- **Spec v0.3: one design, two builds.** Card and stack are one panel and one project (`hardware/openesc/`). Headers J101/J102/J201/J202 have field `Build=Stack` (BOM filter in `tools/gen_bom.py`). Each header pad connects only to its own half; the same nets also cross the snap line as tracks, so the headers need not be mirrored.
 
 - **Spec v0.2 (option A, minimum parts):** the 28-pin dsPIC has six analog pins; the op-amp takes three. Battery voltage is read from the high-side phase during PWM on-time, the neutral is computed in firmware, no temperature sensor. Removed R119-R121, R206, R207, R211, RT101, TP8; J102/J202 pins 8 and 12 are reserved. See `docs/PIN_ASSIGNMENT.md`. The user chose this for a DIY board after being told the costs; do not re-open it without a reason.
 - **Op-amp offset** (±30 mV max vs a 30 mV full-scale signal) needs zero-current calibration in firmware.
@@ -61,8 +63,8 @@ Regenerate and check: `python tools/gen_schematic.py && python tools/gen_bom.py 
 - A sheet file shared by two projects needs an `(instances (project ...))` entry **per project**, with fixed root and sheet UUIDs.
 - A DRC on an empty board fails with `invalid_outline` until `Edge.Cuts` exists.
 - Net-tie symbols are ordinary two-pin passives; the net-tie behaviour comes from the footprint (`NetTie:NetTie-2_SMD_Pad0.5mm`).
-- The drawing sheet is a **project** setting, not a schematic one: a shared sheet opened alone gets KiCad's default frame unless a same-named `.kicad_pro` sits beside it (generated stubs in `hardware/common/`). Verify by exporting each sheet standalone and grepping the SVG for the sheet's text.
-- Relative `page_layout_descr_file` (`../common/<name>.kicad_wks`) works in `.kicad_pro` for both schematic and pcbnew.
+- The drawing sheet is a **project** setting, not a schematic one: a shared sheet opened alone gets KiCad's default frame unless a same-named `.kicad_pro` sits beside it (keep sheets in the project folder; if sheets are ever shared between projects, generate a stub `.kicad_pro` per sheet). Verify by exporting each sheet standalone and grepping the SVG for the sheet's text.
+- `page_layout_descr_file` in `.kicad_pro` (relative path) works for both schematic and pcbnew.
 
 ### LCSC / EasyEDA data
 - Component JSON: `https://easyeda.com/api/products/<LCSC>/components?version=6.5.51`. Datasheet URL: `https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=<LCSC>` -> `result.pdfUrl` (needs `User-Agent`; PDF download wants `Referer: https://www.lcsc.com/`).

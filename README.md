@@ -6,18 +6,18 @@ A [Studio Sanka](https://studio-sanka.vercel.app/) project. Designed to be built
 
 > **Work in progress.** Schematic capture is done and passes ERC and the spec cross-check. There is **no PCB layout yet** and **no firmware yet**. Nothing has been built or tested. The sensing was cut to a minimum-parts design (below); its trade-offs need a bench check before layout is trusted.
 
-## Two board variants
+## One design, two builds
 
-One schematic, two projects. Net names are identical.
+One PCB panel (~60 x 125 mm: a 60 x 60 mm power half, a 60 x 60 mm logic half, a snap line between them) and one KiCad project, [`hardware/openesc/`](hardware/openesc). Net names are the same in both builds.
 
-| | Variant A: Card | Variant B: Stack |
+| | Card build | Stack build |
 |---|---|---|
-| Project | [`hardware/card/`](hardware/card) | [`hardware/stack/`](hardware/stack) |
-| Construction | One flat board, power and logic side by side | Power board + logic board joined by 2.54 mm headers (J101/J102/J201/J202) |
-| Target size | ~60 x 110 mm | 60 x 60 mm per board (panel ~60 x 125 mm) |
+| What you do | Leave the panel whole | Snap the panel at the break line |
+| Construction | One flat board; tracks cross the snap line | Power board + logic board joined by 2.54 mm headers (J101/J102/J201/J202, fitted) |
+| Size | ~60 x 125 mm | 60 x 60 mm per board |
 | Use | Thinnest, many ESCs on a shared cold plate | Field repair: swap the power board |
 
-Both share the same sheets in [`hardware/common/`](hardware/common) (power stage, power sense, logic MCU, logic gate drive and supplies). Only the interface sheet differs.
+The headers carry the field `Build = Stack`, so `tools/gen_bom.py` writes a card BOM without them and a stack BOM with them.
 
 ## Key specs (target)
 
@@ -30,13 +30,13 @@ Both share the same sheets in [`hardware/common/`](hardware/common) (power stage
 | Control input | RC PWM 1000-2000 µs, DShot300/600 |
 | Sensing | Low-side 1 mΩ shunt + on-chip op-amp, three back-EMF dividers. Battery voltage and neutral are derived in firmware; no temperature sensor |
 
-Full detail: [`docs/ESC_Design_Spec.md`](docs/ESC_Design_Spec.md) (v0.2).
+Full detail: [`docs/ESC_Design_Spec.md`](docs/ESC_Design_Spec.md) (v0.3).
 
 ## Status
 
 | Item | State |
 |---|---|
-| Schematic (both variants) | Done. ERC: 0 violations. Spec cross-check: pass |
+| Schematic (both builds) | Done. ERC: 0 violations. Spec cross-check: pass |
 | Custom library from LCSC/JLCPCB API | Done (15 BOM parts + generic symbols). 2 footprints built from datasheets, **verify** |
 | Datasheet verification | Done for the critical parts: [`docs/DATASHEET_VERIFICATION.md`](docs/DATASHEET_VERIFICATION.md) |
 | PCB layout, routing | **Not started.** Boards have 4 layers, outline placeholder and DRC rules only |
@@ -56,11 +56,9 @@ The on-chip op-amp offset is ±30 mV max, equal to the 30 mV full-scale shunt si
 
 ```
 hardware/
-  card/      KiCad project, Variant A
-  stack/     KiCad project, Variant B
-  common/    shared schematic sheets + Studio Sanka drawing sheet
+  openesc/   KiCad project (all sheets) + Studio Sanka drawing sheet
   lib/       OpenESC_LCSC and OpenESC_Misc symbols, OpenESC.pretty footprints, raw LCSC data
-  bom/       ESC_BOM_LCSC.csv (input), OpenESC_<variant>_BOM_LCSC.csv (generated from the schematic)
+  bom/       ESC_BOM_LCSC.csv (input), OpenESC_<card|stack>_BOM_LCSC.csv (generated from the schematic)
 docs/        design spec, datasheets (PDFs), verification notes, pin assignment
 firmware/    dsPIC firmware (plan only)
 tools/       library builder, schematic generator, ERC/DRC runner
@@ -68,13 +66,12 @@ tools/       library builder, schematic generator, ERC/DRC runner
 
 ## Open the design
 
-Open `hardware/card/openesc-card.kicad_pro` or `hardware/stack/openesc-stack.kicad_pro` in **KiCad 10**. The schematic is generated from the spec by `tools/gen_schematic.py`; see [`CLAUDE.md`](CLAUDE.md) for the workflow and the lessons learned.
+Open `hardware/openesc/openesc.kicad_pro` in **KiCad 10**. The schematic is generated from the spec by `tools/gen_schematic.py`; see [`CLAUDE.md`](CLAUDE.md) for the workflow and the lessons learned.
 
 ## ERC and DRC
 
 ```
-python tools/run_checks.py            # both variants; reports in reports/
-python tools/run_checks.py card       # one variant
+python tools/run_checks.py            # reports in reports/
 python tools/run_checks.py --parity   # also schematic <-> PCB parity (fails until the PCB is populated)
 ```
 

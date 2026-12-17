@@ -82,7 +82,7 @@
 			(outputdirectory "")
 		)
 	)
-	(gr_rect (start 100 100) (end 160 225) (stroke (width 0.05) (type default)) (fill no) (layer "Edge.Cuts") (uuid "1534811a-c6e2-5a52-837f-7ec9e0516b9b"))
+	(gr_rect (start 100 100) (end 160 225) (stroke (width 0.05) (type default)) (fill no) (layer "Edge.Cuts") (uuid "707d03e6-be00-5fc5-aaeb-f081b40d45ac"))
 	(net 0 "")
 	(embedded_fonts no)
 )

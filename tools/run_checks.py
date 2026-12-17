@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Run ERC, the spec netlist cross-check and DRC for both OpenESC variants.
+"""Run ERC, the spec netlist cross-check and DRC for the OpenESC project.
 
-    python tools/run_checks.py                 # both variants, reports in reports/
-    python tools/run_checks.py card            # one variant
+    python tools/run_checks.py                 # reports in reports/
     python tools/run_checks.py --parity        # also check schematic <-> PCB parity (fails until the PCB is populated)
 
 Needs KiCad 10 (kicad-cli). The path is taken from $KICAD_CLI, then PATH, then the usual Windows install locations.
@@ -19,7 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 HW = ROOT / "hardware"
 OUT = ROOT / "reports"
-VARIANTS = {"card": "openesc-card", "stack": "openesc-stack"}
+NAME = "openesc"
+PRJ = HW / "openesc"
 SHARED = ["power_stage", "power_sense", "logic_mcu", "logic_drive"]
 
 
@@ -58,22 +58,21 @@ def summarise(report, label):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
     parity = "--parity" in sys.argv
-    todo = args or list(VARIANTS)
     OUT.mkdir(exist_ok=True)
     fails = 0
     # shared sheets must load on their own (KiCad silently drops a sheet it cannot parse inside a project)
     print("== shared sheets load check")
     for s in SHARED:
-        rc, out = run("sch", "erc", "--format", "json", "-o", str(OUT / "_load.json"), str(HW / "common" / (s + ".kicad_sch")))
+        rc, out = run("sch", "erc", "--format", "json", "-o", str(OUT / "_load.json"), str(PRJ / (s + ".kicad_sch")))
         ok = "Failed to load" not in out
         print("   %-12s %s" % (s, "ok" if ok else "FAILED TO LOAD"))
         fails += 0 if ok else 1
     (OUT / "_load.json").unlink(missing_ok=True)
-    for v in todo:
-        name = VARIANTS[v]
-        d = HW / v
+    if True:  # single project
+        name = NAME
+        d = PRJ
+        v = "openesc"
         print("\n== %s: ERC" % v)
         rpt = OUT / ("erc_%s.json" % v)
         run("sch", "erc", "--severity-all", "--format", "json", "-o", str(rpt), str(d / (name + ".kicad_sch")))

@@ -32,7 +32,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "openesc-stack.kicad_pro",
+    "filename": "openesc.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -178,18 +178,18 @@
       "specctra_dsn": "",
       "vrml": ""
     },
-    "page_layout_descr_file": "../common/Studio Sanka KiCad Sheet.kicad_wks"
+    "page_layout_descr_file": "Studio Sanka KiCad Sheet.kicad_wks"
   },
   "schematic": {
     "bus_aliases": {},
     "legacy_lib_dir": "",
     "legacy_lib_list": [],
     "top_level_sheets": [],
-    "page_layout_descr_file": "../common/Studio Sanka KiCad Sheet.kicad_wks"
+    "page_layout_descr_file": "Studio Sanka KiCad Sheet.kicad_wks"
   },
   "sheets": [
     [
-      "57ac4000-0000-4000-8000-000000057ac4",
+      "0e5c0000-0000-4000-8000-000000000e5c",
       "Root"
     ],
     [
@@ -214,8 +214,7 @@
     ]
   ],
   "text_variables": {
-    "VARIANT": "Stack",
-    "REV": "v0.2"
+    "REV": "v0.3"
   },
   "tuning_profiles": {
     "meta": {

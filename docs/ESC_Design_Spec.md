@@ -1,18 +1,31 @@
-# Open-Source Through-Hole BLDC ESC — Design Spec v0.2
+# Open-Source Through-Hole BLDC ESC — Design Spec v0.3
 
 Status: schematic captured, layout not started
-Date: 2026-12-14
+Date: 2026-12-17
+
+**Revision 0.3 (2026-12-17): one design, two builds.** The Card and Stack variants are now one PCB panel and one KiCad project. Left whole it is the card; snapped at the break line it is the stack. See §0.
 
 **Revision 0.2 (2026-12-14): minimum-parts sensing.** Battery voltage, virtual neutral and FET temperature are no longer measured by dedicated circuits (the 28-pin MCU has only six analog pins). See §12 and `docs/PIN_ASSIGNMENT.md`.
 
 ---
 
-## 0. Scope and variants
+## 0. Scope and builds
 
-One schematic, two sections: **Power** (designators 1xx) and **Logic** (designators 2xx). Two PCB layouts are made from it:
+One schematic, two sections: **Power** (designators 1xx) and **Logic** (designators 2xx). One PCB panel, about 60 × 125 mm: a 60 × 60 mm power half and a 60 × 60 mm logic half with a snap line between them. The same fabricated panel gives two builds:
 
-| | Variant A — "Card" | Variant B — "Stack" |
+| | Card build (panel left whole) | Stack build (panel snapped) |
 |---|---|---|
+| Construction | One flat board; power and logic halves joined by the tracks that cross the snap line | Two 60 × 60 mm boards (power, logic) mated with 2.54 mm DuPont headers |
+| Outline | ~60 × 125 mm | 60 × 60 mm per board |
+| Height (target) | ~14 mm + thermal pad + plate | ~28 mm + thermal pad + plate |
+| Interface | Tracks across the snap line; J101/J102/J201/J202 not fitted | J101↔J201 (gate), J102↔J202 (sense/power) fitted; crossing tracks are cut by the snap |
+| Use case | Many ESCs side by side on a shared cold plate; thinnest | Field repair: swap the power board if a FET dies |
+
+**How the two builds share one layout.** Every net that crosses the snap line (§5) goes two ways on the board: as a track straight across the line, and to its pad on the header footprint of its own half. The headers are unpopulated in the card build. In the stack build the snap cuts the crossing tracks and leaves short stubs. Because the headers are wired to their own half only, the two header rows do **not** need to be mirror images of each other; they only need to be at the same position on their own 60 × 60 mm board (see §5).
+
+KiCad structure: one project (`hardware/openesc/`) with hierarchical sheets for power stage, power sense, logic MCU, logic gate drive and the interface headers. The headers carry the field `Build = Stack`; the BOM generator drops them from the card BOM.
+
+---|---|---|
 | Construction | One flat board; power and logic sections side by side, joined by traces | One panel with a snap-off line → power board + logic board, mated with 2.54 mm DuPont headers |
 | Outline (target) | ~60 × 110 mm | 60 × 60 mm per board (panel ~60 × 125 mm) |
 | Height (target) | ~14 mm + thermal pad + plate | ~28 mm + thermal pad + plate |
@@ -103,7 +116,7 @@ TO-220 pinout: 1 = Gate, 2 = Drain (tab), 3 = Source.
 | R111 | 10 kΩ | G_CH – PHASE_C |
 | R112 | 10 kΩ | G_CL – PGND |
 
-The pulldowns live on the power board so the FETs stay off when the logic board is unplugged (Variant B).
+The pulldowns live on the power board so the FETs stay off when the logic board is unplugged (stack build).
 
 ### 3.3 DC bus, shunt, protection
 
@@ -151,8 +164,8 @@ Removed in v0.2 (RT101 and R211 deleted; no spare analog pin). Use a current-ove
 | H107–H110 | Mounting | 3.2 mm NPTH, 3.5 mm from edges, 6 mm copper keep-out |
 | — | Strain relief | 1.5 × 3 mm zip-tie slots behind each wire pad pair |
 
-### 3.7 Variant B interface — power side
-J101, J102: 1×12 straight male 2.54 mm headers on the power board top (pinout in §5).
+### 3.7 Stack-build interface — power side
+J101, J102: 1×12 straight male 2.54 mm headers on the power half, top side (pinout in §5). Not fitted in the card build.
 
 ---
 
@@ -251,16 +264,18 @@ Pinout (verify against datasheet): 1 LO, 2 COM, 3 VCC, 4 NC, 5 VS, 6 VB, 7 HO, 8
 | P202 | GND | Signal ground pad (next to P201) |
 | P203 | TLM | Optional telemetry |
 | J203 | ICSP, 6 pads at 2.54 mm: 1 MCLR, 2 +3V3, 3 GND, 4 PGED, 5 PGEC, 6 NC | Pads only (PICkit/Snap pinout). Keep reachable on the assembled ESC |
-| H201–H204 | Mounting | 3.2 mm NPTH; **same positions as H107–H110** in Variant B |
+| H201–H204 | Mounting | 3.2 mm NPTH; **same positions as H107–H110** on the power half (needed for the stack build) |
 
-### 4.7 Variant B interface — logic side
-J201, J202: 1×12 female 2.54 mm DuPont headers, mounted on the **bottom** of the logic board (soldered from the top).
+### 4.7 Stack-build interface — logic side
+J201, J202: 1×12 female 2.54 mm DuPont headers, mounted on the **bottom** of the logic half (soldered from the top). Not fitted in the card build.
 
 ---
 
-## 5. Interface pinout (Variant B headers)
+## 5. Interface pinout (stack-build headers, and the nets that cross the snap line)
 
-Mated pairs: **J101 ↔ J201** (gate), **J102 ↔ J202** (sense/power). Put the two rows on opposite edges of the 60 × 60 board for mechanical alignment. Mark pin 1 on both boards and add an asymmetric feature (e.g., a silkscreen arrow + offset mounting hole) so the stack can't be mated rotated 180°.
+Mated pairs: **J101 ↔ J201** (gate), **J102 ↔ J202** (sense/power). Each header pad connects only to the nets of its own half. Put the two rows on opposite edges of the 60 × 60 mm board for mechanical alignment, and place each header at the same board coordinates as its mate on the other half. Mark pin 1 on both halves and add an asymmetric feature (e.g., a silkscreen arrow + offset mounting hole) so the stack can't be mated rotated 180°.
+
+The same nets also cross the snap line as tracks (card build). A net that is listed twice below (VBAT, GND) can cross on one track each; use several tracks for GND.
 
 ### J101 / J201 — Gate (place along the edge nearest the FET gates)
 
@@ -289,8 +304,8 @@ On the power board, route each `PHASE_x` header pin from the **high-side source 
 
 Logic board draws < 100 mA from VBAT; two pins are plenty. **No high current crosses the headers.**
 
-### Variant A
-Remove J101/J102/J201/J202; connect the same nets directly. Keep the logic section on the side of the gate-network edge so HO/LO/VS traces stay short (< 25 mm).
+### Card build
+Do not fit J101/J102/J201/J202. The nets in the tables above cross the snap line as tracks. Keep the logic half on the side of the gate-network edge so HO/LO/VS traces stay short (< 25 mm). The panel must be laid out so the logic half sits next to the power half's gate-network edge.
 
 ---
 
@@ -313,11 +328,11 @@ Remove J101/J102/J201/J202; connect the same nets directly. Keep the logic secti
 
 In a typical 4-layer stackup, L1–L2 and L3–L4 are tightly coupled (thin prepreg) and L2–L3 is the thick core. The commutation loop closes vertically: C103–C105 sit across the VBAT island (L1) and PGND, with vias straight down into L2/L3.
 
-**Variant A ground:** the PGND plane must not extend into the logic section. The logic GND plane (L2) connects to the power section **only** at RS101's GND pad (via GND pour to the battery pad). Leave a ≥ 1 mm moat on L2/L3 between sections; only Kelvin, gate and BEMF traces cross it.
+**Ground across the snap line:** the PGND plane must not extend into the logic section. The logic GND plane (L2) connects to the power section **only** at RS101's GND pad (via GND pour to the battery pad). Leave a ≥ 1 mm moat on L2/L3 between sections (this is also the snap line, so the planes are already pulled back from the break); only Kelvin, gate and BEMF traces and the logic GND/VBAT feed cross it.
 
 ### 6.3 Board layout
 
-**Power section (60 × 60 mm, both variants).** Three phase columns of ~20 mm, top to bottom:
+**Power half (60 × 60 mm).** Three phase columns of ~20 mm, top to bottom:
 
 ```
 ┌─────────────────────── 60 mm ───────────────────────┐
@@ -331,11 +346,11 @@ In a typical 4-layer stackup, L1–L2 and L3–L4 are tightly coupled (thin prep
 ```
 
 - C103/C104/C105: one per column, placed to bridge that column's VBAT tab area and its low-side source/PGND with the shortest possible loop.
-- BEMF dividers R113–R118: at the column edges nearest the header (B) or logic section (A). Top resistor near the phase island, divided node toward the logic side.
+- BEMF dividers R113–R118: at the column edges nearest the logic half. Top resistor near the phase island, divided node toward the logic side.
 - RS101 between the PGND strip and the battery-negative pad; Kelvin traces from its inner pad edges, routed as a tight pair.
 
-**Logic section / board (60 × 60 mm in B; ~60 × 50 in A):**
-- U202–U204 in a row along the gate-header edge (B) or the power-section edge (A), each aligned with its phase column.
+**Logic half (60 × 60 mm):**
+- U202–U204 in a row along the snap-line edge, next to the gate-header row, each aligned with its phase column.
 - U201 behind the drivers; PWM pins 21–26 face the drivers.
 - U205/U206 at the corner furthest from U201's analog pins.
 - J203 ICSP at an outer edge.
@@ -348,13 +363,13 @@ In a typical 4-layer stackup, L1–L2 and L3–L4 are tightly coupled (thin prep
 5. **Kelvin sense.** ISENSE_P/ISENSE_N as a parallel pair from the shunt pads to R203/R205 and the header; never share copper with the power path; keep away from PHASE islands.
 6. **BEMF signals.** Divided nodes routed away from PHASE pours, over the GND plane, ≤ 0.25 mm traces.
 7. **Phase nodes** never pass under the MCU or analog traces.
-8. **Snap line (Variant B).** No copper within 1 mm of the break; inner planes pulled back 1 mm. 3 mouse-bite tabs, each 5 mm wide, 5 × 0.5 mm NPTH holes at 0.8 mm pitch, inset into the board edge. No traces cross the break.
+8. **Snap line.** Inner planes pulled back 1 mm from the break; no copper pours within 1 mm. Only the crossing signal tracks of §5 pass the line, at right angles, on L1/L4 or the inner signal layers, grouped so the cut is clean. 3 mouse-bite tabs, each 5 mm wide, 5 × 0.5 mm NPTH holes at 0.8 mm pitch, inset into the board edge, placed between the track groups. After snapping in the stack build, file the edge and coat it (exposed track ends). Decide mouse-bites vs V-score with the fab before placement.
 
 ### 6.5 Test points (THT loop or 1 mm pads)
 TP1 +12V, TP2 +3V3, TP3 GND (hook), TP4–TP6 PHASE_A/B/C (power section, on L1 near motor pads), TP7 ISNS_F, TP9 DRV_SD (TP8 BEMF_N removed in v0.2; number not reused).
 
 ### 6.6 Silkscreen
-Project name + version + variant letter, "3S–6S / 30 A", large BAT+ / BAT− / A / B / C, pin-1 marks on all headers, ICSP pin 1, mating orientation arrow (B), "DO NOT power without logic board" warning (B power board), designators on all parts.
+Project name + version + version, "3S–6S / 30 A", large BAT+ / BAT− / A / B / C, pin-1 marks on all headers, ICSP pin 1, mating orientation arrow, "DO NOT power without logic board" warning near the snap line (stack build), designators on all parts.
 
 ---
 
@@ -404,7 +419,7 @@ Inputs: power per FET from §7.1, copper weights per your stackup, via count/siz
 - Keep U201 and C101/C102 ≥ 10 mm from the nearest FET tab.
 - Spread the three phase columns evenly; don't cluster.
 - U205 tab on a GND pour with a via array (~10 vias); U206 tab on its own +3V3 island.
-- Variant B: keep the logic board's tallest/most heat-sensitive parts off the area directly above the low-side FETs if possible.
+- Stack build: keep the logic board's tallest/most heat-sensitive parts off the area directly above the low-side FETs if possible.
 
 ---
 
@@ -412,23 +427,23 @@ Inputs: power per FET from §7.1, copper weights per your stackup, via count/siz
 
 - FETs bolted flat (tab-down) — leads carry no mechanical load.
 - Wire pads: 2.2 mm PTH for 14 AWG, zip-tie strain-relief slots behind every power and motor pad.
-- Mounting: 4 × M3 at matching positions on both boards (B). Stack spacers: **11 mm nylon M3 standoffs** (matches typical male + female DuPont mated height; measure your actual headers).
-- Max component height under the logic board (B): 10 mm (C101/C102 laid flat are the limit).
-- Trim all THT leads flush on the logic board underside (B) and add Kapton over the power board's top-side leads under the stack.
+- Mounting: 4 × M3 at matching positions on both halves (needed for the stack build). Stack spacers: **11 mm nylon M3 standoffs** (matches typical male + female DuPont mated height; measure your actual headers).
+- Max component height under the logic board (stack build): 10 mm (C101/C102 laid flat are the limit).
+- Trim all THT leads flush on the logic board underside (stack build) and add Kapton over the power board's top-side leads under the stack.
 - Conformal coat after test; mask J101/J102/J201/J202 contacts, J203 ICSP pads and wire pads.
 - Underwater: the ESC lives in a dry enclosure; the plate couples to the endcap/water.
 
 Estimated assembled size:
-- Variant A: ~60 × 110 × 14 mm (+ pad + plate).
-- Variant B: ~60 × 60 × 28 mm (+ pad + plate).
+- Card build: ~60 × 125 × 14 mm (+ pad + plate).
+- Stack build: ~60 × 60 × 28 mm (+ pad + plate).
 
 ---
 
 ## 9. Bring-up and test
 
-1. **Logic board alone (B) / logic section only (A, power section unpopulated or FETs not fitted).** Bench supply 16 V, 100 mA limit into VBAT. Check +12V, +3V3. Program U201 via J203. With DRV_SD high, verify HO/LO outputs stay low. Drive test PWM; scope HIN/LIN and HO/LO (HO referenced to VS).
+1. **Logic half alone (stack build: snapped logic board; card build: power half unpopulated or FETs not fitted).** Bench supply 16 V, 100 mA limit into VBAT. Check +12V, +3V3. Program U201 via J203. With DRV_SD high, verify HO/LO outputs stay low. Drive test PWM; scope HIN/LIN and HO/LO (HO referenced to VS).
 2. **Power board, unpowered.** Check no short VBAT–PGND, VBAT–PHASE_x, PHASE_x–PGND (expect body-diode readings one way). Check RS101 continuity.
-3. **Mated, no motor.** 12–16 V, 0.5 A limit. Scope gate-source on Q101 and Q102 together: confirm dead time, no overlap, supply current stays at idle (no shoot-through).
+3. **Mated (stack) or whole (card), no motor.** 12–16 V, 0.5 A limit. Scope gate-source on Q101 and Q102 together: confirm dead time, no overlap, supply current stays at idle (no shoot-through).
 4. **Motor, low power.** 2 A limit, low throttle, both directions. Confirm BEMF waveforms and commutation.
 5. **Current calibration.** Known load; compare OA_OUT reading to a clamp meter.
 6. **Thermal soak.** 10 / 20 / 30 A steps for 5 min each on the plate; thermocouple on Q102 tab and RS101. Compare against T1.
@@ -447,8 +462,8 @@ Per ESC:
 | 1 kΩ | 7 | 7 (R114, R116, R118, R203, R205, R208, R210) | — |
 | 10 µF | 13 | 13 (C103–C105, C201–C206, C213–C216) | — |
 | UF4007 | 9 | 9 (D101–D106, D201–D203) | — |
-| 1×12 male 2.54 header | — | 2 (Variant B) | new |
-| 1×12 female 2.54 header | — | 2 (Variant B) | new |
+| 1×12 male 2.54 header | — | 2 (stack build only) | new |
+| 1×12 female 2.54 header | — | 2 (stack build only) | new |
 | Nylon M3 screws/nuts, 11 mm standoffs, thermal pad sheet, Al plate | — | per build | non-LCSC |
 
 ---
@@ -467,7 +482,7 @@ Per ESC:
 - [ ] (v0.2) Op-amp zero-current offset calibration (datasheet offset ±30 mV max vs 30 mV full scale) and negative-offset clipping at the op-amp output.
 - [ ] (v0.2) Computed neutral: accuracy with 1 % dividers, simultaneous sampling in 10-bit mode.
 - [ ] (v0.2) No hardware overcurrent trip: confirm firmware latency and FET survival in a locked-rotor test with a current-limited supply.
-- [ ] C101/C102 lying-flat height vs. stack gap (B).
+- [ ] C101/C102 lying-flat height vs. stack gap (stack build).
 
 ---
 
@@ -477,3 +492,4 @@ Per ESC:
 |---|---|---|
 | 0.1 | 2026-12-14 | First draft: two variants (Card / Stack), full netlist, layout and thermal guidance |
 | 0.2 | 2026-12-14 | Minimum-parts sensing (option A). Removed R119–R121 (neutral star), R206/R207 (battery divider), R211 and RT101 (NTC), TP8. Removed nets BEMF_N, VBAT_SNS, TEMP. J102/J202 pins 8 and 12 reserved (NC). Pin assignment finalised. Reason: the 28-pin dsPIC has six analog pins, three taken by the op-amp |
+| 0.3 | 2026-12-17 | One design, two builds. Card and Stack variants merged into one PCB panel and one KiCad project (`hardware/openesc/`). Card = panel left whole (tracks cross the snap line); Stack = panel snapped, headers J101/J102/J201/J202 fitted. Headers wired to their own half only, so no mirrored placement is needed. Panel ~60 × 125 mm; card build is ~15 mm longer than the old 60 × 110 mm card |

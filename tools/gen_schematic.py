@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Generate the OpenESC KiCad projects (Variant A "Card" and Variant B "Stack") from the design spec.
+"""Generate the OpenESC KiCad project (one design, card and stack builds) from the design spec.
 
-    hardware/common/*.kicad_sch   sheets shared by both variants (power 1xx, logic 2xx)
-    hardware/card/                Variant A project (interface sheet = pass-through note)
-    hardware/stack/               Variant B project (interface sheet = J101/J102/J201/J202)
+    hardware/openesc/   the project: root, power_stage, power_sense, logic_mcu, logic_drive, interface
+                        (interface = J101/J102/J201/J202, field Build=Stack, not fitted in the card build)
 
 All connectivity is expressed with global net labels placed on the pin ends (no wires), so the
 schematic is a netlist-accurate capture of docs/ESC_Design_Spec.md. No PCB routing is done.
-Every sheet is A3 and uses the Studio Sanka drawing sheet (hardware/common/Studio Sanka KiCad Sheet.kicad_wks).
+Every sheet is A3 and uses the Studio Sanka drawing sheet (hardware/openesc/Studio Sanka KiCad Sheet.kicad_wks).
 
 The generator is deterministic (uuid5), so re-running it produces stable diffs.
 Run:  python tools/gen_schematic.py
@@ -25,18 +24,19 @@ ROOT = Path(__file__).resolve().parent.parent
 HW = ROOT / "hardware"
 NS = uuid.UUID("5a11c0de-0e5c-4e5c-9e5c-0000000000a1")
 WKS = "Studio Sanka KiCad Sheet.kicad_wks"
-REV = "v0.2"
-DATE = "14 DEC 2026"
+REV = "v0.3"
+DATE = "17 DEC 2026"
 DRAWN = "VINCENT"
 
-PROJECTS = {"card": "openesc-card", "stack": "openesc-stack"}
-ROOT_UUID = {"card": "c0a4d000-0000-4000-8000-00000000ca4d", "stack": "57ac4000-0000-4000-8000-000000057ac4"}
+PROJECT = "openesc"
+ROOT_UUID = "0e5c0000-0000-4000-8000-000000000e5c"
+OUTDIR = HW / "openesc"
 # key -> (uuid, sheet name, file, page, document-number code)
 SHEETS = {
-    "power_stage": ("11111111-0000-4000-8000-0000000000a1", "Power stage", "../common/power_stage.kicad_sch", "2", "PWR1"),
-    "power_sense": ("11111111-0000-4000-8000-0000000000a2", "Power sense and pads", "../common/power_sense.kicad_sch", "3", "PWR2"),
-    "logic_mcu": ("22222222-0000-4000-8000-0000000000a1", "Logic MCU and I/O", "../common/logic_mcu.kicad_sch", "4", "LOG1"),
-    "logic_drive": ("22222222-0000-4000-8000-0000000000a2", "Logic gate drive and supplies", "../common/logic_drive.kicad_sch", "5", "LOG2"),
+    "power_stage": ("11111111-0000-4000-8000-0000000000a1", "Power stage", "power_stage.kicad_sch", "2", "PWR1"),
+    "power_sense": ("11111111-0000-4000-8000-0000000000a2", "Power sense and pads", "power_sense.kicad_sch", "3", "PWR2"),
+    "logic_mcu": ("22222222-0000-4000-8000-0000000000a1", "Logic MCU and I/O", "logic_mcu.kicad_sch", "4", "LOG1"),
+    "logic_drive": ("22222222-0000-4000-8000-0000000000a2", "Logic gate drive and supplies", "logic_drive.kicad_sch", "5", "LOG2"),
     "interface": ("33333333-0000-4000-8000-0000000000a3", "Interface", "interface.kicad_sch", "6", "IFC"),
 }
 
@@ -45,8 +45,8 @@ def U(*key):
     return str(uuid.uuid5(NS, "/".join(str(k) for k in key)))
 
 
-def docno(code, variant=None):
-    return "ESC-%s-%s-SCH" % (code if variant is None else code + "-" + variant.upper(), REV)
+def docno(code):
+    return "ESC-%s-%s-SCH" % (code, REV)
 
 
 LABEL_ANGLE = {0: 180, 180: 0, 270: 90, 90: 270}
@@ -60,18 +60,15 @@ def J(just):
 
 
 class Sheet:
-    def __init__(self, key, title, projects=("card", "stack"), variant=None):
-        self.key, self.title, self.projects, self.variant = key, title, projects, variant
+    def __init__(self, key, title):
+        self.key, self.title = key, title
         self.body = []
         self.used = {}
         self.refs = {}
 
     def _inst(self, ref):
-        out = []
-        for p in self.projects:
-            out.append("(project %s (path %s (reference %s) (unit 1)))" % (
-                q(PROJECTS[p]), q("/%s/%s" % (ROOT_UUID[p], SHEETS[self.key][0])), q(ref)))
-        return "(instances " + " ".join(out) + ")"
+        return "(instances (project %s (path %s (reference %s) (unit 1))))" % (
+            q(PROJECT), q("/%s/%s" % (ROOT_UUID, SHEETS[self.key][0])), q(ref))
 
     def label(self, net, x, y, angle):
         self.body.append(
@@ -136,9 +133,9 @@ class Sheet:
 
     def render(self):
         out = ["(kicad_sch", "\t(version 20260306)", '\t(generator "openesc_tools")', '\t(generator_version "1.0")',
-               "\t(uuid %s)" % q(U(self.key, "sheet", self.variant or "")), '\t(paper "A3")',
+               "\t(uuid %s)" % q(U(self.key, "sheet")), '\t(paper "A3")',
                "\t(title_block (title %s) (date %s) (rev %s) (company \"Studio Sanka\") (comment 2 %s) (comment 3 %s))"
-               % (q(self.title), q(DATE), q(REV), q(DRAWN), q(docno(SHEETS[self.key][4], self.variant))), "\t(lib_symbols"]
+               % (q(self.title), q(DATE), q(REV), q(DRAWN), q(docno(SHEETS[self.key][4]))), "\t(lib_symbols"]
         for name, (lib, sym) in sorted(self.used.items()):
             out.append("\t\t" + sym.render(prefix=lib + ":", indent="\t\t"))
         out.append("\t)")
@@ -295,37 +292,33 @@ SENSE = {1: "VBAT", 2: "VBAT", 3: "GND", 4: "GND", 5: "BEMF_A", 6: "BEMF_B", 7: 
          10: "ISENSE_P", 11: "ISENSE_N", 12: "NC"}
 
 
-def build_interface(variant):
-    s = Sheet("interface", "OpenESC Interface (%s)" % ("Card" if variant == "card" else "Stack"),
-              projects=(variant,), variant=variant)
-    if variant == "card":
-        s.text("VARIANT A (CARD): NO INTERFACE CONNECTORS", 20, 25, 3.0, True)
-        s.text("Power and logic sections share one board. The nets below cross the section boundary as copper; they are joined by global labels.", 20, 40, 1.8)
-        s.text("Gate: HO_x, LO_x, PHASE_x.   Sense / power: BEMF_A/B/C, BEMF_N, ISENSE_P, ISENSE_N, TEMP, VBAT, GND.", 20, 50, 1.8)
-        s.text("J101, J102, J201 and J202 exist only in Variant B (hardware/stack).", 20, 60, 1.8)
-        return s
-    s.text("VARIANT B (STACK): 1x12 2.54 mm HEADERS, spec section 5", 20, 25, 3.0, True)
-    s.text("Mated pairs: J101 <-> J201 (gate), J102 <-> J202 (sense/power). Male on the power board top, female on the logic board bottom. No high current crosses the headers.", 20, 36, 1.5)
-    for k, (ref, val, nets) in enumerate((("J101", "Gate (male, power board)", GATE), ("J201", "Gate (female, logic board)", GATE),
-                                          ("J102", "Sense/Power (male, power board)", SENSE), ("J202", "Sense/Power (female, logic board)", SENSE))):
+def build_interface():
+    s = Sheet("interface", "OpenESC Interface")
+    s.text("STACK-BUILD INTERFACE: 1x12 2.54 mm HEADERS, spec section 5", 20, 25, 3.0, True)
+    s.text("Not fitted in the card build (panel left whole). Fitted in the stack build (panel snapped at the break line). Field Build = Stack.", 20, 36, 1.5)
+    s.text("Mated pairs: J101 <-> J201 (gate), J102 <-> J202 (sense/power). Male on the power half top, female on the logic half bottom. No high current crosses the headers.", 20, 42, 1.5)
+    for k, (ref, val, nets) in enumerate((("J101", "Gate (male, power half)", GATE), ("J201", "Gate (female, logic half)", GATE),
+                                          ("J102", "Sense/Power (male, power half)", SENSE), ("J202", "Sense/Power (female, logic half)", SENSE))):
         s.place("Conn_01x12", ref, val, 60 + 95 * k, 100, {str(i): n for i, n in nets.items()},
-                fp=("Connector_PinSocket_2.54mm:PinSocket_1x12_P2.54mm_Vertical" if ref in ("J201", "J202") else None))
+                fp=("Connector_PinSocket_2.54mm:PinSocket_1x12_P2.54mm_Vertical" if ref in ("J201", "J202") else None),
+                props={"Build": "Stack"})
+    s.text("Each header pad connects only to the nets of its own half; the same nets also cross the snap line as tracks (card build). The snap cuts those tracks.", 20, 138, 1.5)
     s.text("J102/J202 pins 8 and 12 are reserved (no connect): BEMF_N and TEMP were removed in spec v0.2.", 20, 144, 1.5)
     s.text("Power side: route PHASE_x header pins from the HIGH-SIDE SOURCE pin of each FET (Kelvin), not the motor pad.", 20, 150, 1.5)
-    s.text("Mark pin 1 on both boards and add an asymmetric feature so the stack cannot be mated rotated 180 degrees.", 20, 156, 1.5)
+    s.text("Mark pin 1 on both halves and add an asymmetric feature so the stack cannot be mated rotated 180 degrees.", 20, 156, 1.5)
     return s
 
 
 # =============================================================================================
 # ROOT SHEETS + PROJECT FILES
 # =============================================================================================
-def build_root(variant):
-    name = PROJECTS[variant]
-    title = "OpenESC %s" % ("Card (A)" if variant == "card" else "Stack (B)")
+def build_root():
+    name = PROJECT
+    title = "OpenESC"
     out = ["(kicad_sch", "\t(version 20260306)", '\t(generator "openesc_tools")', '\t(generator_version "1.0")',
-           "\t(uuid %s)" % q(ROOT_UUID[variant]), '\t(paper "A3")',
+           "\t(uuid %s)" % q(ROOT_UUID), '\t(paper "A3")',
            "\t(title_block (title %s) (date %s) (rev %s) (company \"Studio Sanka\") (comment 2 %s) (comment 3 %s))"
-           % (q(title), q(DATE), q(REV), q(DRAWN), q(docno("ROOT", variant))),
+           % (q(title), q(DATE), q(REV), q(DRAWN), q(docno("ROOT"))),
            "\t(lib_symbols)"]
     for n, (key, (suid, nm, file, page, code)) in enumerate(SHEETS.items()):
         x, y = 30 + (n % 2) * 100, 50 + (n // 2) * 40
@@ -334,10 +327,10 @@ def build_root(variant):
                    "(property \"Sheetname\" %s (at %s %s 0) (effects (font (size 1.27 1.27)) (justify left bottom))) "
                    "(property \"Sheetfile\" %s (at %s %s 0) (effects (font (size 1.27 1.27)) (justify left top))) "
                    "(instances (project %s (path %s (page %s)))))"
-                   % (x, y, q(suid), q(nm), x, f(y - 0.7), q(file), x, f(y + 22.6), q(name), q("/" + ROOT_UUID[variant]), q(page)))
+                   % (x, y, q(suid), q(nm), x, f(y - 0.7), q(file), x, f(y + 22.6), q(name), q("/" + ROOT_UUID), q(page)))
     out.append('\t(text "OPENESC - %s" (exclude_from_sim no) (at 30 30 0) (effects (font (size 4 4) bold) (justify left bottom)) (uuid %s))'
-               % (title.upper().replace("OPENESC ", ""), q(U("root", variant, "t1"))))
-    out.append('\t(text "Open-source through-hole BLDC ESC, 3S-6S / 30 A. Generated by tools/gen_schematic.py from docs/ESC_Design_Spec.md" (exclude_from_sim no) (at 30 38 0) (effects (font (size 1.8 1.8))) (uuid %s))' % q(U("root", variant, "t2")))
+               % ("ONE DESIGN, TWO BUILDS: CARD / STACK", q(U("root", "t1"))))
+    out.append('\t(text "Open-source through-hole BLDC ESC, 3S-6S / 30 A. Generated by tools/gen_schematic.py from docs/ESC_Design_Spec.md" (exclude_from_sim no) (at 30 38 0) (effects (font (size 1.8 1.8))) (uuid %s))' % q(U("root", "t2")))
     out.append('\t(sheet_instances (path "/" (page "1")))')
     out.append("\t(embedded_fonts no)")
     out.append(")")
@@ -365,12 +358,12 @@ def netclasses():
     return classes, pats
 
 
-def write_project(variant):
-    d = HW / variant
+def write_project():
+    d = OUTDIR
     d.mkdir(parents=True, exist_ok=True)
-    name = PROJECTS[variant]
-    (d / (name + ".kicad_sch")).write_text(build_root(variant), encoding="utf-8")
-    (d / "interface.kicad_sch").write_text(build_interface(variant).render(), encoding="utf-8")
+    name = PROJECT
+    (d / (name + ".kicad_sch")).write_text(build_root(), encoding="utf-8")
+    (d / "interface.kicad_sch").write_text(build_interface().render(), encoding="utf-8")
     lib = "${KIPRJMOD}/../lib/"
     (d / "sym-lib-table").write_text(
         "(sym_lib_table\n  (version 7)\n"
@@ -384,16 +377,16 @@ def write_project(variant):
     pro["meta"]["filename"] = name + ".kicad_pro"
     pro["net_settings"]["classes"] = classes
     pro["net_settings"]["netclass_patterns"] = pats
-    pro["text_variables"] = {"VARIANT": "Card" if variant == "card" else "Stack", "REV": REV}
-    pro["sheets"] = [[ROOT_UUID[variant], "Root"]] + [[v[0], v[1]] for v in SHEETS.values()]
-    wks = "../common/" + WKS
+    pro["text_variables"] = {"REV": REV}
+    pro["sheets"] = [[ROOT_UUID, "Root"]] + [[v[0], v[1]] for v in SHEETS.values()]
+    wks = WKS
     pro["schematic"]["page_layout_descr_file"] = wks
     pro["pcbnew"]["page_layout_descr_file"] = wks
     (d / (name + ".kicad_pro")).write_text(json.dumps(pro, indent=2) + "\n", encoding="utf-8")
-    # placeholder outline from spec section 0 (card ~60x110 mm; stack panel ~60x125 mm = 2 boards 60x60 + snap line)
-    w, h = (60, 110) if variant == "card" else (60, 125)
+    # placeholder outline from spec section 0: one panel ~60x125 mm = two 60x60 halves + snap line
+    w, h = 60, 125
     outline = ('\t(gr_rect (start 100 100) (end %d %d) (stroke (width 0.05) (type default)) (fill no) (layer "Edge.Cuts") (uuid %s))\n'
-               % (100 + w, 100 + h, q(U("outline", variant))))
+               % (100 + w, 100 + h, q(U("outline"))))
     pcb = (ROOT / "tools" / "templates" / "empty_4layer.kicad_pcb").read_text(encoding="utf-8")
     pcb = pcb.replace('\t(net 0 "")', outline + '\t(net 0 "")')
     (d / (name + ".kicad_pcb")).write_text(pcb, encoding="utf-8")
@@ -403,23 +396,12 @@ def write_project(variant):
 def main():
     BL.main()
     BL_CAT.update(json.loads((HW / "lib" / "parts.json").read_text(encoding="utf-8")))
-    common = HW / "common"
-    common.mkdir(parents=True, exist_ok=True)
-    for old in ("power.kicad_sch", "logic.kicad_sch"):
-        if (common / old).exists():
-            (common / old).unlink()
+    OUTDIR.mkdir(parents=True, exist_ok=True)
     for key, fn in (("power_stage", build_power_stage), ("power_sense", build_power_sense),
                     ("logic_mcu", build_logic_mcu), ("logic_drive", build_logic_drive)):
-        (common / (key + ".kicad_sch")).write_text(fn().render(), encoding="utf-8")
-        # stub project so the Studio Sanka drawing sheet also applies when a common sheet is opened directly
-        stub = json.loads((ROOT / "tools" / "templates" / "project.kicad_pro.json").read_text(encoding="utf-8"))
-        stub["meta"]["filename"] = key + ".kicad_pro"
-        stub["schematic"]["page_layout_descr_file"] = WKS
-        stub["pcbnew"]["page_layout_descr_file"] = WKS
-        (common / (key + ".kicad_pro")).write_text(json.dumps(stub, indent=2) + "\n", encoding="utf-8")
-    for v in PROJECTS:
-        write_project(v)
-    print("generated: 4 shared sheets + card/ + stack/")
+        (OUTDIR / (key + ".kicad_sch")).write_text(fn().render(), encoding="utf-8")
+    write_project()
+    print("generated: hardware/openesc/ (root + 4 sheets + interface)")
 
 
 if __name__ == "__main__":
