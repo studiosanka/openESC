@@ -28,7 +28,7 @@ from run_checks import CLI, HW, NAME, PRJ  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 NS = uuid.UUID("5a11c0de-0e5c-4e5c-9e5c-0000000000b2")
-W, GAP = 60.0, 5.0                    # board width and snap gap
+W, GAP = 60.0, 3.0                    # board width and snap gap
 ROW_PITCH = 13.1                      # phase-row pitch (13.6 before; FET rows are in different x columns, only the 10 mm tabs set it)
 DY = 2 * (13.6 - ROW_PITCH)           # how far everything below the FET rows moves up
 HL, HP = 56.0 - DY, 68.0 - DY                   # logic / power half heights (they need not match; the header pins must align)
@@ -41,8 +41,8 @@ for _a in sys.argv:
 SIZE = {"logic": HL, "power": HP}
 OX, OY = 100.0, 100.0                 # panel origin on the sheet
 LOGIC_Y, POWER_Y = 0.0, HL + GAP      # panel y of each half's top edge
-TABS = (12.0, 30.0, 48.0)             # mouse-bite tab centres (x), 5 mm wide
-TAB_W = 5.0
+TABS = (30.0,)                       # one wide mouse-bite tab, centre x
+TAB_W = 20.0
 REV, DATE = "v0.4", "17 DEC 2026"
 FPDIR = Path(CLI).parent.parent / "share" / "kicad" / "footprints"
 
@@ -316,21 +316,24 @@ def plan():
     fixed("U206", "logic", 49.0, yd + 2.5)
     for k, u in enumerate(("U202", "U203", "U204")):
         c = centre(u)
-        for r in ("C%d" % (201 + k), "C%d" % (204 + k), "C%d" % (207 + k)):
-            near(r, "logic", c, "BF", (90, 0))
-        near("D%d" % (201 + k), "logic", (c[0], c[1] - 14), "FB", (90, 0))
+        # one tidy column per driver: the four caps stacked on the back between the DIP pin rows, same x for all
+        for j, r in enumerate(("C%d" % (204 + k), "C%d" % (207 + k), "C%d" % (210 + k), "C%d" % (201 + k))):
+            near(r, "logic", (c[0], c[1] + (j - 1.5) * 6.9), "B", (90,))
+        near("D%d" % (201 + k), "logic", (c[0], c[1] - 17.0), "FB", (90, 0))
     cu = centre("U201")
-    for r in ("C210", "C211", "C212", "C217", "C218", "C216", "C215"):
+    for r in ("C217", "C218", "C216", "C215"):
         near(r, "logic", cu, "BF", (0, 90))
     c5 = centre("U205")
     near("C213", "logic", c5, "BF")
     near("C214", "logic", centre("U206"), "BF")
-    for r in ("R201", "R202"):
-        near(r, "logic", (10.0, 22.0), "BF")
-    for r in ("R203", "R204", "R205", "C219"):
-        near(r, "logic", (8.0, 22.0), "BF")
-    for r in ("R208", "R209"):
-        near(r, "logic", (40.0, 22.0), "BF")
+    # MCU passives: one row on the back along the centre line between the U201 pin rows, same y and rotation
+    yrow = cu[1]
+    for r, x in (("R203", 21.0), ("R204", 34.5), ("C219", 44.0)):
+        near(r, "logic", (x, yrow), "B", (0,))
+    for r, x in (("R205", 21.0), ("R208", 34.5)):
+        near(r, "logic", (x, yrow + 7.0), "B", (0,))
+    for r, x in (("R209", 34.5), ("R201", 21.0), ("R202", 47.0)):
+        near(r, "logic", (x, yrow - 7.0 if r == "R201" else yrow + 14.0), "BF", (0,))
     for k, r in enumerate(("P201", "P202", "P203")):
         near(r, "logic", (38.0 + 6.2 * k, 28.0), "F")
     for k, r in enumerate(("TP1", "TP2", "TP3", "TP7", "TP9")):
@@ -481,11 +484,11 @@ def outline():
     ex.append(line((-2, y1 + GAP / 2), (W + 2, y1 + GAP / 2), "Dwgs.User", 0.1))
     holes = []
     for c in TABS:
-        for k in range(5):
+        for k in range(int(TAB_W / 0.8) + 1):
             holes.append('\t(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "%s") (at %.3f %.3f) '
                          '(attr exclude_from_pos_files exclude_from_bom board_only) '
                          '(pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "%s")))'
-                         % (U("bite", c, k), OX + c - 1.6 + 0.8 * k, OY + y1 + 0.25, U("bitepad", c, k)))
+                         % (U("bite", c, k), OX + c - TAB_W / 2 + 0.8 * k, OY + y1 + 0.25, U("bitepad", c, k)))
     return ex + holes
 
 

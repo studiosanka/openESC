@@ -153,49 +153,52 @@
 	(gr_arc (start 157.000 100.000) (mid 159.121 100.879) (end 160.000 103.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "00c34555-8b6d-5109-b7d5-d3ce4b27654a"))
 	(gr_line (start 160.000 103.000) (end 160.000 152.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "86f69d13-6750-5699-ae6e-cf9d3435c9d8"))
 	(gr_arc (start 160.000 152.000) (mid 159.121 154.121) (end 157.000 155.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "961f4808-da63-52c1-ac88-68dae7f432cb"))
-	(gr_line (start 157.000 155.000) (end 150.500 155.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "523065d9-7b9b-50a3-94cf-6188e91d3a1c"))
-	(gr_line (start 150.500 155.000) (end 150.500 160.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "a3690059-d11f-5ed7-be05-c732557ef40c"))
-	(gr_line (start 150.500 160.000) (end 157.000 160.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "22f64aff-4757-54f1-a300-ee97df895794"))
-	(gr_arc (start 157.000 160.000) (mid 159.121 160.879) (end 160.000 163.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "319562f5-060f-56b1-8cc3-927aaa1372b8"))
-	(gr_line (start 160.000 163.000) (end 160.000 224.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "938078fb-bad1-51a6-8c37-d4d8173f5a3e"))
-	(gr_arc (start 160.000 224.000) (mid 159.121 226.121) (end 157.000 227.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "7b4c1bdc-f4f8-55b1-9120-70a3a3f8a4d8"))
-	(gr_line (start 157.000 227.000) (end 103.000 227.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "901df5de-d512-59be-b088-db40c7f04863"))
-	(gr_arc (start 103.000 227.000) (mid 100.879 226.121) (end 100.000 224.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "0dd40351-4444-5b6e-bae1-c70013612125"))
-	(gr_line (start 100.000 224.000) (end 100.000 163.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "44fbe867-8cb5-54d0-b877-d0b31a9284b1"))
-	(gr_arc (start 100.000 163.000) (mid 100.879 160.879) (end 103.000 160.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "27e72959-82e1-5e9b-ad53-300449a04b64"))
-	(gr_line (start 103.000 160.000) (end 109.500 160.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "dd8e1653-fd26-57d9-a833-14e2f7c7d996"))
-	(gr_line (start 109.500 160.000) (end 109.500 155.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "2f53e46a-5dda-5299-bc73-1d19d6350e36"))
-	(gr_line (start 109.500 155.000) (end 103.000 155.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "2e4555c7-c1b3-51e0-9773-1e0b5a247710"))
+	(gr_line (start 157.000 155.000) (end 140.000 155.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "523065d9-7b9b-50a3-94cf-6188e91d3a1c"))
+	(gr_line (start 140.000 155.000) (end 140.000 158.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "a3690059-d11f-5ed7-be05-c732557ef40c"))
+	(gr_line (start 140.000 158.000) (end 157.000 158.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "22f64aff-4757-54f1-a300-ee97df895794"))
+	(gr_arc (start 157.000 158.000) (mid 159.121 158.879) (end 160.000 161.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "319562f5-060f-56b1-8cc3-927aaa1372b8"))
+	(gr_line (start 160.000 161.000) (end 160.000 222.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "938078fb-bad1-51a6-8c37-d4d8173f5a3e"))
+	(gr_arc (start 160.000 222.000) (mid 159.121 224.121) (end 157.000 225.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "7b4c1bdc-f4f8-55b1-9120-70a3a3f8a4d8"))
+	(gr_line (start 157.000 225.000) (end 103.000 225.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "901df5de-d512-59be-b088-db40c7f04863"))
+	(gr_arc (start 103.000 225.000) (mid 100.879 224.121) (end 100.000 222.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "0dd40351-4444-5b6e-bae1-c70013612125"))
+	(gr_line (start 100.000 222.000) (end 100.000 161.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "44fbe867-8cb5-54d0-b877-d0b31a9284b1"))
+	(gr_arc (start 100.000 161.000) (mid 100.879 158.879) (end 103.000 158.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "27e72959-82e1-5e9b-ad53-300449a04b64"))
+	(gr_line (start 103.000 158.000) (end 120.000 158.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "dd8e1653-fd26-57d9-a833-14e2f7c7d996"))
+	(gr_line (start 120.000 158.000) (end 120.000 155.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "2f53e46a-5dda-5299-bc73-1d19d6350e36"))
+	(gr_line (start 120.000 155.000) (end 103.000 155.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "2e4555c7-c1b3-51e0-9773-1e0b5a247710"))
 	(gr_arc (start 103.000 155.000) (mid 100.879 154.121) (end 100.000 152.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "ab6339b6-561f-537f-be00-27a2b8b2f57c"))
 	(gr_line (start 100.000 152.000) (end 100.000 103.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "42d64b8c-fef2-50f0-ae87-9c1960739451"))
-	(gr_line (start 114.500 155.000) (end 127.500 155.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "807295f8-9eeb-53ff-96b4-dd89d0076b13"))
-	(gr_line (start 127.500 155.000) (end 127.500 160.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "a4256fb2-4368-56e8-987b-029bb60d7518"))
-	(gr_line (start 127.500 160.000) (end 114.500 160.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "aa19d861-d659-5aba-81ca-4fece222a8ad"))
-	(gr_line (start 114.500 160.000) (end 114.500 155.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "6d9f7cf9-ffdd-5e3f-8ea0-d491ab6a445e"))
-	(gr_line (start 132.500 155.000) (end 145.500 155.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "60f73a6d-95b0-57b0-880e-6aac87cda874"))
-	(gr_line (start 145.500 155.000) (end 145.500 160.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "092ed08f-355b-5247-8b49-3bb8a903452b"))
-	(gr_line (start 145.500 160.000) (end 132.500 160.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "b4e354c4-df09-553f-aa37-68f5677ac73f"))
-	(gr_line (start 132.500 160.000) (end 132.500 155.000) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "593804d4-2d3b-51d2-bd97-9c6fc7529138"))
-	(gr_line (start 98.000 157.500) (end 162.000 157.500) (stroke (width 0.1) (type default)) (layer "Dwgs.User") (uuid "b2f650ab-89e6-5cd2-8eea-d3fea4a4a306"))
-	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "94693e07-9b6d-521c-83ea-6788955c0522") (at 110.400 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "db81ba8b-b21e-5688-aeb8-27440ca7d503")))
-	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "ff781f83-bebf-528e-8edd-0c431fcbf846") (at 111.200 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "04753716-1fd2-522e-9544-d9e21b2a534c")))
-	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "5acaa4b2-f0e0-5d9e-82a5-af3f39ea4d42") (at 112.000 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "6b767299-da87-57cd-ad26-f53858b57093")))
-	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "12e72b6a-83ea-51e4-acca-24fef7646d85") (at 112.800 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "acdde83d-50a5-5b21-b054-a65984e47185")))
-	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "fdee3efe-0351-5853-846a-b7a4dae4b34d") (at 113.600 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "fdafec6a-d21e-591a-8a04-412836e92645")))
-	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "c359b03c-b2df-5c33-8059-055f589eade4") (at 128.400 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "50d824c8-0b69-540f-b6b7-f35c8d7de5db")))
-	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "fd07f0f2-a3af-547a-8ad5-4783564503f9") (at 129.200 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "de272714-e04f-5b89-b1fa-fb1435ed9e89")))
-	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "2fd7f685-da52-57f8-9242-a73ccf0d5f17") (at 130.000 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "800004e7-ec4e-5efa-b894-3360bcb87a87")))
-	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "bc2333a5-8677-52c8-ac95-dd679bf2bb04") (at 130.800 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "6e72381e-be87-5894-889c-4a5b7f0b8fd0")))
-	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "fa8dd1fe-5d66-5915-a845-4f1cba973ed5") (at 131.600 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "aabe0c5b-cd48-5949-9fe3-ddab23c9c2e4")))
-	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "7a03deac-bcca-5ef7-b381-fdfb876b97b6") (at 146.400 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "a3b1a1bb-bcbb-5e03-b769-088b63b91199")))
-	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "09c0bc9a-9e27-5cd0-bba8-72a5f944a8dc") (at 147.200 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "78a0a3b1-36d8-5dc8-a125-9734fbd2ef4d")))
-	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "73482b82-ff7d-57d0-9a16-7272efd8f5ac") (at 148.000 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "2871a826-aaae-5630-973f-a19c9852db1b")))
-	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "aed39841-ab84-515a-9654-95e4c40866bb") (at 148.800 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "5a157a43-d59b-540b-ae75-3ed0686d5513")))
-	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "5365a26e-1c32-55b7-87a3-b9983629fe51") (at 149.600 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "69c18d83-6644-50fc-ac22-b0a9e5fa2a06")))
+	(gr_line (start 98.000 156.500) (end 162.000 156.500) (stroke (width 0.1) (type default)) (layer "Dwgs.User") (uuid "807295f8-9eeb-53ff-96b4-dd89d0076b13"))
+	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "c359b03c-b2df-5c33-8059-055f589eade4") (at 120.000 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "50d824c8-0b69-540f-b6b7-f35c8d7de5db")))
+	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "fd07f0f2-a3af-547a-8ad5-4783564503f9") (at 120.800 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "de272714-e04f-5b89-b1fa-fb1435ed9e89")))
+	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "2fd7f685-da52-57f8-9242-a73ccf0d5f17") (at 121.600 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "800004e7-ec4e-5efa-b894-3360bcb87a87")))
+	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "bc2333a5-8677-52c8-ac95-dd679bf2bb04") (at 122.400 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "6e72381e-be87-5894-889c-4a5b7f0b8fd0")))
+	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "fa8dd1fe-5d66-5915-a845-4f1cba973ed5") (at 123.200 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "aabe0c5b-cd48-5949-9fe3-ddab23c9c2e4")))
+	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "2f6c101a-6796-50a6-ae21-27923624f579") (at 124.000 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "feec02bb-7618-5cb9-9e5d-10693deb7bc4")))
+	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "cf48c207-20c4-5a3f-b352-6e78a0a36086") (at 124.800 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "49b86cf1-5f83-5f62-a3fb-947b5ddbfb49")))
+	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "81c0985d-c43f-53eb-820e-7f1c73a9ed67") (at 125.600 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "64f08f2d-3aa9-57b7-8ead-c761755eef8c")))
+	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "b78dfa20-a2c3-5f5c-badb-1b6def9ab37d") (at 126.400 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "f8ea8452-8c96-5c3f-ae05-24eae89d8cb0")))
+	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "2da04a21-fb49-55ec-bb84-83dc56ab8445") (at 127.200 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "40cfd6cb-dbfb-5c04-b2d8-0aa50738cba4")))
+	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "f3be8aa2-62ec-5fbd-9a9e-c0d6f63e9b54") (at 128.000 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "f14d64fc-dfa3-50cc-9cea-2af857c467db")))
+	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "ef4dacb9-a4e9-5175-86d2-9078f7cbbe10") (at 128.800 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "d02feb81-5478-5b20-97a7-93e6fdd7d703")))
+	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "86d19f02-1862-59c8-9193-8d1701533558") (at 129.600 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "2b9d18d0-8909-5065-9840-dc1124ccc8d3")))
+	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "b23e8085-0467-534d-a710-9e8a9516c30e") (at 130.400 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "e1248eb5-5719-54c5-8c46-b12b236751d6")))
+	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "2085ee58-0a87-5166-b477-74744f4c1059") (at 131.200 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "277b8e50-ff0e-51ff-a60f-9ec26dd3278d")))
+	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "4036157b-f12d-54fa-b33a-b09d827a5e83") (at 132.000 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "1cdd5a19-2961-52da-bf41-9b9996badef3")))
+	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "e12d3e97-ffb4-5bb3-aa51-69322653b360") (at 132.800 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "008ad5ad-18bd-5945-9fcb-b135af66633e")))
+	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "24129b99-89d1-5f7b-94eb-78eb471ac8e1") (at 133.600 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "e8c5bda1-a8d8-55da-a5c4-446de0088e2b")))
+	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "5f801237-a2c6-5afd-8acf-1428940f79f8") (at 134.400 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "5eb6d6f2-e26e-5451-9e8b-0de9840cf590")))
+	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "9d9d693d-67e1-5bb6-9010-4c5fb0b511a3") (at 135.200 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "0e1ebf22-d288-5faf-98c9-56d8bfb6f7ec")))
+	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "604c13ec-e207-5bdf-b441-47b24f59e482") (at 136.000 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "fdec699b-3ce6-5718-86c8-5697e6c94b53")))
+	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "8dbca901-2af8-5c43-a15b-537d60e6e147") (at 136.800 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "c18828ba-5937-5d14-97a4-b7c22531c2e3")))
+	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "0ce35a88-6838-552e-a6e6-f483c39d54ce") (at 137.600 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "af08f126-5814-5836-99cc-e1b03acd80cc")))
+	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "e3fd4202-b546-5a76-834b-1d1d7d3eee53") (at 138.400 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "0e35d3b6-d459-5b67-9631-fb80f66d674d")))
+	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "3d7728fe-c2ce-59a1-887f-d4b4d82d5984") (at 139.200 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "32cf1193-9fad-5006-91de-9e9c15d5609c")))
+	(footprint "MountingHole:MountingHole_0.5mm_Bite" (layer "F.Cu") (uuid "3a4c3594-2b49-596f-a31d-827f29adea4e") (at 140.000 155.250) (attr exclude_from_pos_files exclude_from_bom board_only) (pad "" np_thru_hole circle (at 0 0) (size 0.5 0.5) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "2b9143b9-d100-591f-81d3-5fe313b1e5cd")))
 	(footprint "OpenESC:CAP-TH_L5.5-W3.8-P5.08-D0.5"
 		(layer "B.Cu")
 		(uuid "0c68d63a-cddf-5a00-8832-3acdbb789ca1")
-		(at 140.0000 212.9600 90)
+		(at 140.0000 210.9600 90)
 		(descr "CAP-TH_L5.5-W3.8-P5.08-D0.5 - converted from LCSC/EasyEDA footprint of CD1H106KC9IER2F100 (C2761740)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "C103"
@@ -404,7 +407,7 @@
 	(footprint "OpenESC:CAP-TH_L5.5-W3.8-P5.08-D0.5"
 		(layer "B.Cu")
 		(uuid "34827610-9541-558b-8f51-90eb0bd7f743")
-		(at 150.5400 215.0000)
+		(at 150.5400 213.0000)
 		(descr "CAP-TH_L5.5-W3.8-P5.08-D0.5 - converted from LCSC/EasyEDA footprint of CD1H106KC9IER2F100 (C2761740)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "C104"
@@ -613,7 +616,7 @@
 	(footprint "OpenESC:CAP-TH_L5.5-W3.8-P5.08-D0.5"
 		(layer "B.Cu")
 		(uuid "6ebe9f9e-0443-5122-bfac-db78f6af1988")
-		(at 155.0000 212.9600 90)
+		(at 155.0000 210.9600 90)
 		(descr "CAP-TH_L5.5-W3.8-P5.08-D0.5 - converted from LCSC/EasyEDA footprint of CD1H106KC9IER2F100 (C2761740)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "C105"
@@ -822,7 +825,7 @@
 	(footprint "OpenESC:CAP-TH_L5.5-W3.8-P5.08-D0.5"
 		(layer "B.Cu")
 		(uuid "627c84e3-ea61-5657-91a1-26f0e1f28e91")
-		(at 106.1900 134.9397 90)
+		(at 106.1900 146.7897 90)
 		(descr "CAP-TH_L5.5-W3.8-P5.08-D0.5 - converted from LCSC/EasyEDA footprint of CD1H106KC9IER2F100 (C2761740)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "C201"
@@ -1031,7 +1034,7 @@
 	(footprint "OpenESC:CAP-TH_L5.5-W3.8-P5.08-D0.5"
 		(layer "B.Cu")
 		(uuid "e468e533-d6ff-5f69-a1ee-95af2659635d")
-		(at 116.7900 134.9397 90)
+		(at 111.7900 146.7897 90)
 		(descr "CAP-TH_L5.5-W3.8-P5.08-D0.5 - converted from LCSC/EasyEDA footprint of CD1H106KC9IER2F100 (C2761740)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "C202"
@@ -1240,7 +1243,7 @@
 	(footprint "OpenESC:CAP-TH_L5.5-W3.8-P5.08-D0.5"
 		(layer "B.Cu")
 		(uuid "84a2ad6c-7ce3-5885-9eec-f47290817586")
-		(at 127.3900 134.9397 90)
+		(at 133.3900 143.2897 90)
 		(descr "CAP-TH_L5.5-W3.8-P5.08-D0.5 - converted from LCSC/EasyEDA footprint of CD1H106KC9IER2F100 (C2761740)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "C203"
@@ -1449,7 +1452,7 @@
 	(footprint "OpenESC:CAP-TH_L5.5-W3.8-P5.08-D0.5"
 		(layer "B.Cu")
 		(uuid "b2d2c4e5-e2ae-5a8a-a2fb-1ea4c2736d3b")
-		(at 106.1900 127.4397 90)
+		(at 106.1900 124.5897 90)
 		(descr "CAP-TH_L5.5-W3.8-P5.08-D0.5 - converted from LCSC/EasyEDA footprint of CD1H106KC9IER2F100 (C2761740)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "C204"
@@ -1658,7 +1661,7 @@
 	(footprint "OpenESC:CAP-TH_L5.5-W3.8-P5.08-D0.5"
 		(layer "B.Cu")
 		(uuid "da349f8d-17bc-58da-9106-4ea7bec36208")
-		(at 116.7900 127.4397 90)
+		(at 116.7900 124.5897 90)
 		(descr "CAP-TH_L5.5-W3.8-P5.08-D0.5 - converted from LCSC/EasyEDA footprint of CD1H106KC9IER2F100 (C2761740)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "C205"
@@ -1867,7 +1870,7 @@
 	(footprint "OpenESC:CAP-TH_L5.5-W3.8-P5.08-D0.5"
 		(layer "B.Cu")
 		(uuid "7dbdd73f-a08e-52ca-9376-daf80512a657")
-		(at 133.3900 134.9397 90)
+		(at 127.3900 124.5897 90)
 		(descr "CAP-TH_L5.5-W3.8-P5.08-D0.5 - converted from LCSC/EasyEDA footprint of CD1H106KC9IER2F100 (C2761740)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "C206"
@@ -2076,7 +2079,7 @@
 	(footprint "OpenESC:CAP-TH_L5.84-W3.18-P5.08_C322C104K5R5TA7301"
 		(layer "B.Cu")
 		(uuid "bfecb775-4b50-52b1-adde-594a7a16df40")
-		(at 106.1900 142.4397 90)
+		(at 106.1900 131.9897 90)
 		(descr "KEMET C322C104K5R5TA7301 radial, 5.08 mm lead spacing; body outline = datasheet max L (C32x table). Verify vs datasheet")
 		(tags "radial capacitor THT")
 		(property "Reference" "C207"
@@ -2265,7 +2268,7 @@
 	(footprint "OpenESC:CAP-TH_L5.84-W3.18-P5.08_C322C104K5R5TA7301"
 		(layer "B.Cu")
 		(uuid "1ab1c751-6d78-5805-ba20-c1b1c33608f0")
-		(at 116.7900 142.4397 90)
+		(at 116.7900 131.9897 90)
 		(descr "KEMET C322C104K5R5TA7301 radial, 5.08 mm lead spacing; body outline = datasheet max L (C32x table). Verify vs datasheet")
 		(tags "radial capacitor THT")
 		(property "Reference" "C208"
@@ -2454,7 +2457,7 @@
 	(footprint "OpenESC:CAP-TH_L5.84-W3.18-P5.08_C322C104K5R5TA7301"
 		(layer "B.Cu")
 		(uuid "b4d7ecf8-59a1-5e28-91ef-f5badb9b0a45")
-		(at 133.4300 130.9797)
+		(at 127.3900 131.9897 90)
 		(descr "KEMET C322C104K5R5TA7301 radial, 5.08 mm lead spacing; body outline = datasheet max L (C32x table). Verify vs datasheet")
 		(tags "radial capacitor THT")
 		(property "Reference" "C209"
@@ -2643,7 +2646,7 @@
 	(footprint "OpenESC:CAP-TH_L5.84-W3.18-P5.08_C322C104K5R5TA7301"
 		(layer "B.Cu")
 		(uuid "04e8177a-361d-51e5-81ab-092642b1de61")
-		(at 131.7629 113.0500)
+		(at 106.1900 139.3897 90)
 		(descr "KEMET C322C104K5R5TA7301 radial, 5.08 mm lead spacing; body outline = datasheet max L (C32x table). Verify vs datasheet")
 		(tags "radial capacitor THT")
 		(property "Reference" "C210"
@@ -2832,7 +2835,7 @@
 	(footprint "OpenESC:CAP-TH_L5.84-W3.18-P5.08_C322C104K5R5TA7301"
 		(layer "B.Cu")
 		(uuid "9bfc51e3-6002-5ba6-ad77-6b61830117e2")
-		(at 131.7629 119.0500)
+		(at 116.7900 139.3897 90)
 		(descr "KEMET C322C104K5R5TA7301 radial, 5.08 mm lead spacing; body outline = datasheet max L (C32x table). Verify vs datasheet")
 		(tags "radial capacitor THT")
 		(property "Reference" "C211"
@@ -3021,7 +3024,7 @@
 	(footprint "OpenESC:CAP-TH_L5.84-W3.18-P5.08_C322C104K5R5TA7301"
 		(layer "B.Cu")
 		(uuid "f3d131ec-0479-54e1-bd9c-d4991a71f580")
-		(at 122.7229 107.0101 90)
+		(at 127.3900 139.3897 90)
 		(descr "KEMET C322C104K5R5TA7301 radial, 5.08 mm lead spacing; body outline = datasheet max L (C32x table). Verify vs datasheet")
 		(tags "radial capacitor THT")
 		(property "Reference" "C212"
@@ -3210,7 +3213,7 @@
 	(footprint "OpenESC:CAP-TH_L5.5-W3.8-P5.08-D0.5"
 		(layer "B.Cu")
 		(uuid "420d6cf4-862a-5a79-a7f7-520ffbbb4e7b")
-		(at 134.0400 142.2300 90)
+		(at 134.0400 135.2300 90)
 		(descr "CAP-TH_L5.5-W3.8-P5.08-D0.5 - converted from LCSC/EasyEDA footprint of CD1H106KC9IER2F100 (C2761740)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "C213"
@@ -3626,54 +3629,58 @@
 		(sheetfile "openesc.kicad_sch")
 	)
 	(footprint "OpenESC:CAP-TH_L5.5-W3.8-P5.08-D0.5"
-		(layer "F.Cu")
+		(layer "B.Cu")
 		(uuid "2ccb53b0-b0fb-52f4-9a0e-93cc7e2fce51")
-		(at 129.2229 106.5901 90)
+		(at 135.2229 107.0101 90)
 		(descr "CAP-TH_L5.5-W3.8-P5.08-D0.5 - converted from LCSC/EasyEDA footprint of CD1H106KC9IER2F100 (C2761740)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "C215"
-			(at 0 -3.4 0)
-			(layer "F.SilkS")
+			(at -0 -3.4 0)
+			(layer "B.SilkS")
 			(effects
 				(font
 					(size 1 1)
 					(thickness 0.15)
 				)
+				(justify mirror)
 			)
 		)
 		(property "Value" "10uF/50V"
-			(at 0 3.4 0)
-			(layer "F.Fab")
+			(at -0 3.4 0)
+			(layer "B.Fab")
 			(effects
 				(font
 					(size 1 1)
 					(thickness 0.15)
 				)
+				(justify mirror)
 			)
 		)
 		(property "Datasheet" "${KIPRJMOD}/../../docs/datasheets/CD1H106KC9IER2F100_C2761740.pdf"
-			(at 0 0 0)
-			(layer "F.Fab")
+			(at -0 0 0)
+			(layer "B.Fab")
 			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify mirror)
 			)
 		)
 		(property "Description" "Dersonic - 10uF 50V X5R ceramic, radial"
-			(at 0 0 0)
-			(layer "F.Fab")
+			(at -0 0 0)
+			(layer "B.Fab")
 			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify mirror)
 			)
 		)
 		(attr through_hole)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at -0 0)
 			(size 1.6 1.6)
 			(drill 0.9)
 			(layers "*.Cu" "*.Mask")
@@ -3681,7 +3688,7 @@
 			(net 2 "+3V3")
 		)
 		(pad "2" thru_hole circle
-			(at 5.08 0)
+			(at -5.08 0)
 			(size 1.6 1.6)
 			(drill 0.9)
 			(layers "*.Cu" "*.Mask")
@@ -3689,74 +3696,74 @@
 			(net 13 "GND")
 		)
 		(fp_line
-			(start -0.21 -1.9)
-			(end 5.29 -1.9)
+			(start 0.21 -1.9)
+			(end -5.29 -1.9)
 			(stroke
 				(width 0.254)
 				(type solid)
 			)
-			(layer "F.SilkS")
+			(layer "B.SilkS")
 			(uuid "d31d0463-f1e0-5e77-aabc-72ab67d6b395")
 		)
 		(fp_line
-			(start -0.21 1.9)
-			(end 5.29 1.9)
+			(start 0.21 1.9)
+			(end -5.29 1.9)
 			(stroke
 				(width 0.254)
 				(type solid)
 			)
-			(layer "F.SilkS")
+			(layer "B.SilkS")
 			(uuid "3a909507-ace9-504e-ac9a-71079e9ad6ba")
 		)
 		(fp_line
-			(start -0.21 -1.9)
-			(end -0.21 -1.0095)
+			(start 0.21 -1.9)
+			(end 0.21 -1.0095)
 			(stroke
 				(width 0.254)
 				(type solid)
 			)
-			(layer "F.SilkS")
+			(layer "B.SilkS")
 			(uuid "357aacdb-eeef-5a4e-8c70-638491503020")
 		)
 		(fp_line
-			(start -0.21 1.0095)
-			(end -0.21 1.9)
+			(start 0.21 1.0095)
+			(end 0.21 1.9)
 			(stroke
 				(width 0.254)
 				(type solid)
 			)
-			(layer "F.SilkS")
+			(layer "B.SilkS")
 			(uuid "a7dd5d02-0fd6-51b8-ab2e-fbea3760a87d")
 		)
 		(fp_line
-			(start 5.29 -1.9)
-			(end 5.29 -1.0095)
+			(start -5.29 -1.9)
+			(end -5.29 -1.0095)
 			(stroke
 				(width 0.254)
 				(type solid)
 			)
-			(layer "F.SilkS")
+			(layer "B.SilkS")
 			(uuid "bab99ef0-42f6-5de2-a524-167a26a76222")
 		)
 		(fp_line
-			(start 5.29 1.0095)
-			(end 5.29 1.9)
+			(start -5.29 1.0095)
+			(end -5.29 1.9)
 			(stroke
 				(width 0.254)
 				(type solid)
 			)
-			(layer "F.SilkS")
+			(layer "B.SilkS")
 			(uuid "90448019-a516-5b68-8ff6-79437abd2594")
 		)
 		(fp_rect
-			(start -1.05 -2.15)
-			(end 6.13 2.15)
+			(start 1.05 -2.15)
+			(end -6.13 2.15)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(fill none)
-			(layer "F.CrtYd")
+			(layer "B.CrtYd")
 			(uuid "6a1facb1-b022-5725-a0fc-cdbfe6831556")
 		)
 		(embedded_fonts no)
@@ -3772,53 +3779,58 @@
 			)
 		)
 		(property "LCSC" "C2761740"
-			(at 0 0 0)
-			(layer "F.Fab")
+			(at -0 0 0)
+			(layer "B.Fab")
 			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify mirror)
 			)
 		)
 		(property "MPN" "CD1H106KC9IER2F100"
-			(at 0 0 0)
-			(layer "F.Fab")
+			(at -0 0 0)
+			(layer "B.Fab")
 			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify mirror)
 			)
 		)
 		(property "Manufacturer" "Dersonic"
-			(at 0 0 0)
-			(layer "F.Fab")
+			(at -0 0 0)
+			(layer "B.Fab")
 			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify mirror)
 			)
 		)
 		(property "Package" "Radial P=5.08mm"
-			(at 0 0 0)
-			(layer "F.Fab")
+			(at -0 0 0)
+			(layer "B.Fab")
 			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify mirror)
 			)
 		)
 		(property "Footprint" "OpenESC:CAP-TH_L5.5-W3.8-P5.08-D0.5"
-			(at 0 0 0)
-			(layer "F.Fab")
+			(at -0 0 0)
+			(layer "B.Fab")
 			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify mirror)
 			)
 		)
 		(path "//82d84caa-e704-57c5-870e-cd9d751839f9")
@@ -3828,7 +3840,7 @@
 	(footprint "OpenESC:CAP-TH_L5.5-W3.8-P5.08-D0.5"
 		(layer "B.Cu")
 		(uuid "b9562c1b-afcf-5bc2-8ed7-4d01b3a71c77")
-		(at 135.2229 114.5101 90)
+		(at 123.2229 107.0101 90)
 		(descr "CAP-TH_L5.5-W3.8-P5.08-D0.5 - converted from LCSC/EasyEDA footprint of CD1H106KC9IER2F100 (C2761740)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "C216"
@@ -4037,7 +4049,7 @@
 	(footprint "OpenESC:CAP-TH_L5.84-W3.18-P5.08_C322C104K5R5TA7301"
 		(layer "B.Cu")
 		(uuid "d5eeceae-a1bf-5821-b4fe-b448eb4d7522")
-		(at 135.7229 107.0101 90)
+		(at 131.7629 113.0500)
 		(descr "KEMET C322C104K5R5TA7301 radial, 5.08 mm lead spacing; body outline = datasheet max L (C32x table). Verify vs datasheet")
 		(tags "radial capacitor THT")
 		(property "Reference" "C217"
@@ -4226,7 +4238,7 @@
 	(footprint "OpenESC:CAP-TH_L5.84-W3.18-P5.08_C322C104K5R5TA7301"
 		(layer "B.Cu")
 		(uuid "a2806a2e-f4f4-5bad-9f76-dfd22d56aea2")
-		(at 122.7229 114.5101 90)
+		(at 135.2629 119.0500)
 		(descr "KEMET C322C104K5R5TA7301 radial, 5.08 mm lead spacing; body outline = datasheet max L (C32x table). Verify vs datasheet")
 		(tags "radial capacitor THT")
 		(property "Reference" "C218"
@@ -4415,7 +4427,7 @@
 	(footprint "OpenESC:CAP-TH_L5.84-W3.18-P5.08_C322C104K5R5TA7301"
 		(layer "B.Cu")
 		(uuid "32efed4b-b60d-567d-b1c0-f681d3718c2b")
-		(at 110.5400 110.0000)
+		(at 146.5400 113.0500)
 		(descr "KEMET C322C104K5R5TA7301 radial, 5.08 mm lead spacing; body outline = datasheet max L (C32x table). Verify vs datasheet")
 		(tags "radial capacitor THT")
 		(property "Reference" "C219"
@@ -4604,7 +4616,7 @@
 	(footprint "OpenESC:DO-41_BD2.4-L4.7-P8.70-D0.6-RD"
 		(layer "F.Cu")
 		(uuid "7367b9c2-bd0a-5ff9-ac56-1ccf39a719c1")
-		(at 125.2000 170.4500 270)
+		(at 125.2000 168.4500 270)
 		(descr "DO-41_BD2.4-L4.7-P8.70-D0.6-RD - converted from LCSC/EasyEDA footprint of UF4007 (C54426167)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "D101"
@@ -4854,7 +4866,7 @@
 	(footprint "OpenESC:DO-41_BD2.4-L4.7-P8.70-D0.6-RD"
 		(layer "F.Cu")
 		(uuid "1013ddbb-da2a-5682-8ecf-67671057ab5e")
-		(at 134.8500 170.4500 270)
+		(at 134.8500 168.4500 270)
 		(descr "DO-41_BD2.4-L4.7-P8.70-D0.6-RD - converted from LCSC/EasyEDA footprint of UF4007 (C54426167)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "D102"
@@ -5104,7 +5116,7 @@
 	(footprint "OpenESC:DO-41_BD2.4-L4.7-P8.70-D0.6-RD"
 		(layer "F.Cu")
 		(uuid "1b79aaa0-7390-58b2-8d30-b1c07c47e225")
-		(at 125.2000 183.5500 270)
+		(at 125.2000 181.5500 270)
 		(descr "DO-41_BD2.4-L4.7-P8.70-D0.6-RD - converted from LCSC/EasyEDA footprint of UF4007 (C54426167)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "D103"
@@ -5354,7 +5366,7 @@
 	(footprint "OpenESC:DO-41_BD2.4-L4.7-P8.70-D0.6-RD"
 		(layer "F.Cu")
 		(uuid "6c707b29-1f8b-5a17-af59-54049086ee85")
-		(at 134.8500 183.5500 270)
+		(at 134.8500 181.5500 270)
 		(descr "DO-41_BD2.4-L4.7-P8.70-D0.6-RD - converted from LCSC/EasyEDA footprint of UF4007 (C54426167)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "D104"
@@ -5604,7 +5616,7 @@
 	(footprint "OpenESC:DO-41_BD2.4-L4.7-P8.70-D0.6-RD"
 		(layer "F.Cu")
 		(uuid "8ed9b657-c8c6-58ca-8402-38dbd7d3ff27")
-		(at 125.2000 196.6500 270)
+		(at 125.2000 194.6500 270)
 		(descr "DO-41_BD2.4-L4.7-P8.70-D0.6-RD - converted from LCSC/EasyEDA footprint of UF4007 (C54426167)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "D105"
@@ -5854,7 +5866,7 @@
 	(footprint "OpenESC:DO-41_BD2.4-L4.7-P8.70-D0.6-RD"
 		(layer "F.Cu")
 		(uuid "af783157-90e5-55f8-8126-30d3acba125d")
-		(at 134.8500 196.6500 270)
+		(at 134.8500 194.6500 270)
 		(descr "DO-41_BD2.4-L4.7-P8.70-D0.6-RD - converted from LCSC/EasyEDA footprint of UF4007 (C54426167)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "D106"
@@ -6104,7 +6116,7 @@
 	(footprint "OpenESC:DO-15_BD3.1-L6.7-P10.70-D0.9-FD"
 		(layer "F.Cu")
 		(uuid "4bcc74d8-c1c9-5b11-9810-e820b5171716")
-		(at 137.6500 216.0000)
+		(at 137.6500 214.0000)
 		(descr "DO-15_BD3.1-L6.7-P10.70-D0.9-FD - converted from LCSC/EasyEDA footprint of P6KE33A (C10256)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "D107"
@@ -6324,7 +6336,7 @@
 	(footprint "OpenESC:DO-41_BD2.4-L4.7-P8.70-D0.6-RD"
 		(layer "F.Cu")
 		(uuid "c8097332-a506-5803-84a3-cdd237861fba")
-		(at 101.8400 123.4797)
+		(at 101.8400 120.4797)
 		(descr "DO-41_BD2.4-L4.7-P8.70-D0.6-RD - converted from LCSC/EasyEDA footprint of UF4007 (C54426167)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "D201"
@@ -6574,7 +6586,7 @@
 	(footprint "OpenESC:DO-41_BD2.4-L4.7-P8.70-D0.6-RD"
 		(layer "F.Cu")
 		(uuid "97a5cdac-ebb5-5d8e-a760-d5edf70ad41a")
-		(at 112.9400 123.4797)
+		(at 112.9400 120.4797)
 		(descr "DO-41_BD2.4-L4.7-P8.70-D0.6-RD - converted from LCSC/EasyEDA footprint of UF4007 (C54426167)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "D202"
@@ -6824,7 +6836,7 @@
 	(footprint "OpenESC:DO-41_BD2.4-L4.7-P8.70-D0.6-RD"
 		(layer "F.Cu")
 		(uuid "50ba7a8b-b130-564c-ae45-b751e533a4c7")
-		(at 124.0400 123.4797)
+		(at 124.0400 120.4797)
 		(descr "DO-41_BD2.4-L4.7-P8.70-D0.6-RD - converted from LCSC/EasyEDA footprint of UF4007 (C54426167)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "D203"
@@ -7074,7 +7086,7 @@
 	(footprint "MountingHole:MountingHole_3.2mm_M3_Pad"
 		(layer "F.Cu")
 		(uuid "90cbcccc-c396-5e77-87c8-d34dc1c8ad1c")
-		(at 103.3400 174.8000)
+		(at 103.3400 172.8000)
 		(descr "Mounting Hole 3.2mm, M3, generated by kicad-footprint-generator mountinghole.py")
 		(tags "mountinghole M3")
 		(property "Reference" "H101"
@@ -7167,7 +7179,7 @@
 	(footprint "MountingHole:MountingHole_3.2mm_M3_Pad"
 		(layer "F.Cu")
 		(uuid "356490cf-9693-56f0-83e5-678cc85e1c55")
-		(at 156.6600 174.8000)
+		(at 156.6600 172.8000)
 		(descr "Mounting Hole 3.2mm, M3, generated by kicad-footprint-generator mountinghole.py")
 		(tags "mountinghole M3")
 		(property "Reference" "H102"
@@ -7260,7 +7272,7 @@
 	(footprint "MountingHole:MountingHole_3.2mm_M3_Pad"
 		(layer "F.Cu")
 		(uuid "4c811e2f-577c-59f5-96a4-16d96104ed67")
-		(at 103.3400 187.9000)
+		(at 103.3400 185.9000)
 		(descr "Mounting Hole 3.2mm, M3, generated by kicad-footprint-generator mountinghole.py")
 		(tags "mountinghole M3")
 		(property "Reference" "H103"
@@ -7353,7 +7365,7 @@
 	(footprint "MountingHole:MountingHole_3.2mm_M3_Pad"
 		(layer "F.Cu")
 		(uuid "81d2c404-e1ab-5434-9916-4e2a306a710d")
-		(at 156.6600 187.9000)
+		(at 156.6600 185.9000)
 		(descr "Mounting Hole 3.2mm, M3, generated by kicad-footprint-generator mountinghole.py")
 		(tags "mountinghole M3")
 		(property "Reference" "H104"
@@ -7446,7 +7458,7 @@
 	(footprint "MountingHole:MountingHole_3.2mm_M3_Pad"
 		(layer "F.Cu")
 		(uuid "21b3d6a8-a097-50c1-8eef-d2974fda86a5")
-		(at 103.3400 201.0000)
+		(at 103.3400 199.0000)
 		(descr "Mounting Hole 3.2mm, M3, generated by kicad-footprint-generator mountinghole.py")
 		(tags "mountinghole M3")
 		(property "Reference" "H105"
@@ -7539,7 +7551,7 @@
 	(footprint "MountingHole:MountingHole_3.2mm_M3_Pad"
 		(layer "F.Cu")
 		(uuid "7f66f4ca-96e4-5b32-a188-054bd9b53132")
-		(at 156.6600 201.0000)
+		(at 156.6600 199.0000)
 		(descr "Mounting Hole 3.2mm, M3, generated by kicad-footprint-generator mountinghole.py")
 		(tags "mountinghole M3")
 		(property "Reference" "H106"
@@ -7632,7 +7644,7 @@
 	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x12_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "29385edf-7442-5879-a1a3-62af14ea344e")
-		(at 116.0000 163.0000 90)
+		(at 116.0000 161.0000 90)
 		(descr "Through hole straight pin header, 1x12, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x12 2.54mm single row")
 		(property "Reference" "J101"
@@ -7932,7 +7944,7 @@
 	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x12_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "17587bec-5115-5b36-abc6-c679e62a18d9")
-		(at 129.0000 210.5000 90)
+		(at 129.0000 208.5000 90)
 		(descr "Through hole straight pin header, 1x12, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x12 2.54mm single row")
 		(property "Reference" "J102"
@@ -9140,7 +9152,7 @@
 	(footprint "NetTie:NetTie-2_SMD_Pad0.5mm"
 		(layer "F.Cu")
 		(uuid "ee8426ce-7270-5102-9c9f-302dc5292cbf")
-		(at 128.1500 221.1750)
+		(at 128.1500 219.1750)
 		(descr "Net tie, 2 pin, 0.5mm square SMD pads")
 		(tags "net tie")
 		(property "Reference" "NT101"
@@ -9243,7 +9255,7 @@
 	(footprint "NetTie:NetTie-2_SMD_Pad0.5mm"
 		(layer "F.Cu")
 		(uuid "e9fa781f-d7ae-5bcf-ac4b-c6e0e6ff89e7")
-		(at 123.6500 216.6750 90)
+		(at 123.6500 214.6750 90)
 		(descr "Net tie, 2 pin, 0.5mm square SMD pads")
 		(tags "net tie")
 		(property "Reference" "NT102"
@@ -9346,7 +9358,7 @@
 	(footprint "OpenESC:WirePad_14AWG_Drill2.2_Pad4.5"
 		(layer "F.Cu")
 		(uuid "5e68f418-9e15-5406-8533-10a2db987192")
-		(at 109.0000 222.0000)
+		(at 109.0000 220.0000)
 		(descr "Wire solder pad for 14 AWG: 2.2 mm drill, 4.5 mm pad (spec 3.6)")
 		(property "Reference" "P101"
 			(at 0 -4.1 0)
@@ -9437,7 +9449,7 @@
 	(footprint "OpenESC:WirePad_14AWG_Drill2.2_Pad4.5"
 		(layer "F.Cu")
 		(uuid "63c554b2-7030-53b2-93a1-331a09c92c32")
-		(at 115.2000 222.0000)
+		(at 115.2000 220.0000)
 		(descr "Wire solder pad for 14 AWG: 2.2 mm drill, 4.5 mm pad (spec 3.6)")
 		(property "Reference" "P102"
 			(at 0 -4.1 0)
@@ -9528,7 +9540,7 @@
 	(footprint "OpenESC:WirePad_14AWG_Drill2.2_Pad4.5"
 		(layer "F.Cu")
 		(uuid "69f26301-1cff-587a-9dfe-b28af8c06ea9")
-		(at 137.0000 223.0000)
+		(at 137.0000 221.0000)
 		(descr "Wire solder pad for 14 AWG: 2.2 mm drill, 4.5 mm pad (spec 3.6)")
 		(property "Reference" "P103"
 			(at 0 -4.1 0)
@@ -9619,7 +9631,7 @@
 	(footprint "OpenESC:WirePad_14AWG_Drill2.2_Pad4.5"
 		(layer "F.Cu")
 		(uuid "0591fcb1-e575-577a-8362-773a17ec6a44")
-		(at 143.2000 222.0000)
+		(at 143.2000 220.0000)
 		(descr "Wire solder pad for 14 AWG: 2.2 mm drill, 4.5 mm pad (spec 3.6)")
 		(property "Reference" "P104"
 			(at 0 -4.1 0)
@@ -9710,7 +9722,7 @@
 	(footprint "OpenESC:WirePad_14AWG_Drill2.2_Pad4.5"
 		(layer "F.Cu")
 		(uuid "41a999f2-d791-518b-bdc5-1e4c67295310")
-		(at 149.4000 222.0000)
+		(at 149.4000 220.0000)
 		(descr "Wire solder pad for 14 AWG: 2.2 mm drill, 4.5 mm pad (spec 3.6)")
 		(property "Reference" "P105"
 			(at 0 -4.1 0)
@@ -9801,7 +9813,7 @@
 	(footprint "OpenESC:WirePad_14AWG_Drill2.2_Pad4.5"
 		(layer "F.Cu")
 		(uuid "ab6e5c82-fb56-57a6-8254-0084dcd433ad")
-		(at 150.0000 122.0000)
+		(at 145.5000 121.0000)
 		(descr "Wire solder pad for 14 AWG: 2.2 mm drill, 4.5 mm pad (spec 3.6)")
 		(property "Reference" "P201"
 			(at 0 -4.1 0)
@@ -9892,7 +9904,7 @@
 	(footprint "OpenESC:WirePad_14AWG_Drill2.2_Pad4.5"
 		(layer "F.Cu")
 		(uuid "8675d30e-f8bd-59b4-bf80-599109971880")
-		(at 156.2000 122.0000)
+		(at 151.7000 121.0000)
 		(descr "Wire solder pad for 14 AWG: 2.2 mm drill, 4.5 mm pad (spec 3.6)")
 		(property "Reference" "P202"
 			(at 0 -4.1 0)
@@ -9983,7 +9995,7 @@
 	(footprint "OpenESC:WirePad_14AWG_Drill2.2_Pad4.5"
 		(layer "F.Cu")
 		(uuid "5908d84e-40c0-568c-bc55-c678e2dd7f0e")
-		(at 154.9000 116.0000)
+		(at 154.9000 115.0000)
 		(descr "Wire solder pad for 14 AWG: 2.2 mm drill, 4.5 mm pad (spec 3.6)")
 		(property "Reference" "P203"
 			(at 0 -4.1 0)
@@ -10074,7 +10086,7 @@
 	(footprint "Package_TO_SOT_THT:TO-220-3_Horizontal_TabDown"
 		(layer "F.Cu")
 		(uuid "7c389483-321d-5b21-ad30-24f90a75d8b3")
-		(at 120.0000 177.3400 90)
+		(at 120.0000 175.3400 90)
 		(descr "TO-220-3, Horizontal, RM 2.54mm, see https://www.vishay.com/docs/66542/to-220-1.pdf")
 		(tags "TO-220-3 Horizontal RM 2.54mm")
 		(property "Reference" "Q101"
@@ -10635,7 +10647,7 @@
 	(footprint "Package_TO_SOT_THT:TO-220-3_Horizontal_TabDown"
 		(layer "F.Cu")
 		(uuid "9cfbc44e-2b61-5e6f-a366-9d3f084317d8")
-		(at 140.0000 172.2600 270)
+		(at 140.0000 170.2600 270)
 		(descr "TO-220-3, Horizontal, RM 2.54mm, see https://www.vishay.com/docs/66542/to-220-1.pdf")
 		(tags "TO-220-3 Horizontal RM 2.54mm")
 		(property "Reference" "Q102"
@@ -11196,7 +11208,7 @@
 	(footprint "Package_TO_SOT_THT:TO-220-3_Horizontal_TabDown"
 		(layer "F.Cu")
 		(uuid "c328afe8-05e5-595a-89c8-d505bd642731")
-		(at 120.0000 190.4400 90)
+		(at 120.0000 188.4400 90)
 		(descr "TO-220-3, Horizontal, RM 2.54mm, see https://www.vishay.com/docs/66542/to-220-1.pdf")
 		(tags "TO-220-3 Horizontal RM 2.54mm")
 		(property "Reference" "Q103"
@@ -11757,7 +11769,7 @@
 	(footprint "Package_TO_SOT_THT:TO-220-3_Horizontal_TabDown"
 		(layer "F.Cu")
 		(uuid "9ef610e6-adc1-570a-81c3-4730f865480d")
-		(at 140.0000 185.3600 270)
+		(at 140.0000 183.3600 270)
 		(descr "TO-220-3, Horizontal, RM 2.54mm, see https://www.vishay.com/docs/66542/to-220-1.pdf")
 		(tags "TO-220-3 Horizontal RM 2.54mm")
 		(property "Reference" "Q104"
@@ -12318,7 +12330,7 @@
 	(footprint "Package_TO_SOT_THT:TO-220-3_Horizontal_TabDown"
 		(layer "F.Cu")
 		(uuid "3b4c54af-9314-5009-bf2b-087778cde839")
-		(at 120.0000 203.5400 90)
+		(at 120.0000 201.5400 90)
 		(descr "TO-220-3, Horizontal, RM 2.54mm, see https://www.vishay.com/docs/66542/to-220-1.pdf")
 		(tags "TO-220-3 Horizontal RM 2.54mm")
 		(property "Reference" "Q105"
@@ -12879,7 +12891,7 @@
 	(footprint "Package_TO_SOT_THT:TO-220-3_Horizontal_TabDown"
 		(layer "F.Cu")
 		(uuid "8a1bc4b9-fd08-5095-8d9d-b6635418a3ab")
-		(at 140.0000 198.4600 270)
+		(at 140.0000 196.4600 270)
 		(descr "TO-220-3, Horizontal, RM 2.54mm, see https://www.vishay.com/docs/66542/to-220-1.pdf")
 		(tags "TO-220-3 Horizontal RM 2.54mm")
 		(property "Reference" "Q106"
@@ -13440,7 +13452,7 @@
 	(footprint "OpenESC:RES-TH_BD2.2-L6.5-P10.50-D0.6"
 		(layer "F.Cu")
 		(uuid "f36b08af-c835-5246-bedc-5fea53b200bb")
-		(at 122.4000 169.5500 270)
+		(at 122.4000 167.5500 270)
 		(descr "RES-TH_BD2.2-L6.5-P10.50-D0.6 - converted from LCSC/EasyEDA footprint of MFR0W4F100JA50 (C57437)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "R101"
@@ -13600,7 +13612,7 @@
 	(footprint "OpenESC:RES-TH_BD2.2-L6.5-P10.50-D0.6"
 		(layer "F.Cu")
 		(uuid "e02918bb-2939-5373-8607-2b9f80a42e80")
-		(at 137.6000 169.5500 270)
+		(at 137.6000 167.5500 270)
 		(descr "RES-TH_BD2.2-L6.5-P10.50-D0.6 - converted from LCSC/EasyEDA footprint of MFR0W4F100JA50 (C57437)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "R102"
@@ -13760,7 +13772,7 @@
 	(footprint "OpenESC:RES-TH_BD2.2-L6.5-P10.50-D0.6"
 		(layer "F.Cu")
 		(uuid "6b15bd18-0192-5583-8cd2-723ef18a08be")
-		(at 122.4000 182.6500 270)
+		(at 122.4000 180.6500 270)
 		(descr "RES-TH_BD2.2-L6.5-P10.50-D0.6 - converted from LCSC/EasyEDA footprint of MFR0W4F100JA50 (C57437)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "R103"
@@ -13920,7 +13932,7 @@
 	(footprint "OpenESC:RES-TH_BD2.2-L6.5-P10.50-D0.6"
 		(layer "F.Cu")
 		(uuid "392a37cd-0d91-53c7-a8ad-a17a42168e8b")
-		(at 137.6000 182.6500 270)
+		(at 137.6000 180.6500 270)
 		(descr "RES-TH_BD2.2-L6.5-P10.50-D0.6 - converted from LCSC/EasyEDA footprint of MFR0W4F100JA50 (C57437)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "R104"
@@ -14080,7 +14092,7 @@
 	(footprint "OpenESC:RES-TH_BD2.2-L6.5-P10.50-D0.6"
 		(layer "F.Cu")
 		(uuid "39edd62d-ba6f-5923-a0d2-2d01e4ebeba5")
-		(at 122.4000 195.7500 270)
+		(at 122.4000 193.7500 270)
 		(descr "RES-TH_BD2.2-L6.5-P10.50-D0.6 - converted from LCSC/EasyEDA footprint of MFR0W4F100JA50 (C57437)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "R105"
@@ -14240,7 +14252,7 @@
 	(footprint "OpenESC:RES-TH_BD2.2-L6.5-P10.50-D0.6"
 		(layer "F.Cu")
 		(uuid "4e41edb0-4511-5a81-b2f3-4c649d010fb5")
-		(at 137.6000 195.7500 270)
+		(at 137.6000 193.7500 270)
 		(descr "RES-TH_BD2.2-L6.5-P10.50-D0.6 - converted from LCSC/EasyEDA footprint of MFR0W4F100JA50 (C57437)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "R106"
@@ -14400,7 +14412,7 @@
 	(footprint "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6"
 		(layer "F.Cu")
 		(uuid "ad113725-0b21-5c92-96ef-e39b4fa0fbc0")
-		(at 128.4000 169.5500 270)
+		(at 128.4000 167.5500 270)
 		(descr "RES-TH_BD2.5-L6.5-P10.50-D0.6 - converted from LCSC/EasyEDA footprint of MFR0W4F1001A50 (C57435)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "R107"
@@ -14580,7 +14592,7 @@
 	(footprint "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6"
 		(layer "F.Cu")
 		(uuid "9463c286-95d8-58d2-aa76-920c1bdaf226")
-		(at 131.6000 169.5500 270)
+		(at 131.6000 167.5500 270)
 		(descr "RES-TH_BD2.5-L6.5-P10.50-D0.6 - converted from LCSC/EasyEDA footprint of MFR0W4F1001A50 (C57435)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "R108"
@@ -14760,7 +14772,7 @@
 	(footprint "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6"
 		(layer "F.Cu")
 		(uuid "3f97bd88-22a3-5369-a188-85aa60116aa8")
-		(at 128.4000 182.6500 270)
+		(at 128.4000 180.6500 270)
 		(descr "RES-TH_BD2.5-L6.5-P10.50-D0.6 - converted from LCSC/EasyEDA footprint of MFR0W4F1001A50 (C57435)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "R109"
@@ -14940,7 +14952,7 @@
 	(footprint "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6"
 		(layer "F.Cu")
 		(uuid "16472264-de23-53d3-996e-ea3deff6fd2f")
-		(at 131.6000 182.6500 270)
+		(at 131.6000 180.6500 270)
 		(descr "RES-TH_BD2.5-L6.5-P10.50-D0.6 - converted from LCSC/EasyEDA footprint of MFR0W4F1001A50 (C57435)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "R110"
@@ -15120,7 +15132,7 @@
 	(footprint "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6"
 		(layer "F.Cu")
 		(uuid "cabdbe6f-88af-5546-afdc-f4158ce668ab")
-		(at 128.4000 195.7500 270)
+		(at 128.4000 193.7500 270)
 		(descr "RES-TH_BD2.5-L6.5-P10.50-D0.6 - converted from LCSC/EasyEDA footprint of MFR0W4F1001A50 (C57435)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "R111"
@@ -15300,7 +15312,7 @@
 	(footprint "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6"
 		(layer "F.Cu")
 		(uuid "db704833-c78b-58f5-802b-80021ca05345")
-		(at 131.6000 195.7500 270)
+		(at 131.6000 193.7500 270)
 		(descr "RES-TH_BD2.5-L6.5-P10.50-D0.6 - converted from LCSC/EasyEDA footprint of MFR0W4F1001A50 (C57435)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "R112"
@@ -15480,7 +15492,7 @@
 	(footprint "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6"
 		(layer "B.Cu")
 		(uuid "a3a339e5-0f88-5da6-a2a5-25ec83e2e60f")
-		(at 117.2499 211.0000)
+		(at 117.2499 209.0000)
 		(descr "RES-TH_BD2.5-L6.5-P10.50-D0.6 - converted from LCSC/EasyEDA footprint of MFR0W4F1001A50 (C57435)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "R113"
@@ -15669,7 +15681,7 @@
 	(footprint "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6"
 		(layer "F.Cu")
 		(uuid "11d98092-d943-5eb8-bc19-60f42fe1ceee")
-		(at 104.2501 211.0000)
+		(at 104.2501 209.0000)
 		(descr "RES-TH_BD2.5-L6.5-P10.50-D0.6 - converted from LCSC/EasyEDA footprint of MFR0W4F1001A50 (C57435)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "R114"
@@ -15849,7 +15861,7 @@
 	(footprint "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6"
 		(layer "B.Cu")
 		(uuid "dfb98845-cc1a-593d-a46c-3e9322166c18")
-		(at 135.2500 213.0000)
+		(at 135.2500 211.0000)
 		(descr "RES-TH_BD2.5-L6.5-P10.50-D0.6 - converted from LCSC/EasyEDA footprint of MFR0W4F1001A50 (C57435)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "R115"
@@ -16038,7 +16050,7 @@
 	(footprint "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6"
 		(layer "B.Cu")
 		(uuid "4a94e299-4170-51fa-b11e-eb04ee036368")
-		(at 132.2500 216.5000)
+		(at 132.2500 214.5000)
 		(descr "RES-TH_BD2.5-L6.5-P10.50-D0.6 - converted from LCSC/EasyEDA footprint of MFR0W4F1001A50 (C57435)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "R116"
@@ -16227,7 +16239,7 @@
 	(footprint "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6"
 		(layer "F.Cu")
 		(uuid "f2c57c5c-ba67-5c0d-9e02-e3a323192a7a")
-		(at 157.5000 224.2500 90)
+		(at 157.5000 222.2500 90)
 		(descr "RES-TH_BD2.5-L6.5-P10.50-D0.6 - converted from LCSC/EasyEDA footprint of MFR0W4F1001A50 (C57435)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "R117"
@@ -16407,7 +16419,7 @@
 	(footprint "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6"
 		(layer "B.Cu")
 		(uuid "9b448f39-f3e8-51ca-9aac-b75ddb3ec9f3")
-		(at 133.2500 221.0000)
+		(at 133.2500 219.0000)
 		(descr "RES-TH_BD2.5-L6.5-P10.50-D0.6 - converted from LCSC/EasyEDA footprint of MFR0W4F1001A50 (C57435)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "R118"
@@ -16594,58 +16606,54 @@
 		(sheetfile "openesc.kicad_sch")
 	)
 	(footprint "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6"
-		(layer "B.Cu")
+		(layer "F.Cu")
 		(uuid "3056c2ea-1ab5-5ef4-9e64-7d92ad3bee03")
-		(at 115.2499 122.0000)
+		(at 112.2501 124.0500)
 		(descr "RES-TH_BD2.5-L6.5-P10.50-D0.6 - converted from LCSC/EasyEDA footprint of MFR0W4F1001A50 (C57435)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "R201"
-			(at -0 -2.75 0)
-			(layer "B.SilkS")
+			(at 0 -2.75 0)
+			(layer "F.SilkS")
 			(effects
 				(font
 					(size 1 1)
 					(thickness 0.15)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "10k"
-			(at -0 2.75 0)
-			(layer "B.Fab")
+			(at 0 2.75 0)
+			(layer "F.Fab")
 			(effects
 				(font
 					(size 1 1)
 					(thickness 0.15)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Datasheet" "${KIPRJMOD}/../../docs/datasheets/MFR0W4F_series_C57435-C57436-C57437.pdf"
-			(at -0 0 0)
-			(layer "B.Fab")
+			(at 0 0 0)
+			(layer "F.Fab")
 			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Description" "UNI-ROYAL - 10k 1/4W 1% metal film"
-			(at -0 0 0)
-			(layer "B.Fab")
+			(at 0 0 0)
+			(layer "F.Fab")
 			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify mirror)
 			)
 		)
 		(attr through_hole)
 		(pad "1" thru_hole circle
-			(at -0 0)
+			(at 0 0)
 			(size 1.8796 1.8796)
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
@@ -16653,7 +16661,7 @@
 			(net 29 "MCLR")
 		)
 		(pad "2" thru_hole circle
-			(at -10.4999 0)
+			(at 10.4999 0)
 			(size 1.8796 1.8796)
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
@@ -16661,54 +16669,54 @@
 			(net 2 "+3V3")
 		)
 		(fp_line
-			(start -8.4999 1.25)
-			(end -8.4999 -1.25)
+			(start 8.4999 1.25)
+			(end 8.4999 -1.25)
 			(stroke
 				(width 0.254)
 				(type solid)
 			)
-			(layer "B.SilkS")
+			(layer "F.SilkS")
 			(uuid "268ca302-d78e-5684-8347-9c5bc8a87268")
 		)
 		(fp_line
-			(start -1.9999 -1.25)
-			(end -8.4999 -1.25)
+			(start 1.9999 -1.25)
+			(end 8.4999 -1.25)
 			(stroke
 				(width 0.254)
 				(type solid)
 			)
-			(layer "B.SilkS")
+			(layer "F.SilkS")
 			(uuid "7aea7c07-3865-5dec-98ec-cebaff2db844")
 		)
 		(fp_line
-			(start -8.4999 1.25)
-			(end -1.9999 1.25)
+			(start 8.4999 1.25)
+			(end 1.9999 1.25)
 			(stroke
 				(width 0.254)
 				(type solid)
 			)
-			(layer "B.SilkS")
+			(layer "F.SilkS")
 			(uuid "390daa6d-9566-56eb-bb4b-c269b723b7ee")
 		)
 		(fp_line
-			(start -1.9999 1.25)
-			(end -1.9999 -1.25)
+			(start 1.9999 1.25)
+			(end 1.9999 -1.25)
 			(stroke
 				(width 0.254)
 				(type solid)
 			)
-			(layer "B.SilkS")
+			(layer "F.SilkS")
 			(uuid "94f73ecc-eab7-5b3f-86d3-6b4b1837beac")
 		)
 		(fp_rect
-			(start 1.1898 -1.5)
-			(end -11.6897 1.5)
+			(start -1.1898 -1.5)
+			(end 11.6897 1.5)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(fill none)
-			(layer "B.CrtYd")
+			(layer "F.CrtYd")
 			(uuid "0de1ab06-28c9-54e8-a118-06d83f8ad5ac")
 		)
 		(embedded_fonts no)
@@ -16724,58 +16732,53 @@
 			)
 		)
 		(property "LCSC" "C57436"
-			(at -0 0 0)
-			(layer "B.Fab")
+			(at 0 0 0)
+			(layer "F.Fab")
 			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify mirror)
 			)
 		)
 		(property "MPN" "MFR0W4F1002A50"
-			(at -0 0 0)
-			(layer "B.Fab")
+			(at 0 0 0)
+			(layer "F.Fab")
 			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL"
-			(at -0 0 0)
-			(layer "B.Fab")
+			(at 0 0 0)
+			(layer "F.Fab")
 			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Package" "Axial D2.2xL6.5mm"
-			(at -0 0 0)
-			(layer "B.Fab")
+			(at 0 0 0)
+			(layer "F.Fab")
 			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Footprint" "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6"
-			(at -0 0 0)
-			(layer "B.Fab")
+			(at 0 0 0)
+			(layer "F.Fab")
 			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify mirror)
 			)
 		)
 		(path "//76e48073-d333-5c8f-8fd9-ebde1ddacf35")
@@ -16785,7 +16788,7 @@
 	(footprint "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6"
 		(layer "F.Cu")
 		(uuid "ddfc4970-0d1e-56bb-955b-d2fb9da2550e")
-		(at 102.2501 120.0000)
+		(at 145.7500 125.5500)
 		(descr "RES-TH_BD2.5-L6.5-P10.50-D0.6 - converted from LCSC/EasyEDA footprint of MFR0W4F1001A50 (C57435)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "R202"
@@ -16965,7 +16968,7 @@
 	(footprint "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6"
 		(layer "B.Cu")
 		(uuid "24e8b3d8-d389-5cb9-8e61-e1e16dd23401")
-		(at 102.0000 116.2501 90)
+		(at 119.7499 113.0500)
 		(descr "RES-TH_BD2.5-L6.5-P10.50-D0.6 - converted from LCSC/EasyEDA footprint of MFR0W4F1001A50 (C57435)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "R203"
@@ -17154,7 +17157,7 @@
 	(footprint "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6"
 		(layer "B.Cu")
 		(uuid "62363a61-681d-5030-b0ec-b7e451cc5ced")
-		(at 115.2499 114.5000)
+		(at 144.7500 104.0500)
 		(descr "RES-TH_BD2.5-L6.5-P10.50-D0.6 - converted from LCSC/EasyEDA footprint of MFR0W4F1001A50 (C57435)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "R204"
@@ -17341,372 +17344,12 @@
 		(sheetfile "openesc.kicad_sch")
 	)
 	(footprint "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6"
-		(layer "F.Cu")
+		(layer "B.Cu")
 		(uuid "89c6b4b6-9531-5298-bba0-4bf01a92f70c")
-		(at 108.0000 117.2499 90)
+		(at 126.2499 120.0500)
 		(descr "RES-TH_BD2.5-L6.5-P10.50-D0.6 - converted from LCSC/EasyEDA footprint of MFR0W4F1001A50 (C57435)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "R205"
-			(at 0 -2.75 0)
-			(layer "F.SilkS")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "1k"
-			(at 0 2.75 0)
-			(layer "F.Fab")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "${KIPRJMOD}/../../docs/datasheets/MFR0W4F_series_C57435-C57436-C57437.pdf"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "UNI-ROYAL - 1k 1/4W 1% metal film"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(attr through_hole)
-		(pad "1" thru_hole circle
-			(at 0 0)
-			(size 1.8796 1.8796)
-			(drill 1)
-			(layers "*.Cu" "*.Mask")
-			(uuid "7e00b0d1-e4a4-5dfd-9127-ae3c05bd5b3a")
-			(net 30 "OA_FB")
-		)
-		(pad "2" thru_hole circle
-			(at 10.4999 0)
-			(size 1.8796 1.8796)
-			(drill 1)
-			(layers "*.Cu" "*.Mask")
-			(uuid "db4a93db-8b37-5e01-ad5d-cc8623476fe5")
-			(net 23 "ISENSE_N")
-		)
-		(fp_line
-			(start 8.4999 1.25)
-			(end 8.4999 -1.25)
-			(stroke
-				(width 0.254)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "268ca302-d78e-5684-8347-9c5bc8a87268")
-		)
-		(fp_line
-			(start 1.9999 -1.25)
-			(end 8.4999 -1.25)
-			(stroke
-				(width 0.254)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "7aea7c07-3865-5dec-98ec-cebaff2db844")
-		)
-		(fp_line
-			(start 8.4999 1.25)
-			(end 1.9999 1.25)
-			(stroke
-				(width 0.254)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "390daa6d-9566-56eb-bb4b-c269b723b7ee")
-		)
-		(fp_line
-			(start 1.9999 1.25)
-			(end 1.9999 -1.25)
-			(stroke
-				(width 0.254)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "94f73ecc-eab7-5b3f-86d3-6b4b1837beac")
-		)
-		(fp_rect
-			(start -1.1898 -1.5)
-			(end 11.6897 1.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill none)
-			(layer "F.CrtYd")
-			(uuid "0de1ab06-28c9-54e8-a118-06d83f8ad5ac")
-		)
-		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.5-L6.5-P10.50-D0.6.wrl"
-			(offset
-				(xyz 5.2549 -0 0)
-			)
-			(scale
-				(xyz 0.3937 0.3937 0.3937)
-			)
-			(rotate
-				(xyz -0 -0 -0)
-			)
-		)
-		(property "LCSC" "C57435"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "MFR0W4F1001A50"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Package" "Axial D2.2xL6.5mm"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "//05f76c84-7c89-5e9f-aa14-a84f415f9892")
-		(sheetname "")
-		(sheetfile "openesc.kicad_sch")
-	)
-	(footprint "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6"
-		(layer "F.Cu")
-		(uuid "ec2c2132-896f-5d42-ad3e-3550401c11a3")
-		(at 135.2500 122.0000)
-		(descr "RES-TH_BD2.5-L6.5-P10.50-D0.6 - converted from LCSC/EasyEDA footprint of MFR0W4F1001A50 (C57435)")
-		(tags "LCSC EasyEDA")
-		(property "Reference" "R208"
-			(at 0 -2.75 0)
-			(layer "F.SilkS")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "1k"
-			(at 0 2.75 0)
-			(layer "F.Fab")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "${KIPRJMOD}/../../docs/datasheets/MFR0W4F_series_C57435-C57436-C57437.pdf"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "UNI-ROYAL - 1k 1/4W 1% metal film"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(attr through_hole)
-		(pad "1" thru_hole circle
-			(at 0 0)
-			(size 1.8796 1.8796)
-			(drill 1)
-			(layers "*.Cu" "*.Mask")
-			(uuid "7e00b0d1-e4a4-5dfd-9127-ae3c05bd5b3a")
-			(net 38 "SIG_IN")
-		)
-		(pad "2" thru_hole circle
-			(at 10.4999 0)
-			(size 1.8796 1.8796)
-			(drill 1)
-			(layers "*.Cu" "*.Mask")
-			(uuid "db4a93db-8b37-5e01-ad5d-cc8623476fe5")
-			(net 39 "SIG_MCU")
-		)
-		(fp_line
-			(start 8.4999 1.25)
-			(end 8.4999 -1.25)
-			(stroke
-				(width 0.254)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "268ca302-d78e-5684-8347-9c5bc8a87268")
-		)
-		(fp_line
-			(start 1.9999 -1.25)
-			(end 8.4999 -1.25)
-			(stroke
-				(width 0.254)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "7aea7c07-3865-5dec-98ec-cebaff2db844")
-		)
-		(fp_line
-			(start 8.4999 1.25)
-			(end 1.9999 1.25)
-			(stroke
-				(width 0.254)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "390daa6d-9566-56eb-bb4b-c269b723b7ee")
-		)
-		(fp_line
-			(start 1.9999 1.25)
-			(end 1.9999 -1.25)
-			(stroke
-				(width 0.254)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "94f73ecc-eab7-5b3f-86d3-6b4b1837beac")
-		)
-		(fp_rect
-			(start -1.1898 -1.5)
-			(end 11.6897 1.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill none)
-			(layer "F.CrtYd")
-			(uuid "0de1ab06-28c9-54e8-a118-06d83f8ad5ac")
-		)
-		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.5-L6.5-P10.50-D0.6.wrl"
-			(offset
-				(xyz 5.2549 -0 0)
-			)
-			(scale
-				(xyz 0.3937 0.3937 0.3937)
-			)
-			(rotate
-				(xyz -0 -0 -0)
-			)
-		)
-		(property "LCSC" "C57435"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "MFR0W4F1001A50"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Package" "Axial D2.2xL6.5mm"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "//9968dca2-3d96-595f-b512-30ff750af69d")
-		(sheetname "")
-		(sheetfile "openesc.kicad_sch")
-	)
-	(footprint "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6"
-		(layer "B.Cu")
-		(uuid "e33d3578-835c-507d-af15-2843a6f24881")
-		(at 140.0000 114.7501 90)
-		(descr "RES-TH_BD2.5-L6.5-P10.50-D0.6 - converted from LCSC/EasyEDA footprint of MFR0W4F1001A50 (C57435)")
-		(tags "LCSC EasyEDA")
-		(property "Reference" "R209"
 			(at -0 -2.75 0)
 			(layer "B.SilkS")
 			(effects
@@ -17717,7 +17360,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "1k"
 			(at -0 2.75 0)
 			(layer "B.Fab")
 			(effects
@@ -17739,7 +17382,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "UNI-ROYAL - 10k 1/4W 1% metal film"
+		(property "Description" "UNI-ROYAL - 1k 1/4W 1% metal film"
 			(at -0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -17757,7 +17400,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(uuid "7e00b0d1-e4a4-5dfd-9127-ae3c05bd5b3a")
-			(net 39 "SIG_MCU")
+			(net 30 "OA_FB")
 		)
 		(pad "2" thru_hole circle
 			(at -10.4999 0)
@@ -17765,7 +17408,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(uuid "db4a93db-8b37-5e01-ad5d-cc8623476fe5")
-			(net 13 "GND")
+			(net 23 "ISENSE_N")
 		)
 		(fp_line
 			(start -8.4999 1.25)
@@ -17830,7 +17473,7 @@
 				(xyz -0 -0 -0)
 			)
 		)
-		(property "LCSC" "C57436"
+		(property "LCSC" "C57435"
 			(at -0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -17841,7 +17484,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "MFR0W4F1002A50"
+		(property "MPN" "MFR0W4F1001A50"
 			(at -0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -17885,6 +17528,375 @@
 				(justify mirror)
 			)
 		)
+		(path "//05f76c84-7c89-5e9f-aa14-a84f415f9892")
+		(sheetname "")
+		(sheetfile "openesc.kicad_sch")
+	)
+	(footprint "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6"
+		(layer "B.Cu")
+		(uuid "ec2c2132-896f-5d42-ad3e-3550401c11a3")
+		(at 141.7500 123.5500)
+		(descr "RES-TH_BD2.5-L6.5-P10.50-D0.6 - converted from LCSC/EasyEDA footprint of MFR0W4F1001A50 (C57435)")
+		(tags "LCSC EasyEDA")
+		(property "Reference" "R208"
+			(at -0 -2.75 0)
+			(layer "B.SilkS")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "1k"
+			(at -0 2.75 0)
+			(layer "B.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" "${KIPRJMOD}/../../docs/datasheets/MFR0W4F_series_C57435-C57436-C57437.pdf"
+			(at -0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "UNI-ROYAL - 1k 1/4W 1% metal film"
+			(at -0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr through_hole)
+		(pad "1" thru_hole circle
+			(at -0 0)
+			(size 1.8796 1.8796)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(uuid "7e00b0d1-e4a4-5dfd-9127-ae3c05bd5b3a")
+			(net 38 "SIG_IN")
+		)
+		(pad "2" thru_hole circle
+			(at -10.4999 0)
+			(size 1.8796 1.8796)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(uuid "db4a93db-8b37-5e01-ad5d-cc8623476fe5")
+			(net 39 "SIG_MCU")
+		)
+		(fp_line
+			(start -8.4999 1.25)
+			(end -8.4999 -1.25)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "268ca302-d78e-5684-8347-9c5bc8a87268")
+		)
+		(fp_line
+			(start -1.9999 -1.25)
+			(end -8.4999 -1.25)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "7aea7c07-3865-5dec-98ec-cebaff2db844")
+		)
+		(fp_line
+			(start -8.4999 1.25)
+			(end -1.9999 1.25)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "390daa6d-9566-56eb-bb4b-c269b723b7ee")
+		)
+		(fp_line
+			(start -1.9999 1.25)
+			(end -1.9999 -1.25)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "94f73ecc-eab7-5b3f-86d3-6b4b1837beac")
+		)
+		(fp_rect
+			(start 1.1898 -1.5)
+			(end -11.6897 1.5)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill none)
+			(layer "B.CrtYd")
+			(uuid "0de1ab06-28c9-54e8-a118-06d83f8ad5ac")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.5-L6.5-P10.50-D0.6.wrl"
+			(offset
+				(xyz 5.2549 -0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz -0 -0 -0)
+			)
+		)
+		(property "LCSC" "C57435"
+			(at -0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "MFR0W4F1001A50"
+			(at -0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at -0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Package" "Axial D2.2xL6.5mm"
+			(at -0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Footprint" "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6"
+			(at -0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(path "//9968dca2-3d96-595f-b512-30ff750af69d")
+		(sheetname "")
+		(sheetfile "openesc.kicad_sch")
+	)
+	(footprint "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6"
+		(layer "F.Cu")
+		(uuid "e33d3578-835c-507d-af15-2843a6f24881")
+		(at 125.2501 125.0500)
+		(descr "RES-TH_BD2.5-L6.5-P10.50-D0.6 - converted from LCSC/EasyEDA footprint of MFR0W4F1001A50 (C57435)")
+		(tags "LCSC EasyEDA")
+		(property "Reference" "R209"
+			(at 0 -2.75 0)
+			(layer "F.SilkS")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 0 2.75 0)
+			(layer "F.Fab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "${KIPRJMOD}/../../docs/datasheets/MFR0W4F_series_C57435-C57436-C57437.pdf"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "UNI-ROYAL - 10k 1/4W 1% metal film"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr through_hole)
+		(pad "1" thru_hole circle
+			(at 0 0)
+			(size 1.8796 1.8796)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(uuid "7e00b0d1-e4a4-5dfd-9127-ae3c05bd5b3a")
+			(net 39 "SIG_MCU")
+		)
+		(pad "2" thru_hole circle
+			(at 10.4999 0)
+			(size 1.8796 1.8796)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(uuid "db4a93db-8b37-5e01-ad5d-cc8623476fe5")
+			(net 13 "GND")
+		)
+		(fp_line
+			(start 8.4999 1.25)
+			(end 8.4999 -1.25)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "268ca302-d78e-5684-8347-9c5bc8a87268")
+		)
+		(fp_line
+			(start 1.9999 -1.25)
+			(end 8.4999 -1.25)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "7aea7c07-3865-5dec-98ec-cebaff2db844")
+		)
+		(fp_line
+			(start 8.4999 1.25)
+			(end 1.9999 1.25)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "390daa6d-9566-56eb-bb4b-c269b723b7ee")
+		)
+		(fp_line
+			(start 1.9999 1.25)
+			(end 1.9999 -1.25)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "94f73ecc-eab7-5b3f-86d3-6b4b1837beac")
+		)
+		(fp_rect
+			(start -1.1898 -1.5)
+			(end 11.6897 1.5)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill none)
+			(layer "F.CrtYd")
+			(uuid "0de1ab06-28c9-54e8-a118-06d83f8ad5ac")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.5-L6.5-P10.50-D0.6.wrl"
+			(offset
+				(xyz 5.2549 -0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz -0 -0 -0)
+			)
+		)
+		(property "LCSC" "C57436"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MFR0W4F1002A50"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "Axial D2.2xL6.5mm"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "//bd629e56-595b-5eae-a8ae-39b81dd8a1d1")
 		(sheetname "")
 		(sheetfile "openesc.kicad_sch")
@@ -17892,7 +17904,7 @@
 	(footprint "OpenESC:RES-TH_SBH-M-R001F"
 		(layer "F.Cu")
 		(uuid "8fc2f306-0bdb-594f-94fe-086a7e178717")
-		(at 126.0000 215.5000)
+		(at 126.0000 213.5000)
 		(descr "RES-TH_SBH-M-R001F - converted from LCSC/EasyEDA footprint of SBH-M-R001F (C695946)")
 		(tags "LCSC EasyEDA")
 		(property "Reference" "RS101"
@@ -18119,7 +18131,7 @@
 	(footprint "TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm"
 		(layer "F.Cu")
 		(uuid "786407ac-696a-5d75-bffa-f2a9d08220e0")
-		(at 108.0000 150.5000)
+		(at 108.5000 124.5000)
 		(descr "THT pad as test Point, diameter 1.5mm, hole diameter 0.7mm")
 		(tags "test point THT pad")
 		(property "Reference" "TP1"
@@ -18232,7 +18244,7 @@
 	(footprint "TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm"
 		(layer "F.Cu")
 		(uuid "301d00d7-255e-55c5-a6c5-5de31e0eb131")
-		(at 117.5000 120.0000)
+		(at 104.0000 124.5000)
 		(descr "THT pad as test Point, diameter 1.5mm, hole diameter 0.7mm")
 		(tags "test point THT pad")
 		(property "Reference" "TP2"
@@ -18345,7 +18357,7 @@
 	(footprint "TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm"
 		(layer "F.Cu")
 		(uuid "abcdda02-3efd-5f00-ab86-9284c5723cfd")
-		(at 129.0000 120.0000)
+		(at 114.0000 150.5000)
 		(descr "THT pad as test Point, diameter 1.5mm, hole diameter 0.7mm")
 		(tags "test point THT pad")
 		(property "Reference" "TP3"
@@ -18458,7 +18470,7 @@
 	(footprint "TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm"
 		(layer "F.Cu")
 		(uuid "5a024900-f8d1-5b46-a79c-5459be49f466")
-		(at 120.5000 219.0000)
+		(at 120.5000 217.0000)
 		(descr "THT pad as test Point, diameter 1.5mm, hole diameter 0.7mm")
 		(tags "test point THT pad")
 		(property "Reference" "TP4"
@@ -18571,7 +18583,7 @@
 	(footprint "TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm"
 		(layer "F.Cu")
 		(uuid "6226936b-401f-5150-b70f-ac35ddcaa467")
-		(at 131.0000 222.0000)
+		(at 131.0000 220.0000)
 		(descr "THT pad as test Point, diameter 1.5mm, hole diameter 0.7mm")
 		(tags "test point THT pad")
 		(property "Reference" "TP5"
@@ -18684,7 +18696,7 @@
 	(footprint "TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm"
 		(layer "F.Cu")
 		(uuid "7880cd9a-c2ed-52c6-a298-5a0bde7a2499")
-		(at 151.5000 217.0000)
+		(at 151.5000 215.0000)
 		(descr "THT pad as test Point, diameter 1.5mm, hole diameter 0.7mm")
 		(tags "test point THT pad")
 		(property "Reference" "TP6"
@@ -18797,7 +18809,7 @@
 	(footprint "TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm"
 		(layer "F.Cu")
 		(uuid "376decbb-51f0-5913-9ac4-d244ae26003d")
-		(at 136.0000 125.5000)
+		(at 139.0000 125.5000)
 		(descr "THT pad as test Point, diameter 1.5mm, hole diameter 0.7mm")
 		(tags "test point THT pad")
 		(property "Reference" "TP7"
@@ -18910,7 +18922,7 @@
 	(footprint "TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm"
 		(layer "F.Cu")
 		(uuid "f5bbde7f-54f2-5421-a855-73f3bd4a2848")
-		(at 142.5000 125.5000)
+		(at 136.0000 121.5000)
 		(descr "THT pad as test Point, diameter 1.5mm, hole diameter 0.7mm")
 		(tags "test point THT pad")
 		(property "Reference" "TP9"

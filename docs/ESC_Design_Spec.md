@@ -354,7 +354,7 @@ In a typical 4-layer stackup, L1–L2 and L3–L4 are tightly coupled (thin prep
 5. **Kelvin sense.** ISENSE_P/ISENSE_N as a parallel pair from the shunt pads to R203/R205 and the header; never share copper with the power path; keep away from PHASE islands.
 6. **BEMF signals.** Divided nodes routed away from PHASE pours, over the GND plane, ≤ 0.25 mm traces.
 7. **Phase nodes** never pass under the MCU or analog traces.
-8. **Snap line.** Inner planes pulled back 1 mm from the break; no copper pours within 1 mm. Only the crossing signal tracks of §5 pass the line, at right angles, on L1/L4 or the inner signal layers, grouped so the cut is clean. 3 mouse-bite tabs, each 5 mm wide, 5 × 0.5 mm NPTH holes at 0.8 mm pitch, inset into the board edge, placed between the track groups. After snapping in the stack build, file the edge and coat it (exposed track ends). Decide mouse-bites vs V-score with the fab before placement.
+8. **Snap line.** Inner planes pulled back 1 mm from the break; no copper pours within 1 mm. Only the crossing signal tracks of §5 pass the line, at right angles, on L1/L4 or the inner signal layers, grouped so the cut is clean. One mouse-bite tab, 20 mm wide (x = 20…40 mm), 26 × 0.5 mm NPTH holes at 0.8 mm pitch, 3 mm snap gap; every crossing signal track must pass through the tab. After snapping in the stack build, file the edge and coat it (exposed track ends). Decide mouse-bites vs V-score with the fab before placement.
 
 ### 6.5 Test points (THT loop or 1 mm pads)
 TP1 +12V, TP2 +3V3, TP3 GND (hook), TP4–TP6 PHASE_A/B/C (power section, on L1 near motor pads), TP7 ISNS_F, TP9 DRV_SD (TP8 BEMF_N removed in v0.2; number not reused).

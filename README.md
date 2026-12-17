@@ -14,7 +14,7 @@ One PCB panel (~60 x 125 mm: a 60 x 60 mm power half, a 60 x 60 mm logic half, a
 |---|---|---|
 | What you do | Leave the panel whole | Snap the panel at the break line |
 | Construction | One flat board; tracks cross the snap line | Power board + logic board joined by 2.54 mm headers (J101/J102/J201/J202, fitted) |
-| Size | 60 x 129 mm | 60 x 56 mm (logic) and 60 x 68 mm (power) |
+| Size | 60 x 125 mm | 60 x 55 mm (logic) and 60 x 67 mm (power) |
 | Use | Thinnest, many ESCs on a shared cold plate | Field repair: swap the power board |
 
 The headers carry the field `Build = Stack`, so `tools/gen_bom.py` writes a card BOM without them and a stack BOM with them.

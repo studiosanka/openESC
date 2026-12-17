@@ -8,7 +8,7 @@
 |---|---|---|
 | Logic half | 60 mm | 56 mm |
 | Power half | 60 mm | 68 mm |
-| Panel (card build) | 60 mm | 129 mm (56 + 5 snap gap + 68) |
+| Panel (card build) | 60 mm | 125 mm (55 + 3 snap gap + 67) |
 
 The two halves need not match; only the header pins must align (below). The old 60 x 60 mm halves did not fit these through-hole parts: each TO-220 FET with its tab is 10.5 x 21 mm and the gate-network resistors are 12.7 mm long. Outer corners are filleted 3 mm (the eight outer corners of the two halves). There are no board mounting holes; the FET tab bolts (H101-H106) stay.
 
