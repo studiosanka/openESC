@@ -4,7 +4,7 @@
 	(generator_version "1.0")
 	(uuid "e2308891-1b36-547b-af41-ce8a8aa2a297")
 	(paper "A3")
-	(title_block (title "OpenESC Logic MCU") (date "17 DEC 2026") (rev "v0.3") (company "Studio Sanka") (comment 2 "VINCENT") (comment 3 "ESC-LOG1-v0.3-SCH"))
+	(title_block (title "OpenESC Logic MCU") (date "17 DEC 2026") (rev "v0.4") (company "Studio Sanka") (comment 2 "VINCENT") (comment 3 "ESC-LOG1-v0.4-SCH"))
 	(lib_symbols
 		(symbol "OpenESC_LCSC:C322C104K5R5TA7301"
 		(pin_names (offset 0.5))
@@ -96,23 +96,6 @@
 		(symbol "MFR0W4F1002A50_1_1"
 		(pin passive line (at 0 3.81 270) (length 1.27) (name "~" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
 		(pin passive line (at 0 -3.81 90) (length 1.27) (name "~" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
-		)
-		(embedded_fonts no)
-		)
-		(symbol "OpenESC_Misc:MountingHole"
-		(pin_names (offset 0.5))
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(property "Reference" "H" (at 3 3.81 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "MountingHole" (at 3 -3.81 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Description" "M3 NPTH mounting hole" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(symbol "MountingHole_0_1"
-		(circle (center 0 0) (radius 1.27) (stroke (width 0.254) (type default)) (fill (type none)))
-		)
-		(symbol "MountingHole_1_1"
 		)
 		(embedded_fonts no)
 		)
@@ -287,10 +270,6 @@
 	(global_label "ISNS_F" (shape bidirectional) (at 269.24 115.57 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "174bd4cc-d1c8-5aa1-a1a8-717f808c8935") (property "Intersheet References" "${INTERSHEET_REFS}" (at 269.24 115.57 0) (hide yes) (effects (font (size 1.27 1.27)))))
 	(symbol (lib_id "OpenESC_Misc:TestPoint") (at 287.02 114.3 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "558b006d-30c2-50bf-a204-309fda21cfac") (property "Reference" "TP9" (at 290.02 112.8 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "TP DRV_SD" (at 290.02 115.8 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm" (at 287.02 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 287.02 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Test point" (at 287.02 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "a73d22ae-7f79-53e1-9d5e-f442d9e5b56d")) (instances (project "openesc" (path "/0e5c0000-0000-4000-8000-000000000e5c/22222222-0000-4000-8000-0000000000a1" (reference "TP9") (unit 1)))) )
 	(global_label "DRV_SD" (shape bidirectional) (at 287.02 115.57 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "c24f2e81-d142-5dc1-a39b-376bbc52aa98") (property "Intersheet References" "${INTERSHEET_REFS}" (at 287.02 115.57 0) (hide yes) (effects (font (size 1.27 1.27)))))
-	(symbol (lib_id "OpenESC_Misc:MountingHole") (at 330.2 134.62 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "8e910b82-a87d-54dc-8693-7b0578cd5b91") (property "Reference" "H201" (at 333.2 133.12 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "M3 NPTH" (at 333.2 136.12 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "MountingHole:MountingHole_3.2mm_M3" (at 330.2 134.62 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 330.2 134.62 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "M3 NPTH mounting hole" (at 330.2 134.62 0) (hide yes) (effects (font (size 1.27 1.27)))) (instances (project "openesc" (path "/0e5c0000-0000-4000-8000-000000000e5c/22222222-0000-4000-8000-0000000000a1" (reference "H201") (unit 1)))) )
-	(symbol (lib_id "OpenESC_Misc:MountingHole") (at 350.52 134.62 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "cbba4b22-2e88-5599-9190-f80d6b72ab89") (property "Reference" "H202" (at 353.52 133.12 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "M3 NPTH" (at 353.52 136.12 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "MountingHole:MountingHole_3.2mm_M3" (at 350.52 134.62 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 350.52 134.62 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "M3 NPTH mounting hole" (at 350.52 134.62 0) (hide yes) (effects (font (size 1.27 1.27)))) (instances (project "openesc" (path "/0e5c0000-0000-4000-8000-000000000e5c/22222222-0000-4000-8000-0000000000a1" (reference "H202") (unit 1)))) )
-	(symbol (lib_id "OpenESC_Misc:MountingHole") (at 370.84 134.62 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "63b38525-1b00-5f52-a47e-3253309e8199") (property "Reference" "H203" (at 373.84 133.12 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "M3 NPTH" (at 373.84 136.12 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "MountingHole:MountingHole_3.2mm_M3" (at 370.84 134.62 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 370.84 134.62 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "M3 NPTH mounting hole" (at 370.84 134.62 0) (hide yes) (effects (font (size 1.27 1.27)))) (instances (project "openesc" (path "/0e5c0000-0000-4000-8000-000000000e5c/22222222-0000-4000-8000-0000000000a1" (reference "H203") (unit 1)))) )
-	(symbol (lib_id "OpenESC_Misc:MountingHole") (at 391.16 134.62 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "e4e6ad8b-afd2-5304-b516-f87cf4adba7b") (property "Reference" "H204" (at 394.16 133.12 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "M3 NPTH" (at 394.16 136.12 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "MountingHole:MountingHole_3.2mm_M3" (at 391.16 134.62 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 391.16 134.62 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "M3 NPTH mounting hole" (at 391.16 134.62 0) (hide yes) (effects (font (size 1.27 1.27)))) (instances (project "openesc" (path "/0e5c0000-0000-4000-8000-000000000e5c/22222222-0000-4000-8000-0000000000a1" (reference "H204") (unit 1)))) )
 	(text "4.5  Sensing and I/O" (exclude_from_sim no) (at 20 175 0) (effects (font (size 2 2) bold) (justify left bottom)) (uuid "1dda8442-9a1c-5dce-96df-d6a2383dcd46"))
 	(symbol (lib_id "OpenESC_LCSC:MFR0W4F1001A50") (at 30.48 200.66 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "aba0e554-ef2d-5589-abd9-44968312e7bf") (property "Reference" "R203" (at 33.48 199.16 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "1k" (at 33.48 202.16 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6" (at 30.48 200.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "${KIPRJMOD}/../../docs/datasheets/MFR0W4F_series_C57435-C57436-C57437.pdf" (at 30.48 200.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "UNI-ROYAL - 1k 1/4W 1% metal film" (at 30.48 200.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C57435" (at 30.48 200.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "MFR0W4F1001A50" (at 30.48 200.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Manufacturer" "UNI-ROYAL" (at 30.48 200.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Package" "Axial D2.2xL6.5mm" (at 30.48 200.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "90ce3ffc-cc63-562e-a6ec-d30803f71336")) (pin "2" (uuid "4296daba-ce62-5d85-9b25-023b2b87399b")) (instances (project "openesc" (path "/0e5c0000-0000-4000-8000-000000000e5c/22222222-0000-4000-8000-0000000000a1" (reference "R203") (unit 1)))) )
 	(global_label "ISENSE_P" (shape bidirectional) (at 30.48 196.85 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "e4f5187e-d03e-5f80-9b63-f4721d50e903") (property "Intersheet References" "${INTERSHEET_REFS}" (at 30.48 196.85 0) (hide yes) (effects (font (size 1.27 1.27)))))

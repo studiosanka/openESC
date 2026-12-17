@@ -4,7 +4,7 @@
 	(generator_version "1.0")
 	(uuid "2e40f887-c1d6-55a8-8342-98448cfc7dd4")
 	(paper "A3")
-	(title_block (title "OpenESC Interface") (date "17 DEC 2026") (rev "v0.3") (company "Studio Sanka") (comment 2 "VINCENT") (comment 3 "ESC-IFC-v0.3-SCH"))
+	(title_block (title "OpenESC Interface") (date "17 DEC 2026") (rev "v0.4") (company "Studio Sanka") (comment 2 "VINCENT") (comment 3 "ESC-IFC-v0.4-SCH"))
 	(lib_symbols
 		(symbol "OpenESC_Misc:Conn_01x12"
 		(pin_names (offset 0.5))

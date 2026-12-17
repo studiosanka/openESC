@@ -1,7 +1,9 @@
-# Open-Source Through-Hole BLDC ESC — Design Spec v0.3
+# Open-Source Through-Hole BLDC ESC — Design Spec v0.4
 
 Status: schematic captured, layout not started
 Date: 2026-12-17
+
+**Revision 0.4 (2026-12-17): board size and mounting.** Halves are sized by what the through-hole parts need, not 60 × 60 mm; they need not be equal (header pins must align). Parts go on both sides. Outer corners are filleted (3 mm). No board mounting holes. See §0 and `docs/PLACEMENT_NOTES.md`.
 
 **Revision 0.3 (2026-12-17): one design, two builds.** The Card and Stack variants are now one PCB panel and one KiCad project. Left whole it is the card; snapped at the break line it is the stack. See §0.
 
@@ -11,28 +13,22 @@ Date: 2026-12-17
 
 ## 0. Scope and builds
 
-One schematic, two sections: **Power** (designators 1xx) and **Logic** (designators 2xx). One PCB panel, about 60 × 125 mm: a 60 × 60 mm power half and a 60 × 60 mm logic half with a snap line between them. The same fabricated panel gives two builds:
+One schematic, two sections: **Power** (designators 1xx) and **Logic** (designators 2xx). One PCB panel, 60 mm wide: a power half and a logic half with a snap line between them. The halves are sized by their parts (draft: see `docs/PLACEMENT_NOTES.md`; the two halves need not be equal) and the outer corners are filleted (3 mm). The same fabricated panel gives two builds:
 
 | | Card build (panel left whole) | Stack build (panel snapped) |
 |---|---|---|
-| Construction | One flat board; power and logic halves joined by the tracks that cross the snap line | Two 60 × 60 mm boards (power, logic) mated with 2.54 mm DuPont headers |
-| Outline | ~60 × 125 mm | 60 × 60 mm per board |
+| Construction | One flat board; power and logic halves joined by the tracks that cross the snap line | Two boards (power, logic), 60 mm wide, mated with 2.54 mm DuPont headers |
+| Outline | 60 mm wide, power + logic + 5 mm snap gap long | 60 mm wide per board, each its own length |
 | Height (target) | ~14 mm + thermal pad + plate | ~28 mm + thermal pad + plate |
 | Interface | Tracks across the snap line; J101/J102/J201/J202 not fitted | J101↔J201 (gate), J102↔J202 (sense/power) fitted; crossing tracks are cut by the snap |
 | Use case | Many ESCs side by side on a shared cold plate; thinnest | Field repair: swap the power board if a FET dies |
 
-**How the two builds share one layout.** Every net that crosses the snap line (§5) goes two ways on the board: as a track straight across the line, and to its pad on the header footprint of its own half. The headers are unpopulated in the card build. In the stack build the snap cuts the crossing tracks and leaves short stubs. Because the headers are wired to their own half only, the two header rows do **not** need to be mirror images of each other; they only need to be at the same position on their own 60 × 60 mm board (see §5).
+**How the two builds share one layout.** Every net that crosses the snap line (§5) goes two ways on the board: as a track straight across the line, and to its pad on the header footprint of its own half. The headers are unpopulated in the card build. In the stack build the snap cuts the crossing tracks and leaves short stubs. Because the headers are wired to their own half only, the two header rows do **not** need to be mirror images of each other; the only requirement is that the stacked pins line up (see §5).
 
 KiCad structure: one project (`hardware/openesc/`) with hierarchical sheets for power stage, power sense, logic MCU, logic gate drive and the interface headers. The headers carry the field `Build = Stack`; the BOM generator drops them from the card BOM.
 
----|---|---|
-| Construction | One flat board; power and logic sections side by side, joined by traces | One panel with a snap-off line → power board + logic board, mated with 2.54 mm DuPont headers |
-| Outline (target) | ~60 × 110 mm | 60 × 60 mm per board (panel ~60 × 125 mm) |
-| Height (target) | ~14 mm + thermal pad + plate | ~28 mm + thermal pad + plate |
-| Interface | Direct nets (no J101/J102/J201/J202) | J101↔J201 (gate), J102↔J202 (sense/power) |
-| Use case | Many ESCs side by side on a shared cold plate; thinnest | Field repair: swap the power board if a FET dies |
 
-Net names are identical in both variants. Recommended KiCad structure: hierarchical sheets `power.kicad_sch`, `logic.kicad_sch`, `interface.kicad_sch`, shared by two projects (A and B). In A, the interface sheet only passes nets through; in B it contains the four headers.
+Net names are identical in both builds.
 
 ---
 
@@ -161,7 +157,6 @@ Removed in v0.2 (RT101 and R211 deleted; no spare analog pin). Use a current-ove
 | P104 | PHASE_B (MOT B) | Same |
 | P105 | PHASE_C (MOT C) | Same |
 | H101–H106 | FET tab bolts | 3.2 mm PTH inside each tab pad (connected to that tab's net) |
-| H107–H110 | Mounting | 3.2 mm NPTH, 3.5 mm from edges, 6 mm copper keep-out |
 | — | Strain relief | 1.5 × 3 mm zip-tie slots behind each wire pad pair |
 
 ### 3.7 Stack-build interface — power side
@@ -264,7 +259,6 @@ Pinout (verify against datasheet): 1 LO, 2 COM, 3 VCC, 4 NC, 5 VS, 6 VB, 7 HO, 8
 | P202 | GND | Signal ground pad (next to P201) |
 | P203 | TLM | Optional telemetry |
 | J203 | ICSP, 6 pads at 2.54 mm: 1 MCLR, 2 +3V3, 3 GND, 4 PGED, 5 PGEC, 6 NC | Pads only (PICkit/Snap pinout). Keep reachable on the assembled ESC |
-| H201–H204 | Mounting | 3.2 mm NPTH; **same positions as H107–H110** on the power half (needed for the stack build) |
 
 ### 4.7 Stack-build interface — logic side
 J201, J202: 1×12 female 2.54 mm DuPont headers, mounted on the **bottom** of the logic half (soldered from the top). Not fitted in the card build.
@@ -273,7 +267,7 @@ J201, J202: 1×12 female 2.54 mm DuPont headers, mounted on the **bottom** of th
 
 ## 5. Interface pinout (stack-build headers, and the nets that cross the snap line)
 
-Mated pairs: **J101 ↔ J201** (gate), **J102 ↔ J202** (sense/power). Each header pad connects only to the nets of its own half. Put the two rows on opposite edges of the 60 × 60 mm board for mechanical alignment, and place each header at the same board coordinates as its mate on the other half. Mark pin 1 on both halves and add an asymmetric feature (e.g., a silkscreen arrow + offset mounting hole) so the stack can't be mated rotated 180°.
+Mated pairs: **J101 ↔ J201** (gate), **J102 ↔ J202** (sense/power). Each header pad connects only to the nets of its own half. The logic board is **turned 180° in the plane** when stacked, so a header at (x, y) on the power board mates with the logic-board header at (c − x, c' − y) for one fixed pair of constants c, c'. Both header pairs must use the same constants, which is the only link between the two board sizes. With no mounting holes the headers (plus the standoffs, if used) hold the stack; mark pin 1 on both boards and add a silkscreen arrow so it can't be mated rotated.
 
 The same nets also cross the snap line as tracks (card build). A net that is listed twice below (VBAT, GND) can cross on one track each; use several tracks for GND.
 
@@ -332,7 +326,7 @@ In a typical 4-layer stackup, L1–L2 and L3–L4 are tightly coupled (thin prep
 
 ### 6.3 Board layout
 
-**Power half (60 × 60 mm).** Three phase columns of ~20 mm, top to bottom:
+**Power half (60 mm wide).** Three phase columns of ~20 mm, top to bottom:
 
 ```
 ┌─────────────────────── 60 mm ───────────────────────┐
@@ -349,7 +343,7 @@ In a typical 4-layer stackup, L1–L2 and L3–L4 are tightly coupled (thin prep
 - BEMF dividers R113–R118: at the column edges nearest the logic half. Top resistor near the phase island, divided node toward the logic side.
 - RS101 between the PGND strip and the battery-negative pad; Kelvin traces from its inner pad edges, routed as a tight pair.
 
-**Logic half (60 × 60 mm):**
+**Logic half (60 mm wide):**
 - U202–U204 in a row along the snap-line edge, next to the gate-header row, each aligned with its phase column.
 - U201 behind the drivers; PWM pins 21–26 face the drivers.
 - U205/U206 at the corner furthest from U201's analog pins.
@@ -397,7 +391,7 @@ Tab → thermal paste → exposed copper island (L1) → via array → L2/L3/L4 
 - **Via array under each tab: ≥ 40 vias, 0.3–0.4 mm drill, 1.0–1.2 mm pitch**, avoiding the bolt hole; tented on L4.
 - Thermal pad: one sheet over the whole underside of the power section, ≥ 1.5 W/m·K (3 W/m·K preferred), 0.5–1.0 mm.
 - Plate: aluminium ≥ 3 mm, bolted through H101–H110.
-- Fasteners: tab bolts and mounting holes pass through live copper → **nylon M3 screws, or metal M3 with insulating shoulder washers at the plate.** Otherwise the plate shorts VBAT and the phases together.
+- Fasteners: tab bolts pass through live copper → **nylon M3 screws, or metal M3 with insulating shoulder washers at the plate.** Otherwise the plate shorts VBAT and the phases together.
 
 Hand-calc sanity check per FET (use to judge the simulation):
 θjc ≈ 0.5 K/W · tab-to-copper (paste) ≈ 0.5 K/W · 40-via array ≈ 4–5 K/W · thermal pad ≈ 1 K/W
@@ -427,15 +421,15 @@ Inputs: power per FET from §7.1, copper weights per your stackup, via count/siz
 
 - FETs bolted flat (tab-down) — leads carry no mechanical load.
 - Wire pads: 2.2 mm PTH for 14 AWG, zip-tie strain-relief slots behind every power and motor pad.
-- Mounting: 4 × M3 at matching positions on both halves (needed for the stack build). Stack spacers: **11 mm nylon M3 standoffs** (matches typical male + female DuPont mated height; measure your actual headers).
+- Mounting: no board mounting holes (v0.4). The FET tab bolts hold the power board to the plate; the logic board is held by the DuPont headers (add adhesive standoffs or a clip if the stack needs more). Mated height: measure your headers.
 - Max component height under the logic board (stack build): 10 mm (C101/C102 laid flat are the limit).
 - Trim all THT leads flush on the logic board underside (stack build) and add Kapton over the power board's top-side leads under the stack.
 - Conformal coat after test; mask J101/J102/J201/J202 contacts, J203 ICSP pads and wire pads.
 - Underwater: the ESC lives in a dry enclosure; the plate couples to the endcap/water.
 
 Estimated assembled size:
-- Card build: ~60 × 125 × 14 mm (+ pad + plate).
-- Stack build: ~60 × 60 × 28 mm (+ pad + plate).
+- Card build: 60 mm wide × (power + logic + 5 mm) long × ~14 mm (+ pad + plate); see `docs/PLACEMENT_NOTES.md` for the draft lengths.
+- Stack build: 60 mm wide × the longer half × ~28 mm (+ pad + plate).
 
 ---
 
@@ -464,7 +458,7 @@ Per ESC:
 | UF4007 | 9 | 9 (D101–D106, D201–D203) | — |
 | 1×12 male 2.54 header | — | 2 (stack build only) | new |
 | 1×12 female 2.54 header | — | 2 (stack build only) | new |
-| Nylon M3 screws/nuts, 11 mm standoffs, thermal pad sheet, Al plate | — | per build | non-LCSC |
+| Nylon M3 screws/nuts (FET tab bolts), thermal pad sheet, Al plate | — | per build | non-LCSC |
 
 ---
 
@@ -476,7 +470,7 @@ Per ESC:
 - [ ] LD1117V33 output stability with a 10 µF ceramic.
 - [ ] RS101 (C695946) lead spacing and footprint.
 - [ ] Fab stackup: prepreg/core thicknesses, copper weights, cost of 2 oz outer.
-- [ ] Actual mated height of the DuPont headers you buy → standoff length.
+- [ ] Actual mated height of the DuPont headers you buy.
 - [ ] Thermal tool results vs. hand calc and thermocouple.
 - [ ] (v0.2) VBAT-from-phase sampling: settling time after the switching edge, minimum duty at which it is valid, accuracy vs a meter.
 - [ ] (v0.2) Op-amp zero-current offset calibration (datasheet offset ±30 mV max vs 30 mV full scale) and negative-offset clipping at the op-amp output.
@@ -493,3 +487,4 @@ Per ESC:
 | 0.1 | 2026-12-14 | First draft: two variants (Card / Stack), full netlist, layout and thermal guidance |
 | 0.2 | 2026-12-14 | Minimum-parts sensing (option A). Removed R119–R121 (neutral star), R206/R207 (battery divider), R211 and RT101 (NTC), TP8. Removed nets BEMF_N, VBAT_SNS, TEMP. J102/J202 pins 8 and 12 reserved (NC). Pin assignment finalised. Reason: the 28-pin dsPIC has six analog pins, three taken by the op-amp |
 | 0.3 | 2026-12-17 | One design, two builds. Card and Stack variants merged into one PCB panel and one KiCad project (`hardware/openesc/`). Card = panel left whole (tracks cross the snap line); Stack = panel snapped, headers J101/J102/J201/J202 fitted. Headers wired to their own half only, so no mirrored placement is needed. Panel ~60 × 125 mm; card build is ~15 mm longer than the old 60 × 110 mm card |
+| 0.4 | 2026-12-17 | Halves sized by the through-hole parts (not 60 × 60 mm) and not required to be equal; parts on both sides, similar parts staggered so holes don't clash; outer corners filleted 3 mm; mounting holes H107–H110 and H201–H204 removed; header positions defined by the 180° stack turn |

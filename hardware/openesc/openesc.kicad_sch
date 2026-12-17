@@ -4,7 +4,7 @@
 	(generator_version "1.0")
 	(uuid "0e5c0000-0000-4000-8000-000000000e5c")
 	(paper "A3")
-	(title_block (title "OpenESC") (date "17 DEC 2026") (rev "v0.3") (company "Studio Sanka") (comment 2 "VINCENT") (comment 3 "ESC-ROOT-v0.3-SCH"))
+	(title_block (title "OpenESC") (date "17 DEC 2026") (rev "v0.4") (company "Studio Sanka") (comment 2 "VINCENT") (comment 3 "ESC-ROOT-v0.4-SCH"))
 	(lib_symbols)
 	(sheet (at 30 50) (size 80 22) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0)) (uuid "11111111-0000-4000-8000-0000000000a1") (property "Sheetname" "Power stage" (at 30 49.3 0) (effects (font (size 1.27 1.27)) (justify left bottom))) (property "Sheetfile" "power_stage.kicad_sch" (at 30 72.6 0) (effects (font (size 1.27 1.27)) (justify left top))) (instances (project "openesc" (path "/0e5c0000-0000-4000-8000-000000000e5c" (page "2")))))
 	(sheet (at 130 50) (size 80 22) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0)) (uuid "11111111-0000-4000-8000-0000000000a2") (property "Sheetname" "Power sense and pads" (at 130 49.3 0) (effects (font (size 1.27 1.27)) (justify left bottom))) (property "Sheetfile" "power_sense.kicad_sch" (at 130 72.6 0) (effects (font (size 1.27 1.27)) (justify left top))) (instances (project "openesc" (path "/0e5c0000-0000-4000-8000-000000000e5c" (page "3")))))

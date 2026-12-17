@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 HW = ROOT / "hardware"
 NS = uuid.UUID("5a11c0de-0e5c-4e5c-9e5c-0000000000a1")
 WKS = "Studio Sanka KiCad Sheet.kicad_wks"
-REV = "v0.3"
+REV = "v0.4"
 DATE = "17 DEC 2026"
 DRAWN = "VINCENT"
 
@@ -198,13 +198,11 @@ def build_power_sense():
         s.place("WirePad", r, v, 40 + 35 * k, 120, {"1": n})
     for k, (r, n) in enumerate((("TP4", "PHASE_A"), ("TP5", "PHASE_B"), ("TP6", "PHASE_C"))):
         s.place("TestPoint", r, "TP " + n, 240 + 20 * k, 120, {"1": n})
-    s.text("3.6  FET tab bolts (3.2 mm PTH in each tab pad) and mounting holes", 20, 155, 2.0, True)
+    s.text("3.6  FET tab bolts (3.2 mm PTH in each tab pad). No board mounting holes (v0.4)", 20, 155, 2.0, True)
     tab = ["VBAT", "PHASE_A", "VBAT", "PHASE_B", "VBAT", "PHASE_C"]
     for k in range(6):
         s.place("MountingHole_Pad", "H%d" % (101 + k), "Tab bolt Q%d (%s)" % (101 + k, tab[k]), 40 + 30 * k, 185, {"1": tab[k]})
-    for k in range(4):
-        s.place("MountingHole", "H%d" % (107 + k), "M3 NPTH", 260 + 25 * k, 185, {})
-    s.text("NOTE: the stock TO-220 TabDown footprint carries its own NPTH. Resolve against H101-H106 at layout.", 20, 215, 1.5)
+    s.text("NOTE: gen_pcb.py drops the stock TO-220 TabDown footprint NPTH so H101-H106 (PTH, tied to the tab net) replace it.", 20, 215, 1.5)
     return s
 
 
@@ -234,8 +232,6 @@ def build_logic_mcu():
     s.text("J203: 1 MCLR, 2 +3V3, 3 GND, 4 PGED (RB5), 5 PGEC (RB6), 6 NC", 330, 100, 1.5)
     for k, (r, n) in enumerate((("TP1", "+12V"), ("TP2", "+3V3"), ("TP3", "GND"), ("TP7", "ISNS_F"), ("TP9", "DRV_SD"))):
         s.place("TestPoint", r, "TP " + n, 215 + 18 * k, 115, {"1": n})
-    for k in range(4):
-        s.place("MountingHole", "H%d" % (201 + k), "M3 NPTH", 330 + 20 * k, 135, {})
     s.text("4.5  Sensing and I/O", 20, 175, 2.0, True)
     y = 200
     sens = [

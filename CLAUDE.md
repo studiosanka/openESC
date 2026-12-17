@@ -30,12 +30,13 @@ Regenerate and check: `python tools/gen_schematic.py && python tools/gen_pcb.py 
 ## Studio Sanka standard
 
 - Company "Studio Sanka" (Singapore, github.com/studiosanka). Drawing sheet: `hardware/openesc/Studio Sanka KiCad Sheet.kicad_wks` (A3, all sheets). Copied from the SixEyes project; only the repo-name line was changed.
-- Title block fields the sheet prints: `title`, `rev` (format `v0.3`), `date` (format `14 DEC 2026`), `comment 2` = drawn by (`VINCENT`), `comment 3` = document number (`ESC-<SHEET>-v0.3-SCH`). Keep titles <= ~28 characters or they overflow into the DATE cell.
+- Title block fields the sheet prints: `title`, `rev` (format `v0.4`), `date` (format `14 DEC 2026`), `comment 2` = drawn by (`VINCENT`), `comment 3` = document number (`ESC-<SHEET>-v0.4-SCH`). Keep titles <= ~28 characters or they overflow into the DATE cell.
 - Licences: hardware CERN-OHL-S-2.0, firmware/software Apache-2.0, documentation CC-BY-4.0.
 - Usable A3 area for content (top-left origin, mm): x 20..405, y 14..236. The title block starts at y 242.
 
 ## Design decisions and open risks
 
+- **Spec v0.4:** halves sized by the parts (logic 56 x 60, power 68 x 60 mm), unequal, two-sided placement, 3 mm outer corners, no board mounting holes. See `docs/PLACEMENT_NOTES.md`.
 - **Spec v0.3: one design, two builds.** Card and stack are one panel and one project (`hardware/openesc/`). Headers J101/J102/J201/J202 have field `Build=Stack` (BOM filter in `tools/gen_bom.py`). Each header pad connects only to its own half; the same nets also cross the snap line as tracks, so the headers need not be mirrored.
 
 - **Spec v0.2 (option A, minimum parts):** the 28-pin dsPIC has six analog pins; the op-amp takes three. Battery voltage is read from the high-side phase during PWM on-time, the neutral is computed in firmware, no temperature sensor. Removed R119-R121, R206, R207, R211, RT101, TP8; J102/J202 pins 8 and 12 are reserved. See `docs/PIN_ASSIGNMENT.md`. The user chose this for a DIY board after being told the costs; do not re-open it without a reason.

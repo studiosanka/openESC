@@ -4,7 +4,7 @@
 	(generator_version "1.0")
 	(uuid "52b8d5ce-64dc-5812-8c2d-579be8f360c3")
 	(paper "A3")
-	(title_block (title "OpenESC Logic Drive") (date "17 DEC 2026") (rev "v0.3") (company "Studio Sanka") (comment 2 "VINCENT") (comment 3 "ESC-LOG2-v0.3-SCH"))
+	(title_block (title "OpenESC Logic Drive") (date "17 DEC 2026") (rev "v0.4") (company "Studio Sanka") (comment 2 "VINCENT") (comment 3 "ESC-LOG2-v0.4-SCH"))
 	(lib_symbols
 		(symbol "OpenESC_LCSC:C322C104K5R5TA7301"
 		(pin_names (offset 0.5))

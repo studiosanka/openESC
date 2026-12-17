@@ -4,7 +4,7 @@
 	(generator_version "1.0")
 	(uuid "2f0760f4-6a7a-5a57-976a-60c0dc561d9d")
 	(paper "A3")
-	(title_block (title "OpenESC Power Stage") (date "17 DEC 2026") (rev "v0.3") (company "Studio Sanka") (comment 2 "VINCENT") (comment 3 "ESC-PWR1-v0.3-SCH"))
+	(title_block (title "OpenESC Power Stage") (date "17 DEC 2026") (rev "v0.4") (company "Studio Sanka") (comment 2 "VINCENT") (comment 3 "ESC-PWR1-v0.4-SCH"))
 	(lib_symbols
 		(symbol "OpenESC_LCSC:CD1H106KC9IER2F100"
 		(pin_names (offset 0.5))
