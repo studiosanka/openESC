@@ -23,7 +23,9 @@ tools/             lcsc_fetch, build_library, gen_schematic, check_netlist, run_
 
 **The KiCad schematics are generated.** Edit `tools/gen_schematic.py` / `tools/build_library.py`, then run them; do not hand-edit generated `.kicad_sch` / `.kicad_sym` / `.kicad_mod` files (they are overwritten). Once the schematic is hand-edited in KiCad, stop regenerating and delete the generator from the workflow.
 
-Regenerate and check: `python tools/gen_schematic.py && python tools/gen_bom.py && python tools/run_checks.py`
+Regenerate and check: `python tools/gen_schematic.py && python tools/gen_pcb.py && python tools/gen_bom.py && python tools/run_checks.py`
+
+`tools/gen_pcb.py` writes the draft board (outline + placement, no routing) and refuses to overwrite a board saved by KiCad that already holds footprints (`--force` overrides). Once placement is hand-edited in KiCad, stop running it. Notes and open sizing issue: `docs/PLACEMENT_NOTES.md`.
 
 ## Studio Sanka standard
 

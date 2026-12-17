@@ -4,12 +4,12 @@
 
 (rule "Power islands: >=0.5 mm on outer layers"
 	(layer outer)
-	(condition "A.NetClass == 'Power' && B.NetClass == 'Power' && A.Net != B.Net")
+	(condition "A.NetClass == 'Power' && B.NetClass == 'Power' && A.NetName != B.NetName")
 	(constraint clearance (min 0.5mm)))
 
 (rule "Power islands: >=0.3 mm on inner layers"
 	(layer inner)
-	(condition "A.NetClass == 'Power' && B.NetClass == 'Power' && A.Net != B.Net")
+	(condition "A.NetClass == 'Power' && B.NetClass == 'Power' && A.NetName != B.NetName")
 	(constraint clearance (min 0.3mm)))
 
 (rule "Via size: 0.3 mm drill / 0.6 mm pad"
@@ -24,3 +24,7 @@
 (rule "Sense traces <= 0.25 mm"
 	(condition "A.NetClass == 'Sense' && A.Type == 'Track'")
 	(constraint track_width (max 0.25mm)))
+
+(rule "Tab bolts H101-H106 sit inside the FET courtyard by design (spec 3.6)"
+	(condition "A.Reference matches 'H10[1-6]' && B.Reference matches 'Q10[1-6]'")
+	(constraint courtyard_clearance (min -10mm)))

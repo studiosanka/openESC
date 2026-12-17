@@ -47,9 +47,12 @@ def summarise(report, label):
     for sh in d.get("sheets", []):
         for v in sh.get("violations", []):
             items.append((sh.get("path", "/"), v))
-    for key in ("violations", "unconnected_items", "schematic_parity"):
+    for key in ("violations", "schematic_parity"):
         for v in d.get(key, []):
             items.append(("pcb", v))
+    unc = len(d.get("unconnected_items", []))
+    if unc:
+        print("   (info) %d unconnected items: routing not started, not counted" % unc)
     for path, v in items[:40]:
         print("   %-8s %-22s %s  %s" % (v["severity"], v["type"], path,
                                        "; ".join(i.get("description", "")[:60] for i in v.get("items", [])[:2])))
@@ -58,7 +61,6 @@ def summarise(report, label):
 
 
 def main():
-    parity = "--parity" in sys.argv
     OUT.mkdir(exist_ok=True)
     fails = 0
     # shared sheets must load on their own (KiCad silently drops a sheet it cannot parse inside a project)
@@ -87,8 +89,7 @@ def main():
         print("== %s: DRC" % v)
         rpt = OUT / ("drc_%s.json" % v)
         cmd = ["pcb", "drc", "--severity-all", "--format", "json", "-o", str(rpt)]
-        if parity:
-            cmd.append("--schematic-parity")
+        cmd.append("--schematic-parity")
         run(*cmd, str(d / (name + ".kicad_pcb")))
         run("pcb", "drc", "--severity-all", "-o", str(OUT / ("drc_%s.rpt" % v)), str(d / (name + ".kicad_pcb")))
         fails += summarise(rpt, "DRC")

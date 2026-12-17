@@ -349,7 +349,7 @@ def netclasses():
         d["name"], d["priority"] = name, prio
         return d
     classes = [nc("Default", 2147483647),
-               nc("Power", 0, clearance=0.5, track_width=2.0),   # spec 6.1: >=0.5 mm between VBAT/PHASE/PGND/GND, outer layers
+               nc("Power", 0, clearance=0.2, track_width=2.0),   # the 0.5 mm Power-Power rule lives in openesc.kicad_dru (netclass clearance would also hit pads next to non-Power pads)
                nc("Gate", 1, track_width=0.5),                    # spec 6.4.3
                nc("Sense", 2, track_width=0.25)]                  # spec 6.4.6
     pats = [{"netclass": "Power", "pattern": p} for p in ("VBAT", "PGND", "GND", "PHASE_*")]
@@ -382,14 +382,11 @@ def write_project():
     wks = WKS
     pro["schematic"]["page_layout_descr_file"] = wks
     pro["pcbnew"]["page_layout_descr_file"] = wks
+    # draft placement: library-copy and silkscreen checks are noise until layout is finished
+    rs = pro.setdefault("board", {}).setdefault("design_settings", {}).setdefault("rule_severities", {})
+    for k in ("lib_footprint_issues", "lib_footprint_mismatch", "silk_overlap", "silk_over_copper", "silk_edge_clearance", "pth_inside_courtyard"):
+        rs[k] = "ignore"
     (d / (name + ".kicad_pro")).write_text(json.dumps(pro, indent=2) + "\n", encoding="utf-8")
-    # placeholder outline from spec section 0: one panel ~60x125 mm = two 60x60 halves + snap line
-    w, h = 60, 125
-    outline = ('\t(gr_rect (start 100 100) (end %d %d) (stroke (width 0.05) (type default)) (fill no) (layer "Edge.Cuts") (uuid %s))\n'
-               % (100 + w, 100 + h, q(U("outline"))))
-    pcb = (ROOT / "tools" / "templates" / "empty_4layer.kicad_pcb").read_text(encoding="utf-8")
-    pcb = pcb.replace('\t(net 0 "")', outline + '\t(net 0 "")')
-    (d / (name + ".kicad_pcb")).write_text(pcb, encoding="utf-8")
     (d / (name + ".kicad_dru")).write_text((ROOT / "tools" / "templates" / "openesc.kicad_dru").read_text(encoding="utf-8"), encoding="utf-8")
 
 

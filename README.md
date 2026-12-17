@@ -4,7 +4,7 @@
 
 A [Studio Sanka](https://studio-sanka.vercel.app/) project. Designed to be built and repaired at home: every part is through-hole and available from LCSC/JLCPCB.
 
-> **Work in progress.** Schematic capture is done and passes ERC and the spec cross-check. There is **no PCB layout yet** and **no firmware yet**. Nothing has been built or tested. The sensing was cut to a minimum-parts design (below); its trade-offs need a bench check before layout is trusted.
+> **Work in progress.** Schematic capture is done and passes ERC and the spec cross-check. There is a **draft placement only** (no routing, see [`docs/PLACEMENT_NOTES.md`](docs/PLACEMENT_NOTES.md)) and **no firmware yet**. Nothing has been built or tested. The sensing was cut to a minimum-parts design (below); its trade-offs need a bench check before layout is trusted.
 
 ## One design, two builds
 
