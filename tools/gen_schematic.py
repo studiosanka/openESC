@@ -450,6 +450,8 @@ def write_project():
 
 def main():
     BL.main()
+    import gen_3d
+    gen_3d.main()
     BL_CAT.update(json.loads((HW / "lib" / "parts.json").read_text(encoding="utf-8")))
     OUTDIR.mkdir(parents=True, exist_ok=True)
     write_project()

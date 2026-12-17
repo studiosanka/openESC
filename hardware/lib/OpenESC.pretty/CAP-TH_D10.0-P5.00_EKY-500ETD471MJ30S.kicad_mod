@@ -16,4 +16,9 @@
 	(fp_text user "+" (at -2 -1.5) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))) (uuid "9a5c1732-849c-55e8-9ce5-e73ddef66de2"))
 	(fp_rect (start -2.85 -5.35) (end 7.85 5.35) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd") (uuid "14071f27-3b00-545c-a6a3-2b7ec93cd8f9"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/CAP-TH_D10.0-P5.00_EKY-500ETD471MJ30S.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 0.3937 0.3937 0.3937))
+		(rotate (xyz 0 0 0))
+	)
 )

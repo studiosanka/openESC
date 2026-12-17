@@ -290,6 +290,17 @@
 			(uuid "14071f27-3b00-545c-a6a3-2b7ec93cd8f9")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/CAP-TH_D10.0-P5.00_EKY-500ETD471MJ30S.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C2972615"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -441,6 +452,17 @@
 			(uuid "14071f27-3b00-545c-a6a3-2b7ec93cd8f9")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/CAP-TH_D10.0-P5.00_EKY-500ETD471MJ30S.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C2972615"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -634,6 +656,17 @@
 			(uuid "6a1facb1-b022-5725-a0fc-cdbfe6831556")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/CAP-TH_L5.5-W3.8-P5.08-D0.5.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C2761740"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -832,6 +865,17 @@
 			(uuid "6a1facb1-b022-5725-a0fc-cdbfe6831556")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/CAP-TH_L5.5-W3.8-P5.08-D0.5.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C2761740"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -1030,6 +1074,17 @@
 			(uuid "6a1facb1-b022-5725-a0fc-cdbfe6831556")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/CAP-TH_L5.5-W3.8-P5.08-D0.5.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C2761740"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -1228,6 +1283,17 @@
 			(uuid "6a1facb1-b022-5725-a0fc-cdbfe6831556")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/CAP-TH_L5.5-W3.8-P5.08-D0.5.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C2761740"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -1426,6 +1492,17 @@
 			(uuid "6a1facb1-b022-5725-a0fc-cdbfe6831556")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/CAP-TH_L5.5-W3.8-P5.08-D0.5.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C2761740"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -1624,6 +1701,17 @@
 			(uuid "6a1facb1-b022-5725-a0fc-cdbfe6831556")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/CAP-TH_L5.5-W3.8-P5.08-D0.5.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C2761740"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -1822,6 +1910,17 @@
 			(uuid "6a1facb1-b022-5725-a0fc-cdbfe6831556")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/CAP-TH_L5.5-W3.8-P5.08-D0.5.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C2761740"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -2020,6 +2119,17 @@
 			(uuid "6a1facb1-b022-5725-a0fc-cdbfe6831556")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/CAP-TH_L5.5-W3.8-P5.08-D0.5.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C2761740"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -2218,6 +2328,17 @@
 			(uuid "6a1facb1-b022-5725-a0fc-cdbfe6831556")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/CAP-TH_L5.5-W3.8-P5.08-D0.5.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C2761740"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -2396,6 +2517,17 @@
 			(uuid "cd93a454-ecc7-51a5-ab17-e92100de9129")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/CAP-TH_L5.84-W3.18-P5.08_C322C104K5R5TA7301.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C600235"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -2574,6 +2706,17 @@
 			(uuid "cd93a454-ecc7-51a5-ab17-e92100de9129")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/CAP-TH_L5.84-W3.18-P5.08_C322C104K5R5TA7301.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C600235"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -2752,6 +2895,17 @@
 			(uuid "cd93a454-ecc7-51a5-ab17-e92100de9129")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/CAP-TH_L5.84-W3.18-P5.08_C322C104K5R5TA7301.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C600235"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -2930,6 +3084,17 @@
 			(uuid "cd93a454-ecc7-51a5-ab17-e92100de9129")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/CAP-TH_L5.84-W3.18-P5.08_C322C104K5R5TA7301.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C600235"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -3108,6 +3273,17 @@
 			(uuid "cd93a454-ecc7-51a5-ab17-e92100de9129")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/CAP-TH_L5.84-W3.18-P5.08_C322C104K5R5TA7301.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C600235"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -3286,6 +3462,17 @@
 			(uuid "cd93a454-ecc7-51a5-ab17-e92100de9129")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/CAP-TH_L5.84-W3.18-P5.08_C322C104K5R5TA7301.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C600235"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -3484,6 +3671,17 @@
 			(uuid "6a1facb1-b022-5725-a0fc-cdbfe6831556")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/CAP-TH_L5.5-W3.8-P5.08-D0.5.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C2761740"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -3682,6 +3880,17 @@
 			(uuid "6a1facb1-b022-5725-a0fc-cdbfe6831556")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/CAP-TH_L5.5-W3.8-P5.08-D0.5.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C2761740"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -3876,6 +4085,17 @@
 			(uuid "6a1facb1-b022-5725-a0fc-cdbfe6831556")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/CAP-TH_L5.5-W3.8-P5.08-D0.5.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C2761740"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -4065,6 +4285,17 @@
 			(uuid "6a1facb1-b022-5725-a0fc-cdbfe6831556")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/CAP-TH_L5.5-W3.8-P5.08-D0.5.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C2761740"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -4238,6 +4469,17 @@
 			(uuid "cd93a454-ecc7-51a5-ab17-e92100de9129")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/CAP-TH_L5.84-W3.18-P5.08_C322C104K5R5TA7301.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C600235"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -4416,6 +4658,17 @@
 			(uuid "cd93a454-ecc7-51a5-ab17-e92100de9129")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/CAP-TH_L5.84-W3.18-P5.08_C322C104K5R5TA7301.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C600235"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -4590,6 +4843,17 @@
 			(uuid "cd93a454-ecc7-51a5-ab17-e92100de9129")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/CAP-TH_L5.84-W3.18-P5.08_C322C104K5R5TA7301.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C600235"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -4829,6 +5093,17 @@
 			(uuid "1ed80d8a-bb63-5be8-8c2a-9b3f0210963e")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/DO-41_BD2.4-L4.7-P8.70-D0.6-RD.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C54426167"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -5068,6 +5343,17 @@
 			(uuid "1ed80d8a-bb63-5be8-8c2a-9b3f0210963e")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/DO-41_BD2.4-L4.7-P8.70-D0.6-RD.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C54426167"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -5307,6 +5593,17 @@
 			(uuid "1ed80d8a-bb63-5be8-8c2a-9b3f0210963e")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/DO-41_BD2.4-L4.7-P8.70-D0.6-RD.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C54426167"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -5546,6 +5843,17 @@
 			(uuid "1ed80d8a-bb63-5be8-8c2a-9b3f0210963e")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/DO-41_BD2.4-L4.7-P8.70-D0.6-RD.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C54426167"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -5785,6 +6093,17 @@
 			(uuid "1ed80d8a-bb63-5be8-8c2a-9b3f0210963e")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/DO-41_BD2.4-L4.7-P8.70-D0.6-RD.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C54426167"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -6024,6 +6343,17 @@
 			(uuid "1ed80d8a-bb63-5be8-8c2a-9b3f0210963e")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/DO-41_BD2.4-L4.7-P8.70-D0.6-RD.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C54426167"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -6233,6 +6563,17 @@
 			(uuid "02b90f00-1a33-5787-b8cb-010eaea693a6")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/DO-15_BD3.1-L6.7-P10.70-D0.9-FD.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C10256"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -6472,6 +6813,17 @@
 			(uuid "1ed80d8a-bb63-5be8-8c2a-9b3f0210963e")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/DO-41_BD2.4-L4.7-P8.70-D0.6-RD.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C54426167"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -6711,6 +7063,17 @@
 			(uuid "1ed80d8a-bb63-5be8-8c2a-9b3f0210963e")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/DO-41_BD2.4-L4.7-P8.70-D0.6-RD.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C54426167"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -6954,6 +7317,17 @@
 			(uuid "1ed80d8a-bb63-5be8-8c2a-9b3f0210963e")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/DO-41_BD2.4-L4.7-P8.70-D0.6-RD.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C54426167"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -9236,6 +9610,17 @@
 			(uuid "7bd1ab9c-393c-5999-bff2-c73cc146215b")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/LED-TH_BD3.8-P2.54-RD_XL-302SURD.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C2895470"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -13685,6 +14070,17 @@
 			(uuid "8098ede8-758b-5b2c-b8d2-69cde9aa28b2")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.2-L6.5-P10.50-D0.6.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C57437"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -13834,6 +14230,17 @@
 			(uuid "8098ede8-758b-5b2c-b8d2-69cde9aa28b2")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.2-L6.5-P10.50-D0.6.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C57437"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -13983,6 +14390,17 @@
 			(uuid "8098ede8-758b-5b2c-b8d2-69cde9aa28b2")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.2-L6.5-P10.50-D0.6.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C57437"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -14132,6 +14550,17 @@
 			(uuid "8098ede8-758b-5b2c-b8d2-69cde9aa28b2")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.2-L6.5-P10.50-D0.6.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C57437"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -14281,6 +14710,17 @@
 			(uuid "8098ede8-758b-5b2c-b8d2-69cde9aa28b2")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.2-L6.5-P10.50-D0.6.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C57437"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -14430,6 +14870,17 @@
 			(uuid "8098ede8-758b-5b2c-b8d2-69cde9aa28b2")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.2-L6.5-P10.50-D0.6.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C57437"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -14599,6 +15050,17 @@
 			(uuid "0de1ab06-28c9-54e8-a118-06d83f8ad5ac")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.5-L6.5-P10.50-D0.6.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C57436"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -14768,6 +15230,17 @@
 			(uuid "0de1ab06-28c9-54e8-a118-06d83f8ad5ac")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.5-L6.5-P10.50-D0.6.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C57436"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -14937,6 +15410,17 @@
 			(uuid "0de1ab06-28c9-54e8-a118-06d83f8ad5ac")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.5-L6.5-P10.50-D0.6.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C57436"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -15106,6 +15590,17 @@
 			(uuid "0de1ab06-28c9-54e8-a118-06d83f8ad5ac")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.5-L6.5-P10.50-D0.6.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C57436"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -15275,6 +15770,17 @@
 			(uuid "0de1ab06-28c9-54e8-a118-06d83f8ad5ac")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.5-L6.5-P10.50-D0.6.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C57436"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -15444,6 +15950,17 @@
 			(uuid "0de1ab06-28c9-54e8-a118-06d83f8ad5ac")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.5-L6.5-P10.50-D0.6.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C57436"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -15617,6 +16134,17 @@
 			(uuid "0de1ab06-28c9-54e8-a118-06d83f8ad5ac")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.5-L6.5-P10.50-D0.6.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C57436"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -15791,6 +16319,17 @@
 			(uuid "0de1ab06-28c9-54e8-a118-06d83f8ad5ac")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.5-L6.5-P10.50-D0.6.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C57435"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -15964,6 +16503,17 @@
 			(uuid "0de1ab06-28c9-54e8-a118-06d83f8ad5ac")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.5-L6.5-P10.50-D0.6.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C57436"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -16142,6 +16692,17 @@
 			(uuid "0de1ab06-28c9-54e8-a118-06d83f8ad5ac")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.5-L6.5-P10.50-D0.6.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C57435"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -16316,6 +16877,17 @@
 			(uuid "0de1ab06-28c9-54e8-a118-06d83f8ad5ac")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.5-L6.5-P10.50-D0.6.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C57436"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -16489,6 +17061,17 @@
 			(uuid "0de1ab06-28c9-54e8-a118-06d83f8ad5ac")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.5-L6.5-P10.50-D0.6.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C57435"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -16667,6 +17250,17 @@
 			(uuid "0de1ab06-28c9-54e8-a118-06d83f8ad5ac")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.5-L6.5-P10.50-D0.6.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C57436"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -16841,6 +17435,17 @@
 			(uuid "0de1ab06-28c9-54e8-a118-06d83f8ad5ac")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.5-L6.5-P10.50-D0.6.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C57436"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -17014,6 +17619,17 @@
 			(uuid "0de1ab06-28c9-54e8-a118-06d83f8ad5ac")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.5-L6.5-P10.50-D0.6.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C57435"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -17192,6 +17808,17 @@
 			(uuid "0de1ab06-28c9-54e8-a118-06d83f8ad5ac")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.5-L6.5-P10.50-D0.6.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C57436"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -17370,6 +17997,17 @@
 			(uuid "0de1ab06-28c9-54e8-a118-06d83f8ad5ac")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.5-L6.5-P10.50-D0.6.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C57435"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -17544,6 +18182,17 @@
 			(uuid "0de1ab06-28c9-54e8-a118-06d83f8ad5ac")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.5-L6.5-P10.50-D0.6.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C57435"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -17717,6 +18366,17 @@
 			(uuid "0de1ab06-28c9-54e8-a118-06d83f8ad5ac")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.5-L6.5-P10.50-D0.6.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C57436"
 			(at -0 0 0)
 			(layer "B.Fab")
@@ -17891,6 +18551,17 @@
 			(uuid "0de1ab06-28c9-54e8-a118-06d83f8ad5ac")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.5-L6.5-P10.50-D0.6.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C57435"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -18097,6 +18768,17 @@
 			(uuid "1653b842-03b2-59ae-963c-641794789380")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_SBH-M-R001F.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C695946"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -19690,6 +20372,17 @@
 			(uuid "ce011b36-8800-5d45-a537-3a8a02c1bab9")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/SPDIP-28_L34.7-W7.2-P2.54-LS7.9-BL.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C647284"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -19986,6 +20679,17 @@
 			(uuid "92c8b8c8-bc2c-539c-b38c-2d35b334b4c9")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/DIP-14_L20.0-W7.6-P2.54-LS7.6-BL.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C2967"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -20272,6 +20976,17 @@
 			(uuid "92c8b8c8-bc2c-539c-b38c-2d35b334b4c9")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/DIP-14_L20.0-W7.6-P2.54-LS7.6-BL.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C2967"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -20558,6 +21273,17 @@
 			(uuid "92c8b8c8-bc2c-539c-b38c-2d35b334b4c9")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/DIP-14_L20.0-W7.6-P2.54-LS7.6-BL.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.3937 0.3937 0.3937)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 		(property "LCSC" "C2967"
 			(at 0 0 0)
 			(layer "F.Fab")

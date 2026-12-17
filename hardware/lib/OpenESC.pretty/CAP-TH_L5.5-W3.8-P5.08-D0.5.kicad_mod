@@ -20,4 +20,9 @@
 	(fp_line (start 5.29 1.0095) (end 5.29 1.9) (stroke (width 0.254) (type solid)) (layer "F.SilkS") (uuid "90448019-a516-5b68-8ff6-79437abd2594"))
 	(fp_rect (start -1.05 -2.15) (end 6.13 2.15) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd") (uuid "6a1facb1-b022-5725-a0fc-cdbfe6831556"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/CAP-TH_L5.5-W3.8-P5.08-D0.5.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 0.3937 0.3937 0.3937))
+		(rotate (xyz 0 0 0))
+	)
 )

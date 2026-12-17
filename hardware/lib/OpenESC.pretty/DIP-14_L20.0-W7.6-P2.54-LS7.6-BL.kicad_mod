@@ -32,4 +32,9 @@
 	(fp_circle (center -2.38 -3.8106) (end -1.1806 -3.8106) (stroke (width 0.2) (type solid)) (fill none) (layer "F.SilkS") (uuid "9c51f1f7-9785-5ec1-a7dd-8ddedbd65aa2"))
 	(fp_rect (start -3.8294 -8.62) (end 17.87 1) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd") (uuid "92c8b8c8-bc2c-539c-b38c-2d35b334b4c9"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/DIP-14_L20.0-W7.6-P2.54-LS7.6-BL.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 0.3937 0.3937 0.3937))
+		(rotate (xyz 0 0 0))
+	)
 )

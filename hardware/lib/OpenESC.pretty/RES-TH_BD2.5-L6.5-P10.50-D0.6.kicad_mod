@@ -18,4 +18,9 @@
 	(fp_line (start 1.9999 1.25) (end 1.9999 -1.25) (stroke (width 0.254) (type solid)) (layer "F.SilkS") (uuid "94f73ecc-eab7-5b3f-86d3-6b4b1837beac"))
 	(fp_rect (start -1.1898 -1.5) (end 11.6897 1.5) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd") (uuid "0de1ab06-28c9-54e8-a118-06d83f8ad5ac"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/RES-TH_BD2.5-L6.5-P10.50-D0.6.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 0.3937 0.3937 0.3937))
+		(rotate (xyz 0 0 0))
+	)
 )
