@@ -206,7 +206,7 @@ class Sheet:
 
 MCU_NETS = {
     "1": None, "2": "OA_OUT", "3": "ISNS_F", "4": "OA_FB", "5": "BEMF_A", "6": "BEMF_B", "7": "BEMF_C",
-    "8": "GND", "9": "DRV_SD", "10": "LED_DRV", "11": "SIG_MCU", "12": "TLM", "13": "+3V3", "14": "PGED",
+    "8": "GND", "9": "DRV_SD", "10": "NC", "11": "SIG_MCU", "12": "TLM", "13": "+3V3", "14": "PGED",
     "15": "PGEC", "16": "NC", "17": "NC", "18": "NC", "19": "GND", "20": "VCAP", "21": "CH_IN", "22": "CL_IN",
     "23": "BH_IN", "24": "BL_IN", "25": "AH_IN", "26": "AL_IN", "27": "GND", "28": "+3V3",
 }
@@ -265,13 +265,10 @@ def build_main():
     # ================================================================== DC BUS, SHUNT, PROTECTION (spec 3.3)
     T("3.3  DC bus, shunt, protection. PGND and GND join only through RS101", 236, 28, 1.8, True)
     yv, yp, yc = 44.45, 69.85, 57.15
-    xs = [251.46 + 15.24 * k for k in range(5)]
+    xs = [251.46 + 15.24 * k for k in range(3)]
     for k, x in enumerate(xs):
-        ref = "C10%d" % (k + 1)
-        if k < 2:
-            P(C470, ref, "470uF/50V", x, yc, {"1": None, "2": None})
-        else:
-            P(C10U, ref, "10uF/50V", x, yc, {"1": None, "2": None})
+        ref = "C10%d" % (k + 3)
+        P(C10U, ref, "10uF/50V", x, yc, {"1": None, "2": None})
         s.wire((x, yv), s.pin(ref, "1"))
         s.wire(s.pin(ref, "2"), (x, yp))
     xd7 = xs[-1] + 15.24
@@ -314,10 +311,7 @@ def build_main():
             (R10K, "R204", "10k", {"1": "OA_OUT", "2": "OA_FB"}), (R1K, "R205", "1k", {"1": "OA_FB", "2": "ISENSE_N"}))):
         P(lib, ref, val, 306.0 + 12.7 * k, 203.0, n)
     T("OA2 current amplifier: R203/C219 filter, R204/R205 gain", 300, 186, 1.3)
-    # LED and signal input chains (stacked, end-to-end)
-    P(R1K, "R210", "1k", 33.02, 198.12, {"1": "LED_DRV", "2": None})
-    P("XL-302SURD", "LED201", "RED 3mm", 33.02, 205.74, {"A": None, "K": "GND"})
-    s.label("LED_A", 33.02, 201.93, 180)
+    # signal input chain (stacked, end-to-end)
     P(R1K, "R208", "1k", 58.42, 198.12, {"1": "SIG_IN", "2": None})
     P(R10K, "R209", "10k", 58.42, 205.74, {"1": None, "2": "GND"})
     s.label("SIG_MCU", 58.42, 201.93, 180)

@@ -118,7 +118,6 @@ The pulldowns live on the power board so the FETs stay off when the logic board 
 
 | Ref | Value | Connection | Notes |
 |---|---|---|---|
-| C101, C102 | 470 µF 50 V low-ESR (EKY) | + VBAT, − PGND | Laid flat, ≤ 10 mm tall. Place at the bus, between the phase columns and the battery pads |
 | C103 | 10 µF 50 V ceramic | VBAT – PGND | At phase A column, bridging Q101 drain and Q102 source |
 | C104 | 10 µF 50 V ceramic | VBAT – PGND | At phase B column |
 | C105 | 10 µF 50 V ceramic | VBAT – PGND | At phase C column |
@@ -188,7 +187,7 @@ All pin numbers were checked against the datasheet pin diagram (`docs/DATASHEET_
 | 11 | RP36 / RB4, **5 V tolerant, non-analog** (input capture via PPS) | SIG_MCU |
 | 12 | RP20 / RA4 (UART TX via PPS) | TLM |
 | 9 | RA2 (GPIO) | DRV_SD |
-| 10 | RA3 (GPIO) | LED_DRV |
+| 10 | RA3 (GPIO) | not used (no-connect) |
 | 14 / 15 | PGED2 / PGEC2 (digital pair, not shared with analog inputs) | PGED / PGEC |
 
 All six analog pins (AN0–AN5) are used. Pins 16–18 are free (digital only).
@@ -247,8 +246,6 @@ Pinout (verify against datasheet): 1 LO, 2 COM, 3 VCC, 4 NC, 5 VS, 6 VB, 7 HO, 8
 | R205 | 1 kΩ | OA_FB – ISENSE_N | Gain = 11 → 30 A × 1 mΩ = 30 mV → 330 mV |
 | R208 | 1 kΩ | SIG_IN – SIG_MCU | Input series resistor |
 | R209 | 10 kΩ | SIG_MCU – GND | Pulldown: no signal = stop |
-| R210 | 1 kΩ | LED_DRV – LED201 anode | |
-| LED201 | 3 mm red | Cathode → GND | Status |
 | R201 | 10 kΩ | MCLR – +3V3 | |
 
 ### 4.6 Pads
@@ -335,7 +332,7 @@ In a typical 4-layer stackup, L1–L2 and L3–L4 are tightly coupled (thin prep
 │ [PHASE_A: Q102 tab][PHASE_B: Q104][PHASE_C: Q106]   │ ~18 mm ← motor pads P103–P105
 │  G D S       G D S       G D S   (lo leads)         │ ~5 mm  ← gate network here
 │ ══ PGND strip ══ RS101 ══ GND │ P101 BAT+  P102 BAT− │ ~8 mm
-│ (C101)(C102) laid flat, D107 at battery pads        │ ~10 mm
+│ D107 at battery pads                                │ ~10 mm
 └─────────────────────────────────────────────────────┘
 ```
 
@@ -380,7 +377,6 @@ Project name + version + version, "3S–6S / 30 A", large BAT+ / BAT− / A / B 
 | RS101 | 0.9 W | 30² × 1 mΩ |
 | U205 (7812) | ~1.0 W | (25.2 − 12) V × ~80 mA |
 | U206 (LD1117) | ~0.6 W | (12 − 3.3) V × ~65 mA |
-| C101/C102 ripple | < 0.2 W | Negligible |
 
 Treat these as estimates; replace with measured values after bring-up.
 
@@ -401,7 +397,7 @@ Hand-calc sanity check per FET (use to judge the simulation):
 
 | Case | Conditions | Pass criteria |
 |---|---|---|
-| T1 | 30 A continuous, 6S, plate held at 40 °C | FET tab ≤ 100 °C, PCB ≤ 105 °C, C101/C102 ≤ 85 °C |
+| T1 | 30 A continuous, 6S, plate held at 40 °C | FET tab ≤ 100 °C, PCB ≤ 105 °C |
 | T2 | No plate, still air 40 °C | Find max continuous current where FET tab ≤ 100 °C → sets the "no heatsink" rating |
 | T3 | Underwater tube: plate = endcap at 32 °C water, internal air 50 °C | Same as T1 |
 | T4 (B only) | Logic board 11 mm above the power board, still air | Logic board ≤ 85 °C; check that U205 is not heated by the FET zone |
@@ -410,7 +406,7 @@ Inputs: power per FET from §7.1, copper weights per your stackup, via count/siz
 **Cross-check:** the tool is new and unvalidated, so compare its results with the hand calc in §7.2 and with a thermocouple on a FET tab during bench tests (§9). Trust the measurement over either.
 
 ### 7.4 Placement for heat
-- Keep U201 and C101/C102 ≥ 10 mm from the nearest FET tab.
+- Keep U201 ≥ 10 mm from the nearest FET tab.
 - Spread the three phase columns evenly; don't cluster.
 - U205 tab on a GND pour with a via array (~10 vias); U206 tab on its own +3V3 island.
 - Stack build: keep the logic board's tallest/most heat-sensitive parts off the area directly above the low-side FETs if possible.
@@ -422,7 +418,7 @@ Inputs: power per FET from §7.1, copper weights per your stackup, via count/siz
 - FETs bolted flat (tab-down) — leads carry no mechanical load.
 - Wire pads: 2.2 mm PTH for 14 AWG, zip-tie strain-relief slots behind every power and motor pad.
 - Mounting: no board mounting holes (v0.4). The FET tab bolts hold the power board to the plate; the logic board is held by the DuPont headers (add adhesive standoffs or a clip if the stack needs more). Mated height: measure your headers.
-- Max component height under the logic board (stack build): 10 mm (C101/C102 laid flat are the limit).
+- Max component height under the logic board (stack build): 10 mm.
 - Trim all THT leads flush on the logic board underside (stack build) and add Kapton over the power board's top-side leads under the stack.
 - Conformal coat after test; mask J101/J102/J201/J202 contacts, J203 ICSP pads and wire pads.
 - Underwater: the ESC lives in a dry enclosure; the plate couples to the endcap/water.
@@ -453,7 +449,7 @@ Per ESC:
 |---|---|---|---|
 | 100 nF | 8 | 9 (C207–C212, C217–C219) | +1 |
 | 10 kΩ | 15 | 13 (R107–R113, R115, R117, R201, R202, R204, R209) | −2 |
-| 1 kΩ | 7 | 7 (R114, R116, R118, R203, R205, R208, R210) | — |
+| 1 kΩ | 6 | 6 (R114, R116, R118, R203, R205, R208) | — |
 | 10 µF | 13 | 13 (C103–C105, C201–C206, C213–C216) | — |
 | UF4007 | 9 | 9 (D101–D106, D201–D203) | — |
 | 1×12 male 2.54 header | — | 2 (stack build only) | new |
@@ -476,7 +472,6 @@ Per ESC:
 - [ ] (v0.2) Op-amp zero-current offset calibration (datasheet offset ±30 mV max vs 30 mV full scale) and negative-offset clipping at the op-amp output.
 - [ ] (v0.2) Computed neutral: accuracy with 1 % dividers, simultaneous sampling in 10-bit mode.
 - [ ] (v0.2) No hardware overcurrent trip: confirm firmware latency and FET survival in a locked-rotor test with a current-limited supply.
-- [ ] C101/C102 lying-flat height vs. stack gap (stack build).
 
 ---
 
@@ -488,3 +483,4 @@ Per ESC:
 | 0.2 | 2026-12-14 | Minimum-parts sensing (option A). Removed R119–R121 (neutral star), R206/R207 (battery divider), R211 and RT101 (NTC), TP8. Removed nets BEMF_N, VBAT_SNS, TEMP. J102/J202 pins 8 and 12 reserved (NC). Pin assignment finalised. Reason: the 28-pin dsPIC has six analog pins, three taken by the op-amp |
 | 0.3 | 2026-12-17 | One design, two builds. Card and Stack variants merged into one PCB panel and one KiCad project (`hardware/openesc/`). Card = panel left whole (tracks cross the snap line); Stack = panel snapped, headers J101/J102/J201/J202 fitted. Headers wired to their own half only, so no mirrored placement is needed. Panel ~60 × 125 mm; card build is ~15 mm longer than the old 60 × 110 mm card |
 | 0.4 | 2026-12-17 | Halves sized by the through-hole parts (not 60 × 60 mm) and not required to be equal; parts on both sides, similar parts staggered so holes don't clash; outer corners filleted 3 mm; mounting holes H107–H110 and H201–H204 removed; header positions defined by the 180° stack turn |
+| 0.5 | 2026-12-17 | Bulk electrolytic capacitors C101/C102 and the status LED (LED201, R210) removed (RA3 unused); 10 µF ceramics C103–C105 are now the only bus capacitance; 3D models from the EasyEDA library; regulators must lie flat with no solder points under the body; snap-off reduced to one wide tab |

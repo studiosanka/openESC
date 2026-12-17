@@ -23,8 +23,8 @@
 	(fp_rect (start -1.25 -2.05) (end 11.95 2.05) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd") (uuid "02b90f00-1a33-5787-b8cb-010eaea693a6"))
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/DO-15_BD3.1-L6.7-P10.70-D0.9-FD.wrl"
-		(offset (xyz 0 0 0))
+		(offset (xyz 5.35 -0 0))
 		(scale (xyz 0.3937 0.3937 0.3937))
-		(rotate (xyz 0 0 0))
+		(rotate (xyz -0 -0 -0))
 	)
 )

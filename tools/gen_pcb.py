@@ -29,7 +29,9 @@ from run_checks import CLI, HW, NAME, PRJ  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 NS = uuid.UUID("5a11c0de-0e5c-4e5c-9e5c-0000000000b2")
 W, GAP = 60.0, 5.0                    # board width and snap gap
-HL, HP = 56.0, 68.0                   # logic / power half heights (they need not match; the header pins must align)
+ROW_PITCH = 13.1                      # phase-row pitch (13.6 before; FET rows are in different x columns, only the 10 mm tabs set it)
+DY = 2 * (13.6 - ROW_PITCH)           # how far everything below the FET rows moves up
+HL, HP = 56.0 - DY, 68.0 - DY                   # logic / power half heights (they need not match; the header pins must align)
 CORNER_R = 3.0                        # fillet of the outer board corners
 for _a in sys.argv:
     if _a.startswith("--hl="):
@@ -119,7 +121,7 @@ GEOM = {}    # ref -> dict(court=(x0,y0,x1,y1) local, pads=[(thru, x, y, w, h)])
 PAD_GAP = 0.35        # min copper gap between pads of different parts (through-hole pads exist on both sides)
 EDGE_PAD = 0.55       # pad edge to board edge
 EDGE_CRT = 0.25       # courtyard to board edge
-POWER_BACK_MIN_Y = 50.0   # power half: back-side parts only below the FET rows (the thermal plate sits under them)
+POWER_BACK_MIN_Y = 50.0 - DY   # power half: back-side parts only below the FET rows (the thermal plate sits under them)
 
 
 def part_geometry(ref, comp, fp):
@@ -185,6 +187,9 @@ def overlap1d(a0, a1, b0, b1, gap=0.0):
     return min(a1, b1) - max(a0, b0) > -gap + 1e-9
 
 
+FLAT = {"U205", "U206"}   # TO-220 regulators laid flat on the board
+
+
 def conflicts(ref, half, x, y, rot, side, ignore=()):
     """True if this placement breaks a rule against what is already placed."""
     court, pads = abs_geom(ref, x, y, rot, side)
@@ -204,6 +209,14 @@ def conflicts(ref, half, x, y, rot, side, ignore=()):
         if oh != half or other in ignore or other == ref or TABPAIR.get(ref) == other or TABPAIR.get(other) == ref:
             continue
         oc, op = abs_geom(other, ox, oy, orot, oside)
+        # a TO-220 lying flat must not sit on solder points: no through-hole pad of any other part, on either
+        # side, may fall under its body (courtyard)
+        for (fc, fside, tp) in ((court, side, op), (oc, oside, pads)):
+            fref = ref if fc is court else other
+            if fref in FLAT:
+                for (t2, s2, c0, d0, c1, d1) in tp:
+                    if t2 and overlap1d(c0, c1, fc[0], fc[2], 0.4) and overlap1d(d0, d1, fc[1], fc[3], 0.4):
+                        return True
         if oside == side and overlap1d(court[0], court[2], oc[0], oc[2], 0.05) and overlap1d(court[1], court[3], oc[1], oc[3], 0.05):
             return True
         if not (overlap1d(court[0], court[2], oc[0], oc[2], 4) and overlap1d(court[1], court[3], oc[1], oc[3], 4)):
@@ -262,11 +275,11 @@ def plan():
     # ======================================================= power half
     # header pins must align when the logic board is turned 180 deg onto the power board: J20x = c - J10x
     j101 = (16.0, 3.0)
-    j102 = (29.0, 51.5)
+    j102 = (29.0, 51.5 - DY)
     cx, cy = W, HL - 0.5
     fixed("J101", "power", j101[0], j101[1], 90)
     fixed("J102", "power", j102[0], j102[1], 90)
-    for i, yc in enumerate((14.8, 28.4, 42.0)):   # phase rows: hi FET (tab left) | gate parts | lo FET (tab right)
+    for i, yc in enumerate((14.8, 14.8 + ROW_PITCH, 14.8 + 2 * ROW_PITCH)):   # phase rows: hi FET (tab left) | gate parts | lo FET (tab right)
         qh, ql, hh, hl = "Q%d" % (101 + 2 * i), "Q%d" % (102 + 2 * i), "H%d" % (101 + 2 * i), "H%d" % (102 + 2 * i)
         put(qh, "power", 20.0, yc + 2.54, 90)
         put(hh, "power", 20.0 - 16.66, yc)
@@ -276,21 +289,19 @@ def plan():
                            ("R%d" % (108 + 2 * i), 31.6, 5.25), ("D%d" % (102 + 2 * i), 34.85, 4.35), ("R%d" % (102 + 2 * i), 37.6, 5.25)):
             put(ref, "power", x, yc - dy, 270)
     # bottom strip
-    fixed("C101", "power", 4.0, 56.5)
-    fixed("C102", "power", 15.0, 56.5)
-    fixed("RS101", "power", 26.0, 56.5)
+    fixed("RS101", "power", 26.0, 56.5 - DY)
     for k, ref in enumerate(("P101", "P102")):
         near(ref, "power", (9.0 + 6.2 * k, HP - 5.0), "F", (0,))
     for k, ref in enumerate(("P103", "P104", "P105")):
         near(ref, "power", (37.0 + 6.2 * k, HP - 5.0), "F", (0,))
-    near("D107", "power", (43.0, 57.0), "FB")
+    near("D107", "power", (43.0, 57.0 - DY), "FB")
     for k, ref in enumerate(("C103", "C104", "C105")):
-        near(ref, "power", (40.0 + 7.5 * k, 56.0), "FB")
+        near(ref, "power", (40.0 + 7.5 * k, 56.0 - DY), "FB")
     for k, (rt, rb) in enumerate((("R113", "R114"), ("R115", "R116"), ("R117", "R118"))):
-        near(rt, "power", (12.0 + 18.0 * k, 52.0), "BF", (0, 90))
-        near(rb, "power", (12.0 + 18.0 * k, 52.0), "BF", (0, 90))
+        near(rt, "power", (12.0 + 18.0 * k, 52.0 - DY), "BF", (0, 90))
+        near(rb, "power", (12.0 + 18.0 * k, 52.0 - DY), "BF", (0, 90))
     for k, ref in enumerate(("TP4", "TP5", "TP6")):
-        near(ref, "power", (24.0 + 8.0 * k, 59.0), "F")
+        near(ref, "power", (24.0 + 8.0 * k, 59.0 - DY), "F")
     near("NT101", "power", centre("RS101"), "F")
     near("NT102", "power", centre("RS101"), "F")
     # ======================================================= logic half (snap edge = bottom)
@@ -320,10 +331,8 @@ def plan():
         near(r, "logic", (8.0, 22.0), "BF")
     for r in ("R208", "R209"):
         near(r, "logic", (40.0, 22.0), "BF")
-    near("R210", "logic", (30.0, 24.0), "BF")
     for k, r in enumerate(("P201", "P202", "P203")):
         near(r, "logic", (38.0 + 6.2 * k, 28.0), "F")
-    near("LED201", "logic", (30.0, 30.0), "F")
     for k, r in enumerate(("TP1", "TP2", "TP3", "TP7", "TP9")):
         near(r, "logic", (8.0 + 6 * k, 34.0), "F")
 

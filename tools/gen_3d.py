@@ -115,22 +115,33 @@ def model_for(name, text):
 
 
 def main():
+    """Use the EasyEDA model (tools/fetch_3d.py) where one exists, else a generated block model."""
+    import json
     SHAPES.mkdir(parents=True, exist_ok=True)
-    n = 0
+    n = easy = 0
     for fp in sorted(PRETTY.glob("*.kicad_mod")):
         text = fp.read_text(encoding="utf-8")
         name = fp.stem
-        w = model_for(name, text)
-        if w is None:
-            continue
-        (SHAPES / (name + ".wrl")).write_text(w, encoding="utf-8")
+        meta_f = SHAPES / (name + ".json")
+        off, rot, sc = (0, 0, 0), (0, 0, 0), 0.3937
+        if meta_f.exists():
+            m = json.loads(meta_f.read_text(encoding="utf-8"))
+            off = (m["offset"][0], -m["offset"][1], m["offset"][2])
+            rot = (-m["rotate"][0], -m["rotate"][1], -m["rotate"][2])
+            easy += 1
+        else:
+            w = model_for(name, text)
+            if w is None:
+                continue
+            (SHAPES / (name + ".wrl")).write_text(w, encoding="utf-8")
         text = re.sub(r"\n\t\(model [^\n]*\n(?:\t\t[^\n]*\n)*\t\)", "", text)  # drop any earlier model block
-        block = ('\n\t(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/%s.wrl"\n\t\t(offset (xyz 0 0 0))\n\t\t(scale (xyz 0.3937 0.3937 0.3937))\n\t\t(rotate (xyz 0 0 0))\n\t)' % name)
+        block = ('\n\t(model "${KIPRJMOD}/../lib/OpenESC.3dshapes/%s.wrl"\n\t\t(offset (xyz %g %g %g))\n\t\t(scale (xyz %g %g %g))\n\t\t(rotate (xyz %g %g %g))\n\t)'
+                 % ((name,) + tuple(off) + (sc, sc, sc) + tuple(rot)))
         idx = text.rstrip().rfind(")")
         text = text[:idx].rstrip("\n") + block + "\n)\n"
         fp.write_text(text, encoding="utf-8")
         n += 1
-    print("3d models:", n)
+    print("3d models:", n, "(EasyEDA:", easy, ")")
 
 
 if __name__ == "__main__":

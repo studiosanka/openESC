@@ -87,6 +87,10 @@ python tools/gen_schematic.py    # schematics + projects
 
 Python 3, standard library only.
 
+## Third-party data
+
+Part data, footprints and 3D models for the LCSC parts come from the JLCEDA/EasyEDA Official Library (https://easyeda.com, https://lceda.cn), fetched with `tools/lcsc_fetch.py` and `tools/fetch_3d.py`. The 3D models of the two parts that are not in that library (the 470 uF-class electrolytic and the 100 nF ceramic) and any other missing ones are simple generated blocks (`tools/gen_3d.py`).
+
 ## AI assistance
 
 This project was built with AI assistance. The schematic generator, library tooling, check scripts and the first drafts of the notes in `docs/` were written with **Claude** (Anthropic) running in Claude Code, under direction and review by Vincent Santosa. Pin functions and ratings were checked against the datasheets in `docs/datasheets/`, but a human should still review everything before building. Commits carry no AI co-author trailer; credit is given here instead.

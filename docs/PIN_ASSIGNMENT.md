@@ -13,7 +13,7 @@ Pin functions are from the Microchip datasheet pin diagram (DS70000657J, p5). Us
 | 7 | AN5 / C1IN1- / RB3 | `BEMF_C` | no | ADC |
 | 8, 19, 27 | VSS, VSS, AVSS | `GND` | | |
 | 9 | OSC1 / RA2 | `DRV_SD` | no | GPIO, high = drivers off (R202 pull-up) |
-| 10 | OSC2 / RA3 | `LED_DRV` | no | GPIO |
+| 10 | OSC2 / RA3 | unused (no-connect) | no | GPIO |
 | 11 | FLT32 / RP36 / RB4 | `SIG_MCU` | **yes** | Input capture via PPS (RC PWM / DShot) |
 | 12 | RP20 / RA4 | `TLM` | no | UART TX via PPS |
 | 13, 28 | VDD, AVDD | `+3V3` | | |

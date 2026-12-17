@@ -57,7 +57,7 @@ def main(path):
         expect("R%d" % (107 + i), 1, pd[i][0])
         expect("R%d" % (107 + i), 2, pd[i][1])
     # 3.3
-    for c in ("C101", "C102", "C103", "C104", "C105"):
+    for c in ("C103", "C104", "C105"):
         expect(c, 1, "VBAT")
         expect(c, 2, "PGND")
     expect("D107", 2, "VBAT")   # K (LCSC P6KE33A: pin 1 = A, pin 2 = K)
@@ -80,7 +80,7 @@ def main(path):
     mcu = {1: "MCLR", 8: "GND", 13: "+3V3", 19: "GND", 20: "VCAP", 27: "GND", 28: "+3V3",
            25: "AH_IN", 26: "AL_IN", 23: "BH_IN", 24: "BL_IN", 21: "CH_IN", 22: "CL_IN",
            5: "BEMF_A", 6: "BEMF_B", 7: "BEMF_C", 3: "ISNS_F", 4: "OA_FB", 2: "OA_OUT",
-           11: "SIG_MCU", 12: "TLM", 9: "DRV_SD", 10: "LED_DRV", 14: "PGED", 15: "PGEC"}
+           11: "SIG_MCU", 12: "TLM", 9: "DRV_SD", 14: "PGED", 15: "PGEC"}
     for p, n in mcu.items():
         expect("U201", p, n)
     # 4.2 drivers
@@ -108,12 +108,10 @@ def main(path):
     # 4.5
     pairs = {"R203": ("ISENSE_P", "ISNS_F"), "C219": ("ISNS_F", "ISENSE_N"), "R204": ("OA_OUT", "OA_FB"),
              "R205": ("OA_FB", "ISENSE_N"), "R208": ("SIG_IN", "SIG_MCU"), "R209": ("SIG_MCU", "GND"),
-             "R210": ("LED_DRV", "LED_A"), "R201": ("MCLR", "+3V3")}
+             "R201": ("MCLR", "+3V3")}
     for r, (a, b) in pairs.items():
         expect(r, 1, a)
         expect(r, 2, b)
-    expect("LED201", 2, "LED_A")
-    expect("LED201", 1, "GND")
     # J203
     for p, n in {1: "MCLR", 2: "+3V3", 3: "GND", 4: "PGED", 5: "PGEC"}.items():
         expect("J203", p, n)
@@ -130,7 +128,7 @@ def main(path):
                 else:
                     expect(j, i + 1, n)
     # removed in spec v0.2 (option A): none of these may exist
-    for gone in ("R119", "R120", "R121", "R206", "R207", "R211", "RT101", "TP8"):
+    for gone in ("R119", "R120", "R121", "R206", "R207", "R211", "RT101", "TP8", "C101", "C102", "R210", "LED201"):
         if gone in comps:
             bad.append("%s should have been removed (spec v0.2)" % gone)
     for gone in ("BEMF_N", "VBAT_SNS", "TEMP"):
