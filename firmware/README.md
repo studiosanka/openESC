@@ -1,34 +1,20 @@
 # OpenESC firmware
 
-Firmware for the dsPIC33EP64MC202 on the OpenESC board. **Not started.** This folder holds the plan and the layout so the work has a home. Licence: Apache-2.0 (see the root `LICENSE`).
+Firmware for the ATmega328P-PU on the OpenESC board (design B). **Not started.** This folder holds the plan. Licence: Apache-2.0 (see the root `LICENSE`).
 
 ## Plan
 
 | Item | Choice |
 |---|---|
-| Toolchain | MPLAB X IDE + XC16 compiler (free tier is enough for a first version). Project files go in `firmware/mplabx/` |
-| Programmer | PICkit 4/5 or MPLAB Snap on the 6-pad **J203** (1 MCLR, 2 +3V3, 3 GND, 4 PGED, 5 PGEC). Config bits must select the **PGEC2/PGED2** pair: `#pragma config ICS = PGD2` |
-| Clock | Internal FRC + PLL to 70 MIPS, no crystal (pins 9/10 are GPIO) |
-| Motor control | Sensorless six-step (trapezoidal) first. Three complementary PWM pairs (PWM1/2/3), hardware dead time register, start at ~1 µs and tune on a scope |
-| Back-EMF | ADC triggered from the PWM, `BEMF_A/B/C` on AN3/AN4/AN5, sampled simultaneously (10-bit mode, four S&H). Zero crossing against a neutral **computed in firmware** (no neutral resistor star) |
-| Current | Op-amp OA2 (gain 11) -> ADC. **Measure the zero-current offset at start-up** (datasheet offset is ±30 mV max, the full-scale signal is 30 mV) and subtract it |
-| Input | RC PWM 1000-2000 µs (1500 = stop, bidirectional) and DShot300/600 via input capture on `SIG_MCU` (pin 11, 5 V tolerant). Auto-detect the protocol |
-| Battery voltage | Read from the BEMF divider of the phase driven **high**, sampled in the PWM on-window (settling ~1-2 µs, estimated; below roughly 8% duty hold the last value). Not readable with the drivers off |
-| Safety | `DRV_SD` (pin 9) high = drivers off at reset. Firmware only releases it after self-checks. Signal loss -> stop. Overcurrent, stall, undervoltage. **No temperature sensor and no hardware overcurrent trip:** use a conservative current-over-time limit and a fast overcurrent check in the ADC interrupt |
-| Telemetry | Optional UART TX on `TLM` (pin 12, PPS) |
-| Bring-up | Follow spec §9: logic board alone with `DRV_SD` high -> verify HO/LO stay low; then dead-time check with no motor; then low-power motor |
+| Toolchain | avr-gcc / PlatformIO or Microchip Studio; plain register-level C is recommended for the PWM and ADC timing. Project files go in `firmware/` |
+| Programmer | Any AVR ISP on **J203** (1 MISO, 2 +5V, 3 SCK, 4 MOSI, 5 RESET, 6 GND). MOSI is shared with `CH_IN`; this is safe because `SD_MCU` is pulled up (drivers off) while the MCU is in reset |
+| Clock | 16 MHz crystal Y201. Set the fuses for an **external full-swing crystal**. The 22 pF load capacitors give about 16 pF effective against the crystal's 20 pF, so expect a small frequency offset |
+| Motor control | Sensorless six-step first. Timer0 = phase A (OC0A high, OC0B low), Timer1 = phase B (OC1A, OC1B), Timer2 = phase C (OC2A, OC2B). The IR2110 has no dead-time generator: **firmware must insert dead time** (the AVR timers do not do it in hardware) |
+| Back-EMF | `BEMF_A/B/C` on ADC0-2 (ratio 1/11, max about 2.4 V at 6S). Sample in the PWM on-time or off-time; zero crossing against a firmware-computed neutral |
+| Current | `OA_OUT` on ADC3 (gain 11 on 1 mOhm: 0.33 V at 30 A). Measure the zero-current offset at start-up and subtract it |
+| Hardware trip | `TRIP` (PD7) is the comparator output (non-latching, about 41 A). It also forces `DRV_SD` in hardware. Firmware should read it and latch the fault |
+| Shutdown | `SD_MCU` (PD4): high = drivers off; reset default is off (pull-up). Release only after self-checks |
+| Input | RC PWM 1000-2000 us on `SIG_MCU` (INT0 or timer capture). DShot is not supported on this MCU |
+| Telemetry | Optional UART TX on `TLM` (PD1) |
 
-## Hardware limits the firmware must work around (spec v0.2)
-
-The sensing is minimal on purpose (see [`docs/PIN_ASSIGNMENT.md`](../docs/PIN_ASSIGNMENT.md)): no battery divider, no neutral star, no NTC. Bench-validate before relying on it: battery reading from the high phase (settling, minimum duty, accuracy), computed-neutral accuracy, op-amp zero offset and clipping, and locked-rotor overcurrent latency on a current-limited supply.
-
-## Layout (to be created)
-
-```
-firmware/
-  mplabx/        MPLAB X project (config bits, device setup)
-  src/           motor control, input decode, protections
-  docs/          protocol notes, calibration procedure, test records
-```
-
-Safety rule for anyone testing: never enable the gate drivers on a powered power board with a motor and no current limit on the supply.
+Safety rule: never enable the gate drivers on a powered power board with a motor and no current limit on the supply.

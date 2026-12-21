@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Draft the OpenESC PCB: panel outline + part placement (no routing).
+"""LEGACY (dsPIC design, v0.4). DO NOT RUN: the board is now laid out by hand in KiCad and the placement tables
+below do not match design B. Kept for history.
+
+Draft the OpenESC PCB: panel outline + part placement (no routing).
 
     python tools/gen_pcb.py            # after gen_schematic.py; writes hardware/openesc/openesc.kicad_pcb
 

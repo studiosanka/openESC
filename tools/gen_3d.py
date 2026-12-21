@@ -2,7 +2,7 @@
 link them from the .kicad_mod files. Idempotent; run after build_library.py.
 
 Models are schematic-quality blocks built from the footprint pads and the dimensions in the
-footprint name, NOT manufacturer CAD. Heights are typical values (flagged in docs/PLACEMENT_NOTES.md).
+footprint name, NOT manufacturer CAD. Heights are typical values (flagged in docs/archive/PLACEMENT_NOTES_v0.4.md).
 Units in the .wrl are mm; the footprint links them with scale 0.3937 (KiCad wrl unit = 0.1 inch).
 """
 import math, re, pathlib

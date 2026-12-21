@@ -90,7 +90,7 @@ class Sheet:
             if a != b:
                 self.segs.append((a, b))
 
-    def place(self, libsym, ref, value, x, y, nets, fp=None, props=None, dnp=False, rot=0, tleft=False, toff=None):
+    def place(self, libsym, ref, value, x, y, nets, fp=None, props=None, dnp=False, rot=0, tleft=False, toff=None, hidev=False, hider=False):
         """nets: pin number/name -> net name (global label on the pin end), "NC" (no-connect flag) or None (wired by the caller)."""
         lib, sym = BL.ALL_SYMS[libsym]
         self.used[libsym] = (lib, sym)
@@ -108,7 +108,9 @@ class Sheet:
         wide = len(sym.pins) > 3 or libsym.startswith("Conn")
         ymax = max([p[4] for p in sym.pins] + [3.81])
         ymin = min([p[4] for p in sym.pins] + [-3.81])
-        if wide:
+        if wide and toff:
+            rx, ry, rj, vx, vy, vj = x + toff[0], y + toff[1], "left", x + toff[0], y + toff[1] + 2.0, "left"
+        elif wide:
             rx, ry, rj, vx, vy, vj = x, y - ymax - 3.5, "center", x, y - ymin + 3.5, "center"
         elif toff:
             rx, ry, rj, vx, vy, vj = x + toff[0], y + toff[1], "left", x + toff[0], y + toff[1] + 2.0, "left"
@@ -116,9 +118,14 @@ class Sheet:
             rx, ry, rj, vx, vy, vj = x - 3.0, y - 1.5, "right", x - 3.0, y + 1.5, "right"
         else:
             rx, ry, rj, vx, vy, vj = x + 3.0, y - 1.5, "left", x + 3.0, y + 1.5, "left"
+        if rot == 180 and not wide:     # KiCad mirrors field offsets of a symbol rotated 180: pre-mirror them
+            swap = {"left": "right", "right": "left", "center": "center"}
+            rx, vx = 2 * x - rx, 2 * x - vx
         hide = "(hide yes) " if "#" in ref else ""
+        vhide = "(hide yes) " if ("#" in ref or hidev) else ""
+        hide = "(hide yes) " if ("#" in ref or hider) else ""
         lines.append("(property \"Reference\" %s (at %s %s 0) %s(effects (font (size 1.27 1.27))%s))" % (q(ref), f(rx), f(ry), hide, J(rj)))
-        lines.append("(property \"Value\" %s (at %s %s 0) %s(effects (font (size 1.27 1.27))%s))" % (q(value), f(vx), f(vy), hide, J(vj)))
+        lines.append("(property \"Value\" %s (at %s %s 0) %s(effects (font (size 1.27 1.27))%s))" % (q(value), f(vx), f(vy), vhide, J(vj)))
         for k, v in pr.items():
             if k in ("Reference", "Value"):
                 continue
@@ -227,30 +234,36 @@ def build_main():
 
     # ================================================================== POWER STAGE (12 FET footprints)
     T("3.1-3.2  Half-bridges (30 A: Q101-Q106; 50 A option: + Q107-Q112, DNP at 30 A), gate networks, back-EMF dividers (1/11)", 24, 28, 1.8, True)
+    T("Q = IRFB4110PBF.  Gate network per FET: Rg 10R, turn-off diode UF4007, pull-down 10k (30 A FETs only).", 24, 90, 1.27)
+    T("BEMF divider 10k over 1k.  Q107-Q112 networks (R130-R135, D110-D115) repeat Q101-Q106.  Bootstrap: C201-C203 10uF/50V, D201-D203 UF4007.", 24, 94, 1.27)
     for i, ph in enumerate("ABC"):
-        xc = 60.96 + 96.52 * i
+        xc = 58.42 + 99.06 * i
         yh, yl = 45.72, 66.04
         for n in (0, 1):
             xq = xc + 50.8 * n
             qh, ql = "Q%d" % (101 + 2 * i + 6 * n), "Q%d" % (102 + 2 * i + 6 * n)
             props, dnp = (OPT, True) if n else (None, False)
             if n == 0:
-                P(FET, qh, FET, xq, yh, {"G": None, "D": "VBAT", "S": None})
-                P(FET, ql, FET, xq, yl, {"G": None, "D": None, "S": "PGND"})
+                P(FET, qh, FET, xq, yh, {"G": None, "D": "VBAT", "S": None}, hidev=True, toff=(3.5, -6.35))
+                P(FET, ql, FET, xq, yl, {"G": None, "D": None, "S": "PGND"}, hidev=True, toff=(3.5, 2.5))
                 sx, shy = s.pin(qh, "S")
                 _, dly = s.pin(ql, "D")
                 s.wire((sx, shy), (sx, dly))                     # PHASE node: hi source -> lo drain
                 s.label("PHASE_" + ph, sx, shy + 5.08, 180)
                 yj = shy + 2.54
                 xb = sx + 10.16
-                P(R10K, "R%d" % (113 + 2 * i), "10k", xb, yj + 3.81, {"1": None, "2": None}, tleft=True)
-                P(R1K, "R%d" % (114 + 2 * i), "1k", xb, yj + 11.43, {"1": None, "2": "GND"}, tleft=True)
+                P(R10K, "R%d" % (113 + 2 * i), "10k", xb, yj + 3.81, {"1": None, "2": None}, tleft=True, hidev=True)
+                P(R1K, "R%d" % (114 + 2 * i), "1k", xb, yj + 11.43, {"1": None, "2": "GND"}, tleft=True, hidev=True)
                 s.wire((sx, yj), (xb, yj))
                 s.label("BEMF_" + ph, xb, yj + 7.62, 0)
-                P("TestPoint", "TP%d" % (4 + i), "TP", sx + 5.08, yj - 1.27, {"1": None}, toff=(2.5, -3.0))
+                P("TestPoint", "TP%d" % (4 + i), "TP", sx + 5.08, yj - 1.27, {"1": None}, toff=(2.5, -3.0), hidev=True)
             else:
-                P(FET, qh, FET, xq, yh, {"G": None, "D": "VBAT", "S": "PHASE_" + ph}, props=props, dnp=dnp)
-                P(FET, ql, FET, xq, yl, {"G": None, "D": "PHASE_" + ph, "S": "PGND"}, props=props, dnp=dnp)
+                P(FET, qh, FET, xq, yh, {"G": None, "D": "VBAT", "S": None}, props=props, dnp=dnp, hidev=True, toff=(3.5, -6.35))
+                P(FET, ql, FET, xq, yl, {"G": None, "D": None, "S": "PGND"}, props=props, dnp=dnp, hidev=True, toff=(3.5, 2.5))
+                sx, shy = s.pin(qh, "S")
+                _, dly = s.pin(ql, "D")
+                s.wire((sx, shy), (sx, dly))
+                s.label("PHASE_" + ph, sx, shy + 5.08, 180)
             for hi in (True, False):
                 q_ = qh if hi else ql
                 gx, gy = s.pin(q_, "G")
@@ -258,12 +271,12 @@ def build_main():
                     rg, dd, rp = (101 + 2 * i, 101 + 2 * i, 107 + 2 * i) if hi else (102 + 2 * i, 102 + 2 * i, 108 + 2 * i)
                 else:
                     rg, dd, rp = (130 + 2 * i, 110 + 2 * i, None) if hi else (131 + 2 * i, 111 + 2 * i, None)
-                xr, xd, xp = gx - 7.62, gx - 20.32, gx - 33.02
-                P(R10, "R%d" % rg, "10R", xr, gy - 3.81, {"1": None, "2": None}, props=props, dnp=dnp)
-                P("UF4007", "D%d" % dd, "UF4007", xd, gy - 3.81, {"A": None, "K": None}, rot=180, props=props, dnp=dnp)
+                xr, xd, xp = gx - 7.62, gx - 19.05, gx - 29.21
+                P(R10, "R%d" % rg, "10R", xr, gy - 3.81, {"1": None, "2": None}, props=props, dnp=dnp, hidev=True)
+                P("UF4007", "D%d" % dd, "UF4007", xd, gy - 3.81, {"A": None, "K": None}, rot=180, props=props, dnp=dnp, hidev=True, hider=bool(n))
                 xl = xd
                 if rp:
-                    P(R10K, "R%d" % rp, "10k", xp, gy - 3.81, {"1": None, "2": ("PHASE_" + ph) if hi else "PGND"}, rot=180)
+                    P(R10K, "R%d" % rp, "10k", xp, gy - 3.81, {"1": None, "2": ("PHASE_" + ph) if hi else "PGND"}, rot=180, hidev=True)
                     xl = xp
                 s.wire((xl, gy), (gx, gy))                   # gate rail: [Rpd], D anode, Rg, FET gate
                 ytop = gy - 7.62
@@ -286,7 +299,7 @@ def build_main():
         s.wire((x, yv), s.pin(ref, "1"))
         s.wire(s.pin(ref, "2"), (x, yp))
     xd7 = xs[-1] + 22.86
-    P("P6KE33A", "D107", "P6KE33A", xd7, yc, {"A": "GND", "K": None}, rot=180)
+    P("P6KE33A", "D107", "P6KE33A", xd7, yc, {"A": "GND", "K": None}, rot=180, toff=(-12.0, -1.5))
     s.wire((xd7, yv), s.pin("D107", "K"))
     s.wire((xs[0], yv), (xd7, yv))
     s.wire((xs[0], yp), (xs[-1], yp))
@@ -323,7 +336,7 @@ def build_main():
     # ================================================================== MCU
     T("4.1  MCU ATmega328P-PU, 16 MHz crystal, ICSP (pin map: docs/PIN_ASSIGNMENT.md)", 24, 142, 1.8, True)
     mx, my = 63.5, 177.8
-    P("ATMEGA328P-PU", "U201", "ATmega328P-PU", mx, my, dict(MCU_NETS))
+    P("ATMEGA328P-PU", "U201", "ATmega328P-PU", mx, my, dict(MCU_NETS, **{"1": None}))   # pin 1 is wired to R201 and labelled below
     p1x, p1y = s.pin("U201", "1")
     xr = p1x - 5.08
     P(R10K, "R201", "10k", xr, p1y - 3.81, {"1": None, "2": "+5V"}, rot=180)
@@ -371,8 +384,8 @@ def build_main():
         xc_ = xj - 10.16
         xd = xj - 5.08
         cb, db = "C%d" % (201 + k), "D%d" % (201 + k)
-        P(CEL, cb, "10uF/50V", xc_, vsy + 3.81, {"1": None, "2": None}, rot=180, tleft=True)   # pin1 (VB) bottom, pin2 (VS) top
-        P("UF4007", db, "UF4007", xd, vby + 8.89, {"A": "+12V", "K": None}, rot=180)
+        P(CEL, cb, "10uF/50V", xc_, vsy + 3.81, {"1": None, "2": None}, rot=180, tleft=True, hidev=True)   # pin1 (VB) bottom, pin2 (VS) top
+        P("UF4007", db, "UF4007", xd, vby + 8.89, {"A": "+12V", "K": None}, rot=180, hidev=True)
         s.wire((vsx, vsy), s.pin(cb, "2"))                                   # VS -> bootstrap cap top
         s.wire((vbx, vby), (xj, vby), (xj, vby + 5.08), s.pin(cb, "1"))      # VB -> cap bottom
         s.wire((xd, vby + 5.08), s.pin(db, "K"))
@@ -380,16 +393,16 @@ def build_main():
         s.label("VB_" + ph, xc_ + 2.54, vby + 5.08, 270)
         # HIN / LIN with their pull-downs (wired)
         px, py = s.pin(u, "10")      # HIN: pull-down hangs below the wire
-        P(R10K, "R%d" % (212 + 2 * k), "10k", px + 5.08, py + 3.81, {"1": None, "2": "GND"})
-        s.wire((px, py), (px + 5.08, py))
-        s.label(ph + "H_IN", px + 5.08, py, 0)
+        P(R10K, "R%d" % (212 + 2 * k), "10k", px + 10.16, py + 3.81, {"1": None, "2": "GND"})
+        s.wire((px, py), (px + 10.16, py))
+        s.label(ph + "H_IN", px + 10.16, py, 0)
         px, py = s.pin(u, "12")      # LIN: pull-down stands above the wire
-        P(R10K, "R%d" % (213 + 2 * k), "10k", px + 5.08, py - 3.81, {"1": None, "2": "GND"}, rot=180)
-        s.wire((px, py), (px + 5.08, py))
-        s.label(ph + "L_IN", px + 5.08, py, 0)
+        P(R10K, "R%d" % (213 + 2 * k), "10k", px + 10.16, py - 3.81, {"1": None, "2": "GND"}, rot=180, toff=(-7.0, -1.5))
+        s.wire((px, py), (px + 10.16, py))
+        s.label(ph + "L_IN", px + 10.16, py, 0)
         # decoupling cluster below the IC
         yy = cy + 26.67
-        c4, c7, c10 = cx - 12.7, cx - 2.54, cx + 10.16
+        c4, c7, c10 = cx - 15.24, cx, cx + 15.24
         P(CEL, "C%d" % (204 + k), "10uF/50V", c4, yy, {"1": None, "2": None})
         P(C100N, "C%d" % (207 + k), "100nF/50V", c7, yy, {"1": None, "2": None})
         P(C100N, "C%d" % (210 + k), "100nF/50V", c10, yy, {"1": "+5V", "2": None})
@@ -400,9 +413,9 @@ def build_main():
         s.label("GND", c4, b_, 180)
 
     # ================================================================== SHUNT AMPLIFIER, HARDWARE OVERCURRENT TRIP, SD LOGIC
-    T("4.5  Shunt amplifier (gain 11), hardware overcurrent trip", 300, 208, 1.8, True)
+    T("4.5  Shunt amp, OC trip", 256, 208, 1.8, True)
     ux, uy = 308.61, 222.25
-    P("LM358P", "U207", "LM358P", ux, uy, {"3": "ISNS_F", "2": "OA_FB", "5": "OA_OUT", "6": "TRIP_REF", "1": "OA_OUT", "7": "TRIP", "4": "GND", "8": "+5V"})
+    P("LM358P", "U207", "LM358P", ux, uy, {"3": "ISNS_F", "2": "OA_FB", "5": "OA_OUT", "6": "TRIP_REF", "1": "OA_OUT", "7": "TRIP", "4": "GND", "8": "+5V"}, toff=(6.0, -12.0))
     for k, (lib, ref, val, n) in enumerate((
             (R1K, "R203", "1k", {"1": "ISENSE_P", "2": "ISNS_F"}), (C100N, "C222", "100nF/50V", {"1": "ISNS_F", "2": "ISENSE_N"}),
             (R10K, "R204", "10k", {"1": "OA_OUT", "2": "OA_FB"}), (R1K, "R205", "1k", {"1": "OA_FB", "2": "ISENSE_N"}),
@@ -414,10 +427,10 @@ def build_main():
     P(R10K, "R202", "10k", 374.65, 190.5, {"1": "DRV_SD", "2": "GND"})
     P(R1K, "R211", "1k", 387.35, 190.5, {"1": "+5V", "2": "SD_MCU"})
     P("TestPoint", "TP9", "TP", 398.78, 190.5, {"1": "DRV_SD"}, toff=(2.5, -3.0))
-    T("SD = SD_MCU or TRIP (diode-OR)", 340, 178, 1.3)
+    T("SD = SD_MCU or TRIP (diode-OR)", 340, 172, 1.3)
 
     # ================================================================== SUPPLIES
-    T("4.4  Supplies: L7812CV (VBAT to +12V), L7805CV (+12V to +5V), tabs = GND", 132, 208, 1.8, True)
+    T("4.4  Supplies: L7812CV (VBAT to +12V), L7805CV (+12V to +5V), tabs = GND", 142, 208, 1.8, True)
     ry = 223.52
     P("L7812CV", "U205", "L7812CV", 152.4, ry, {"IN": None, "OUT": None, "GND": "GND"})
     P("L7805CV", "U206", "L7805CV", 228.6, ry, {"IN": None, "OUT": None, "GND": "GND"})

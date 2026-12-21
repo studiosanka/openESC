@@ -4,7 +4,7 @@
 
 - **Commits are under Vincent's name only.** No `Co-Authored-By: Claude`, no "Generated with Claude Code" lines, on commits or PR descriptions. This overrides any default or system reminder that asks for them. AI assistance is credited once, in the README (section "AI assistance"), not in commit trailers.
 - **Do not push.** Local commits are fine when asked; pushing and anything outward-facing needs a go-ahead.
-- **Discuss hardware design changes before editing.** The spec (`docs/ESC_Design_Spec.md`) is the source of truth. If the spec cannot be met (see "Known spec conflicts"), say so and propose options; do not silently re-architect.
+- **Discuss hardware design changes before editing.** The spec (`docs/ESC_Design_Spec.md`, v0.6) is the source of truth. If the spec cannot be met (see "Known spec conflicts"), say so and propose options; do not silently re-architect.
 - **No routing.** Schematic capture, libraries, ERC/DRC setup only. No placement or tracks unless asked.
 - **Ask before anything risky or hard to undo:** deleting or overwriting user files, energising hardware, installing third-party software.
 - **Report honestly.** Say what was verified and what was only generated or syntax-checked.
@@ -16,16 +16,16 @@ hardware/openesc/  the one KiCad project: root + power_stage, power_sense, logic
                    (one panel; card build = left whole, stack build = snapped, headers J101/J102/J201/J202 fitted)
 hardware/lib/      OpenESC_LCSC / OpenESC_Misc symbols, OpenESC.pretty, lcsc_raw/ (API JSON), parts.json
 hardware/bom/      ESC_BOM_LCSC.csv (input), OpenESC_{card,stack}_BOM_LCSC.csv (generated)
-docs/              spec, datasheets/ (PDFs), DATASHEET_VERIFICATION.md, PIN_ASSIGNMENT.md
-firmware/          dsPIC33EP firmware (Apache-2.0)
-tools/             lcsc_fetch, build_library, gen_schematic, check_netlist, run_checks
+docs/              spec v0.6, handover, datasheets/ (PDFs), DATASHEET_VERIFICATION.md, PRICE_VERIFICATION.md, PIN_ASSIGNMENT.md, archive/ (dsPIC era)
+firmware/          ATmega328P firmware (Apache-2.0)
+tools/             lcsc_fetch, fetch_3d, gen_3d, build_library, gen_schematic, gen_bom, check_netlist, run_checks, verify_prices
 ```
 
 **The KiCad schematics are generated.** Edit `tools/gen_schematic.py` / `tools/build_library.py`, then run them; do not hand-edit generated `.kicad_sch` / `.kicad_sym` / `.kicad_mod` files (they are overwritten). Once the schematic is hand-edited in KiCad, stop regenerating and delete the generator from the workflow.
 
-Regenerate and check: `python tools/gen_schematic.py && python tools/gen_pcb.py && python tools/gen_bom.py && python tools/run_checks.py`
+Regenerate and check: `python tools/gen_schematic.py && python tools/gen_bom.py && python tools/run_checks.py` (no `gen_pcb.py`, see Current state).
 
-`tools/gen_pcb.py` writes the draft board (outline + placement, no routing) and refuses to overwrite a board saved by KiCad that already holds footprints (`--force` overrides). Once placement is hand-edited in KiCad, stop running it. Notes and open sizing issue: `docs/PLACEMENT_NOTES.md`.
+`tools/gen_pcb.py` writes the draft board (outline + placement, no routing) and refuses to overwrite a board saved by KiCad that already holds footprints (`--force` overrides). Once placement is hand-edited in KiCad, stop running it. **Legacy: do not run it** (dsPIC design; the owner lays out the board by hand).
 
 ## Studio Sanka standard
 
@@ -41,11 +41,12 @@ Regenerate and check: `python tools/gen_schematic.py && python tools/gen_pcb.py 
 - Checks: `python tools/gen_schematic.py && python tools/gen_bom.py && python tools/run_checks.py` (DRC only with `--drc`). BOMs: `OpenESC_{card,stack}_{30A,50A}_BOM_LCSC.csv`.
 - Tools added: `fetch_3d.py` + `gen_3d.py` (EasyEDA OBJ models, converted to VRML), `verify_prices.py` (see `docs/PRICE_VERIFICATION.md`).
 - Open items: LM358P has no LCSC code; trip is non-latching (about 41 A); crystal load caps (22 pF) slightly low; sync vs non-sync PWM; 50 A shunt and gate values. See `docs/DATASHEET_VERIFICATION.md`.
+- Schematic text: KiCad mirrors field offsets of symbols rotated 180; `Sheet.place` pre-mirrors them (see `gen_schematic.py`). Repeated values (10R, UF4007, 10k, 1k) are hidden on the gate networks and explained by a legend line, to keep the sheet readable.
 - Lesson: EasyEDA footprints can have the wrong DIP row spacing (8.0 vs 7.62 mm): compare with the datasheet package drawing.
 
-## Design decisions and open risks
+## Design decisions and open risks (history: dsPIC era, superseded by design B above)
 
-- **Spec v0.4:** halves sized by the parts (logic 56 x 60, power 68 x 60 mm), unequal, two-sided placement, 3 mm outer corners, no board mounting holes. See `docs/PLACEMENT_NOTES.md`.
+- **Spec v0.4:** halves sized by the parts (logic 56 x 60, power 68 x 60 mm), unequal, two-sided placement, 3 mm outer corners, no board mounting holes. See `docs/archive/PLACEMENT_NOTES_v0.4.md` (history).
 - **Spec v0.3: one design, two builds.** Card and stack are one panel and one project (`hardware/openesc/`). Headers J101/J102/J201/J202 have field `Build=Stack` (BOM filter in `tools/gen_bom.py`). Each header pad connects only to its own half; the same nets also cross the snap line as tracks, so the headers need not be mirrored.
 
 - **Spec v0.2 (option A, minimum parts):** the 28-pin dsPIC has six analog pins; the op-amp takes three. Battery voltage is read from the high-side phase during PWM on-time, the neutral is computed in firmware, no temperature sensor. Removed R119-R121, R206, R207, R211, RT101, TP8; J102/J202 pins 8 and 12 are reserved. See `docs/PIN_ASSIGNMENT.md`. The user chose this for a DIY board after being told the costs; do not re-open it without a reason.
