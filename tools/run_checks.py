@@ -2,7 +2,7 @@
 """Run ERC, the spec netlist cross-check and DRC for the OpenESC project.
 
     python tools/run_checks.py                 # reports in reports/
-    python tools/run_checks.py --parity        # also check schematic <-> PCB parity (fails until the PCB is populated)
+    python tools/run_checks.py --drc           # also DRC with schematic parity on the hand-laid board
 
 Needs KiCad 10 (kicad-cli). The path is taken from $KICAD_CLI, then PATH, then the usual Windows install locations.
 Exit code is non-zero if ERC reports any error or warning, the netlist cross-check fails, or DRC reports violations.
@@ -86,6 +86,10 @@ def main():
         r = subprocess.run([sys.executable, "-I", "-X", "utf8", str(ROOT / "tools" / "check_netlist.py"), str(net)], capture_output=True, text=True)
         print("   " + r.stdout.strip().replace("\n", "\n   "))
         fails += 1 if r.returncode else 0
+        if "--drc" not in sys.argv:
+            print("== %s: DRC skipped (the board is laid out by hand; run with --drc after 'Update PCB from Schematic')" % v)
+            print("\n%s" % ("ALL CHECKS PASSED" if not fails else "CHECKS FAILED (%d)" % fails))
+            return 1 if fails else 0
         print("== %s: DRC" % v)
         rpt = OUT / ("drc_%s.json" % v)
         cmd = ["pcb", "drc", "--severity-all", "--format", "json", "-o", str(rpt)]

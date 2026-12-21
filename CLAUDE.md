@@ -34,6 +34,15 @@ Regenerate and check: `python tools/gen_schematic.py && python tools/gen_pcb.py 
 - Licences: hardware CERN-OHL-S-2.0, firmware/software Apache-2.0, documentation CC-BY-4.0.
 - Usable A3 area for content (top-left origin, mm): x 20..405, y 14..236. The title block starts at y 242.
 
+## Current state (design B, v0.6)
+
+- The design is now **design B** from `docs/OpenESC_B_handover.md`: ATmega328P-PU, 12 x IRFB4110 (30 A build = Q101-Q106, 50 A = all, `Build=50A` DNP), L7812/L7805, 5 V logic, bulk caps restored, no LED. Pin map: `docs/PIN_ASSIGNMENT.md`. The sections below that mention the dsPIC / 3.3 V / option A are history.
+- **Vincent does layout and routing by hand.** `openesc.kicad_pcb` and `.kicad_pro` are his; `gen_schematic.py` never writes them. **Do not run `tools/gen_pcb.py`** (legacy, dsPIC placement). The board is stale until he does "Update PCB from Schematic".
+- Checks: `python tools/gen_schematic.py && python tools/gen_bom.py && python tools/run_checks.py` (DRC only with `--drc`). BOMs: `OpenESC_{card,stack}_{30A,50A}_BOM_LCSC.csv`.
+- Tools added: `fetch_3d.py` + `gen_3d.py` (EasyEDA OBJ models, converted to VRML), `verify_prices.py` (see `docs/PRICE_VERIFICATION.md`).
+- Open items: LM358P has no LCSC code; trip is non-latching (about 41 A); crystal load caps (22 pF) slightly low; sync vs non-sync PWM; 50 A shunt and gate values. See `docs/DATASHEET_VERIFICATION.md`.
+- Lesson: EasyEDA footprints can have the wrong DIP row spacing (8.0 vs 7.62 mm): compare with the datasheet package drawing.
+
 ## Design decisions and open risks
 
 - **Spec v0.4:** halves sized by the parts (logic 56 x 60, power 68 x 60 mm), unequal, two-sided placement, 3 mm outer corners, no board mounting holes. See `docs/PLACEMENT_NOTES.md`.

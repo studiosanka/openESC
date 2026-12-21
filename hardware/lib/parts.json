@@ -1,12 +1,12 @@
 {
- "dsPIC33EP64MC202-E_SP": {
-  "lcsc": "C647284",
-  "footprint": "OpenESC:SPDIP-28_L34.7-W7.2-P2.54-LS7.9-BL",
-  "lcsc_footprint": "OpenESC:SPDIP-28_L34.7-W7.2-P2.54-LS7.9-BL",
+ "ATMEGA328P-PU": {
+  "lcsc": "C33901",
+  "footprint": "Package_DIP:DIP-28_W7.62mm",
+  "lcsc_footprint": "OpenESC:DIP-28_L34.6-W7.3-P2.54-LS10.2-BL",
   "footprint_source": "LCSC/EasyEDA API",
-  "datasheet": "dsPIC33EP64MC202-E-SP_C647284.pdf",
-  "mpn": "dsPIC33EP64MC202-E/SP",
-  "manufacturer": "Microchip",
+  "datasheet": "ATMEGA328P-PU_C33901.pdf",
+  "mpn": "ATMEGA328P-PU",
+  "manufacturer": "MICROCHIP",
   "ref": "U"
  },
  "IR2110PBF": {
@@ -19,13 +19,13 @@
   "manufacturer": "Infineon",
   "ref": "U"
  },
- "IRFB3206PBF": {
-  "lcsc": "C2642",
+ "IRFB4110PBF": {
+  "lcsc": "C2650",
   "footprint": "Package_TO_SOT_THT:TO-220-3_Horizontal_TabDown",
   "lcsc_footprint": "OpenESC:TO-220-3_L10.0-W4.5-P2.54-L",
   "footprint_source": "LCSC/EasyEDA API",
-  "datasheet": "IRFB3206PBF_C2642.pdf",
-  "mpn": "IRFB3206PBF",
+  "datasheet": "IRFB4110PBF_C2650.pdf",
+  "mpn": "IRFB4110PBF",
   "manufacturer": "Infineon",
   "ref": "Q"
  },
@@ -36,18 +36,38 @@
   "footprint_source": "LCSC/EasyEDA API",
   "datasheet": "L7812CV_C105651.pdf",
   "mpn": "L7812CV",
-  "manufacturer": "STMicroelectronics",
+  "manufacturer": "ST",
   "ref": "U"
  },
- "LD1117V33": {
-  "lcsc": "C283467",
+ "L7805CV": {
+  "lcsc": "C111887",
   "footprint": "Package_TO_SOT_THT:TO-220-3_Horizontal_TabDown",
   "lcsc_footprint": "OpenESC:TO-220-3_L10.0-W4.5-P2.54-L",
   "footprint_source": "LCSC/EasyEDA API",
-  "datasheet": "LD1117V33_C283467.pdf",
-  "mpn": "LD1117V33",
-  "manufacturer": "STMicroelectronics",
+  "datasheet": "L7805CV_C111887.pdf",
+  "mpn": "L7805CV",
+  "manufacturer": "ST",
   "ref": "U"
+ },
+ "H1OEL89CSC-SUGYLC-16M": {
+  "lcsc": "C7500566",
+  "footprint": "OpenESC:HC-49S_L11.5-W4.7-P4.88",
+  "lcsc_footprint": "OpenESC:HC-49S_L11.5-W4.7-P4.88",
+  "footprint_source": "LCSC/EasyEDA API",
+  "datasheet": "H1OEL89CSC-SUGYLC-16M_C7500566.pdf",
+  "mpn": "H1OEL89CSC-SUGYLC-16M",
+  "manufacturer": "YXC",
+  "ref": "Y"
+ },
+ "CC1H220KA1EDCH4B1100": {
+  "lcsc": "C2832510",
+  "footprint": "OpenESC:CAP-TH_L5.8-W2.4-P2.54-D0.6",
+  "lcsc_footprint": "OpenESC:CAP-TH_L5.8-W2.4-P2.54-D0.6",
+  "footprint_source": "LCSC/EasyEDA API",
+  "datasheet": "CC1H220KA1EDCH4B1100_C2832510.pdf",
+  "mpn": "CC1H220KA1EDCH4B1100",
+  "manufacturer": "Dersonic",
+  "ref": "C"
  },
  "EKY-500ETD471MJ30S": {
   "lcsc": "C2972615",
@@ -59,24 +79,24 @@
   "manufacturer": "Nippon Chemi-Con",
   "ref": "C"
  },
- "CD1H106KC9IER2F100": {
-  "lcsc": "C2761740",
-  "footprint": "OpenESC:CAP-TH_L5.5-W3.8-P5.08-D0.5",
-  "lcsc_footprint": "OpenESC:CAP-TH_L5.5-W3.8-P5.08-D0.5",
+ "50YXF10MEFC5X11": {
+  "lcsc": "C88726",
+  "footprint": "OpenESC:CAP-TH_BD5.0-P2.00-D0.8-FD",
+  "lcsc_footprint": "OpenESC:CAP-TH_BD5.0-P2.00-D0.8-FD",
   "footprint_source": "LCSC/EasyEDA API",
-  "datasheet": "CD1H106KC9IER2F100_C2761740.pdf",
-  "mpn": "CD1H106KC9IER2F100",
-  "manufacturer": "Dersonic",
+  "datasheet": "50YXF10MEFC5X11_C88726.pdf",
+  "mpn": "50YXF10MEFC5X11",
+  "manufacturer": "Rubycon",
   "ref": "C"
  },
- "C322C104K5R5TA7301": {
-  "lcsc": "C600235",
-  "footprint": "OpenESC:CAP-TH_L5.84-W3.18-P5.08_C322C104K5R5TA7301",
-  "lcsc_footprint": "OpenESC:CAP-TH_L5.84-W3.18-P5.08_C322C104K5R5TA7301",
-  "footprint_source": "datasheet (not in EasyEDA API)",
-  "datasheet": "C322C104K5R5TA7301_C600235.pdf",
-  "mpn": "C322C104K5R5TA7301",
-  "manufacturer": "KEMET",
+ "178MU0013": {
+  "lcsc": "C5632437",
+  "footprint": "OpenESC:CAP-TH_L4.8-W2.4-P5.08-D0.6",
+  "lcsc_footprint": "OpenESC:CAP-TH_L4.8-W2.4-P5.08-D0.6",
+  "footprint_source": "LCSC/EasyEDA API",
+  "datasheet": "178MU0013_C5632437.pdf",
+  "mpn": "178MU0013",
+  "manufacturer": "KNSCHA",
   "ref": "C"
  },
  "UF4007": {
@@ -99,34 +119,24 @@
   "manufacturer": "RUILON",
   "ref": "D"
  },
- "XL-302SURD": {
-  "lcsc": "C2895470",
-  "footprint": "OpenESC:LED-TH_BD3.8-P2.54-RD_XL-302SURD",
-  "lcsc_footprint": "OpenESC:LED-TH_BD3.8-P2.54-RD_XL-302SURD",
+ "MF1-4W-10R": {
+  "lcsc": "C2903235",
+  "footprint": "OpenESC:RES-TH_BD2.7-L6.2-P10.20-D0.4",
+  "lcsc_footprint": "OpenESC:RES-TH_BD2.7-L6.2-P10.20-D0.4",
   "footprint_source": "LCSC/EasyEDA API",
-  "datasheet": "XL-302SURD_C2895470.pdf",
-  "mpn": "XL-302SURD",
-  "manufacturer": "XINGLIGHT",
-  "ref": "LED"
- },
- "MFR0W4F100JA50": {
-  "lcsc": "C57437",
-  "footprint": "OpenESC:RES-TH_BD2.2-L6.5-P10.50-D0.6",
-  "lcsc_footprint": "OpenESC:RES-TH_BD2.2-L6.5-P10.50-D0.6",
-  "footprint_source": "LCSC/EasyEDA API",
-  "datasheet": "MFR0W4F_series_C57435-C57436-C57437.pdf",
-  "mpn": "MFR0W4F100JA50",
-  "manufacturer": "UNI-ROYAL",
+  "datasheet": "MF1-4W-10-1--ST52_C2903235.pdf",
+  "mpn": "MF1/4W-10\u03a9\u00b11%-ST52",
+  "manufacturer": "VO",
   "ref": "R"
  },
- "MFR0W4F1002A50": {
-  "lcsc": "C57436",
-  "footprint": "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6",
-  "lcsc_footprint": "OpenESC:RES-TH_BD2.5-L6.5-P10.50-D0.6",
+ "MFR-25FTE52-10K": {
+  "lcsc": "C172967",
+  "footprint": "OpenESC:RES-TH_BD2.4-L6.3-P10.30-D0.6",
+  "lcsc_footprint": "OpenESC:RES-TH_BD2.4-L6.3-P10.30-D0.6",
   "footprint_source": "LCSC/EasyEDA API",
-  "datasheet": "MFR0W4F_series_C57435-C57436-C57437.pdf",
-  "mpn": "MFR0W4F1002A50",
-  "manufacturer": "UNI-ROYAL",
+  "datasheet": "MFR-25FTE52-10K_C172967.pdf",
+  "mpn": "MFR-25FTE52-10K",
+  "manufacturer": "YAGEO",
   "ref": "R"
  },
  "MFR0W4F1001A50": {
@@ -146,7 +156,7 @@
   "footprint_source": "LCSC/EasyEDA API",
   "datasheet": "SBH-M-R001F_C695946.pdf",
   "mpn": "SBH-M-R001F",
-  "manufacturer": "Shenzhen Yezhan Elec.",
+  "manufacturer": "yezhan",
   "ref": "RS"
  }
 }

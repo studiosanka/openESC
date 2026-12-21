@@ -28,32 +28,48 @@ PRETTY = LIB / "OpenESC.pretty"
 DS_REL = "${KIPRJMOD}/../../docs/datasheets/"
 TO220_FP = "Package_TO_SOT_THT:TO-220-3_Horizontal_TabDown"  # spec section 3.1 / 4.4
 
-# symbol name -> (lcsc, shape)
+# symbol name -> (lcsc, shape).  Design B (docs/OpenESC_B_handover.md, hardware/bom/OpenESC_B_draft_BOM_LCSC.csv)
 PARTS = {
-    "dsPIC33EP64MC202-E_SP": ("C647284", "mcu"),
+    "ATMEGA328P-PU": ("C33901", "avr"),
     "IR2110PBF": ("C2967", "ir2110"),
-    "IRFB3206PBF": ("C2642", "nmos"),
+    "IRFB4110PBF": ("C2650", "nmos"),
     "L7812CV": ("C105651", "reg7812"),
-    "LD1117V33": ("C283467", "ld1117"),
+    "L7805CV": ("C111887", "reg7812"),
+    "H1OEL89CSC-SUGYLC-16M": ("C7500566", "xtal"),
+    "CC1H220KA1EDCH4B1100": ("C2832510", "c"),
     "EKY-500ETD471MJ30S": ("C2972615", "cp"),
-    "CD1H106KC9IER2F100": ("C2761740", "c"),
-    "C322C104K5R5TA7301": ("C600235", "c"),
+    "50YXF10MEFC5X11": ("C88726", "cp"),
+    "178MU0013": ("C5632437", "c"),
     "UF4007": ("C54426167", "diode"),
     "P6KE33A": ("C10256", "tvs"),
-    "XL-302SURD": ("C2895470", "led"),
-    "MFR0W4F100JA50": ("C57437", "r"),
-    "MFR0W4F1002A50": ("C57436", "r"),
+    "MF1-4W-10R": ("C2903235", "r"),
+    "MFR-25FTE52-10K": ("C172967", "r"),
     "MFR0W4F1001A50": ("C57435", "r"),
     "SBH-M-R001F": ("C695946", "shunt"),
 }
-
-MCU_SHORT = {
-    1: "~{MCLR}", 2: "RA0/AN0/OA2OUT", 3: "RA1/AN1/C2IN1+", 4: "RB0/AN2/C2IN1-", 5: "RB1/AN3/OA1OUT",
-    6: "RB2/AN4/C1IN1+", 7: "RB3/AN5/C1IN1-", 8: "VSS", 9: "RA2/OSC1", 10: "RA3/OSC2", 11: "RB4/RP36/FLT32",
-    12: "RA4/RP20", 13: "VDD", 14: "RB5/PGED2", 15: "RB6/PGEC2", 16: "RB7/RP39", 17: "RB8/RP40",
-    18: "RB9/RP41", 19: "VSS", 20: "VCAP", 21: "RB10/PWM3H", 22: "RB11/PWM3L", 23: "RB12/PWM2H",
-    24: "RB13/PWM2L", 25: "RB14/PWM1H", 26: "RB15/PWM1L", 27: "AVSS", 28: "AVDD",
+# parts that are not in the EasyEDA API (no raw JSON): hand-written catalogue rows
+MANUAL_ROWS = {
+    "C2972615": {"Manufacturer": "Nippon Chemi-Con", "Manufacturer Part Number": "EKY-500ETD471MJ30S",
+                 "Description": "470uF 50V low-ESR aluminium electrolytic, 105C", "Package": "Radial D10xL30mm"},
 }
+
+AVR_SHORT = {
+    1: "~{RESET}/PC6", 2: "PD0/RXD", 3: "PD1/TXD", 4: "PD2/INT0", 5: "PD3/OC2B", 6: "PD4/XCK", 7: "VCC", 8: "GND",
+    9: "PB6/XTAL1", 10: "PB7/XTAL2", 11: "PD5/OC0B", 12: "PD6/OC0A", 13: "PD7/AIN1", 14: "PB0/ICP1",
+    15: "PB1/OC1A", 16: "PB2/OC1B", 17: "PB3/OC2A/MOSI", 18: "PB4/MISO", 19: "PB5/SCK", 20: "AVCC", 21: "AREF",
+    22: "GND", 23: "PC0/ADC0", 24: "PC1/ADC1", 25: "PC2/ADC2", 26: "PC3/ADC3", 27: "PC4/ADC4", 28: "PC5/ADC5",
+}
+
+
+def catalogue_row(lcsc):
+    """Manufacturer / MPN / description / package from the EasyEDA JSON (or MANUAL_ROWS)."""
+    if lcsc in MANUAL_ROWS:
+        return MANUAL_ROWS[lcsc]
+    d = load_raw(lcsc)
+    cp = d["dataStr"]["head"]["c_para"]
+    man = re.sub(r"[(（].*", "", cp.get("Manufacturer", "")).strip()
+    return {"Manufacturer": man, "Manufacturer Part Number": cp.get("Manufacturer Part", d["title"]),
+            "Description": d.get("description") or d["title"], "Package": cp.get("package", "")}
 
 
 def load_raw(lcsc):
@@ -143,6 +159,7 @@ def art_nmos(sym, g, d, s):
 
 
 def make_symbol(name, lcsc, shape, row, d, fp_name):
+    row = dict(row)
     ds = DS_FILES.get(lcsc, "")
     s = Sym(name, ref="U", value=name,
             footprint=fp_name, datasheet=(DS_REL + ds) if ds else "",
@@ -150,7 +167,7 @@ def make_symbol(name, lcsc, shape, row, d, fp_name):
             props={"LCSC": lcsc, "MPN": row["Manufacturer Part Number"], "Manufacturer": row["Manufacturer"],
                    "Package": row["Package"]})
     pins = dict(lcsc_pins(d)) if d else {}
-    if shape == "mcu":
+    if shape == "avr":
         s.ref = "U"
         names = {int(n): nm for n, nm in pins.items()}
         typ = {}
@@ -158,15 +175,24 @@ def make_symbol(name, lcsc, shape, row, d, fp_name):
             t = "bidirectional"
             if n == 1:
                 t = "input"
-            elif n in (8, 13, 19, 27, 28):
+            elif n in (7, 20):
                 t = "power_in"
-            elif n == 20:
+            elif n in (8, 22):
+                t = "power_in"
+            elif n == 21:
                 t = "passive"
             typ[n] = t
-        left = [(typ[n], str(n), MCU_SHORT[n]) for n in range(1, 15)]
-        right = [(typ[n], str(n), MCU_SHORT[n]) for n in range(28, 14, -1)]
-        box(s, left, right, width=38.1)
+        left = [(typ[n], str(n), AVR_SHORT[n]) for n in range(1, 15)]
+        right = [(typ[n], str(n), AVR_SHORT[n]) for n in range(28, 14, -1)]
+        box(s, left, right, width=30.48)
         s.props["PinFunctions"] = " ; ".join("%d=%s" % (n, names.get(n, "")) for n in range(1, 29))
+    elif shape == "xtal":
+        s.ref = "Y"
+        s.rect(-1.016, 2.54, 1.016, -2.54, fill="none")
+        s.poly([(-2.54, 2.54), (-2.54, -2.54)], width=0.254)
+        s.poly([(2.54, 2.54), (2.54, -2.54)], width=0.254)
+        s.pin("passive", "1", "1", -5.08, 0, 0, 2.54)
+        s.pin("passive", "2", "2", 5.08, 0, 180, 2.54)
     elif shape == "ir2110":
         T = {"LO": "output", "COM": "power_in", "VCC": "power_in", "NC": "no_connect", "VS": "passive", "VB": "passive",
              "HO": "output", "VDD": "power_in", "HIN": "input", "SD": "input", "LIN": "input", "VSS": "power_in"}
@@ -177,13 +203,9 @@ def make_symbol(name, lcsc, shape, row, d, fp_name):
         s.ref = "Q"
         art_nmos(s, "1", "2", "3")
         assert pins == {"1": "G", "2": "D", "3": "S"}, pins
-    elif shape in ("reg7812", "ld1117"):
-        if shape == "reg7812":
-            assert pins == {"1": "INPUT", "2": "GND", "3": "OUTPUT"}, pins
-            box(s, [("power_in", "1", "IN")], [("power_out", "3", "OUT")], bottom=[("power_in", "2", "GND")], width=10.16)
-        else:
-            assert pins == {"1": "GND", "2": "VOUT", "3": "VIN"}, pins
-            box(s, [("power_in", "3", "IN")], [("power_out", "2", "OUT")], bottom=[("power_in", "1", "GND")], width=10.16)
+    elif shape == "reg7812":
+        assert {k: v[:2] for k, v in pins.items()} == {"1": "IN", "2": "GN", "3": "OU"}, pins   # INPUT/IN, GND, OUTPUT/OUT
+        box(s, [("power_in", "1", "IN")], [("power_out", "3", "OUT")], bottom=[("power_in", "2", "GND")], width=10.16)
         s.ref = "U"
     elif shape == "r":
         s.ref = "R"
@@ -255,6 +277,13 @@ def misc_symbols():
             s.pin("passive", i + 1, "Pin_%d" % (i + 1), -5.08, y0 - i * 2.54, 0, 3.81)
         out.append(s)
 
+    s = Sym("LM358P", ref="U", value="LM358P", footprint="Package_DIP:DIP-8_W7.62mm",
+            desc="Dual op-amp, DIP-8 (LCSC code not identified yet: LCSC search is blocked, check before ordering)",
+            props={"LCSC": "TBD", "MPN": "LM358P"})
+    box(s, [("input", "3", "+A"), ("input", "2", "-A"), ("input", "5", "+B"), ("input", "6", "-B")],
+        [("output", "1", "OUT_A"), ("output", "7", "OUT_B")], bottom=[("power_in", "4", "GND")], top=[("power_in", "8", "V+")], width=10.16)
+    out.append(s)
+
     s = Sym("PWR_FLAG", ref="#FLG", value="PWR_FLAG", desc="Power flag (marks a net as driven)", power=True,
             in_bom=False, on_board=False)
     s.poly([(0, 0), (0, 1.27), (1.27, 1.905), (0, 2.54), (-1.27, 1.905), (0, 1.27)])
@@ -292,9 +321,6 @@ ALL_SYMS = {}
 
 def main():
     PRETTY.mkdir(parents=True, exist_ok=True)
-    with open(ROOT / "hardware" / "bom" / "ESC_BOM_LCSC.csv", newline="", encoding="utf-8") as fh:
-        bom = {r["LCSC Part Number"]: r for r in csv.DictReader(fh)}
-
     global DS_FILES
     DS_FILES = {}
     for p in (ROOT / "docs" / "datasheets").glob("*.pdf"):
@@ -305,7 +331,7 @@ def main():
     syms = []
     fp_written = {}
     for name, (lcsc, shape) in PARTS.items():
-        row = bom[lcsc]
+        row = catalogue_row(lcsc)
         d = load_raw(lcsc)
         fp_name = ""
         if d:
@@ -322,15 +348,15 @@ def main():
                 t = "CAP-TH_D10.0-P5.00_EKY-500ETD471MJ30S"
                 f = fp_radial(t, 5.0, body_d=10.0, drill=0.9, pad=1.8,
                               descr="Nippon Chemi-Con EKY-500ETD471MJ30S radial 10 mm dia, 5.0 mm pitch, 0.6 mm leads. Pin 1 = +. Verify vs datasheet")
-            elif lcsc == "C600235":  # KEMET C322C104K5R5TA, 5.08 mm lead spacing
-                t = "CAP-TH_L5.84-W3.18-P5.08_C322C104K5R5TA7301"
-                f = fp_radial(t, 5.08, body_w=5.84, body_h=3.18 + 2.0, drill=0.8, pad=1.6,
-                              descr="KEMET C322C104K5R5TA7301 radial, 5.08 mm lead spacing; body outline = datasheet max L (C32x table). Verify vs datasheet")
             else:
                 raise SystemExit("no footprint rule for " + lcsc)
             (PRETTY / (t + ".kicad_mod")).write_text(f.render(), encoding="utf-8")
             fp_name = "OpenESC:" + t
-        use_fp = TO220_FP if shape in ("nmos", "reg7812", "ld1117") else fp_name
+        use_fp = TO220_FP if shape in ("nmos", "reg7812") else fp_name
+        if shape == "avr":
+            # The EasyEDA DIP-28 footprint has 8.0 mm row spacing; the datasheet package 28P3 is 0.300 in = 7.62 mm,
+            # so use the standard KiCad DIP-28 footprint (and its 3D model) instead.
+            use_fp = "Package_DIP:DIP-28_W7.62mm"
         s = make_symbol(name, lcsc, shape, row, d, use_fp)
         syms.append(s)
         catalogue[name] = {"lcsc": lcsc, "footprint": use_fp, "lcsc_footprint": fp_name, "footprint_source": source,
@@ -341,6 +367,12 @@ def main():
     (LIB / "OpenESC_LCSC.kicad_sym").write_text(sym_lib(syms), encoding="utf-8")
 
     (PRETTY / "WirePad_14AWG_Drill2.2_Pad4.5.kicad_mod").write_text(fp_wirepad().render(), encoding="utf-8")
+    keep = {t + ".kicad_mod" for t in fp_written} | {"WirePad_14AWG_Drill2.2_Pad4.5.kicad_mod"}
+    keep |= {c["footprint"].split(":")[1] + ".kicad_mod" for c in catalogue.values() if c["footprint"].startswith("OpenESC:")}
+    keep |= {c["lcsc_footprint"].split(":")[1] + ".kicad_mod" for c in catalogue.values() if c["lcsc_footprint"].startswith("OpenESC:")}
+    for old in PRETTY.glob("*.kicad_mod"):
+        if old.name not in keep:
+            old.unlink()   # footprint of a part that is no longer in the design (regenerated library)
     misc = misc_symbols()
     ALL_SYMS.update({sy.name: ("OpenESC_Misc", sy) for sy in misc})
     (LIB / "OpenESC_Misc.kicad_sym").write_text(sym_lib(misc), encoding="utf-8")

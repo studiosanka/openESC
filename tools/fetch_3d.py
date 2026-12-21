@@ -55,7 +55,10 @@ def main():
     CACHE.mkdir(parents=True, exist_ok=True)
     SHAPES.mkdir(parents=True, exist_ok=True)
     n = 0
+    in_design = {v["lcsc"] for v in json.loads((ROOT / "hardware" / "lib" / "parts.json").read_text(encoding="utf-8")).values()}
     for f in sorted(RAW.glob("*.json")):
+        if f.stem not in in_design:
+            continue
         d = json.loads(f.read_text(encoding="utf-8"))["result"]["packageDetail"]["dataStr"]
         pkg = d["head"]["c_para"]["package"]
         node = next((l for l in d["shape"] if l.startswith("SVGNODE")), None)

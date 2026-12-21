@@ -21,7 +21,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BOM = ROOT / "hardware" / "bom" / "ESC_BOM_LCSC.csv"
+BOM = ROOT / "hardware" / "bom" / "OpenESC_B_draft_BOM_LCSC.csv"   # handover draft BOM (design B); the old ESC_BOM_LCSC.csv uses other column names
 RAW = ROOT / "hardware" / "lib" / "lcsc_raw"
 DS = ROOT / "docs" / "datasheets"
 UA = {"User-Agent": "Mozilla/5.0 (OpenESC library fetcher)"}
@@ -37,11 +37,21 @@ def get(url, referer=None, timeout=60):
 def main():
     RAW.mkdir(parents=True, exist_ok=True)
     DS.mkdir(parents=True, exist_ok=True)
-    with open(BOM, newline="", encoding="utf-8") as f:
+    with open(BOM, newline="", encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
+    seen = set()
     for row in rows:
-        c = row["LCSC Part Number"].strip()
-        mpn = re.sub(r"[^A-Za-z0-9.+-]+", "-", row["Manufacturer Part Number"].strip())
+        c = (row.get("LCSC Part Number") or row.get("LCSC Part #") or "").strip()
+        if not re.fullmatch(r"C\d+", c) or c in seen:
+            continue
+        seen.add(c)
+        if "Manufacturer Part Number" in row:
+            mpn = re.sub(r"[^A-Za-z0-9.+-]+", "-", row["Manufacturer Part Number"].strip())
+        else:   # design-B BOM has no MPN column: use the LCSC model name
+            try:
+                mpn = re.sub(r"[^A-Za-z0-9.+-]+", "-", json.loads(get("https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=" + c))["result"]["productModel"])
+            except Exception:  # noqa: BLE001
+                mpn = c
         # 1. EasyEDA component data
         try:
             j = json.loads(get("https://easyeda.com/api/products/%s/components?version=6.5.51" % c))

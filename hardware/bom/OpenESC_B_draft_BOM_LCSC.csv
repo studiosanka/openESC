@@ -1,0 +1,31 @@
+﻿LCSC Part #,"Quantity (5 boards, 30 A)","Quantity (5 boards, 50 A)",Designator,Comment,Package,Fit at 30 A (per board),Fit at 50 A (per board),MOQ multiple,"Unit price USD (at order qty, 5 boards, 50 A)",LCSC stock (2026-12-21),Change vs card BOM,Notes
+C33901,5,5,U201,"ATmega328P-PU 8-bit AVR, 20 MHz",DIP-28 (300 mil),1,1,1,2.4932,0,CHANGED (was dsPIC33EP64MC202-E/SP),Runs at 16 MHz from 5 V (needs 4.5 V or more). No hardware dead-time or fault pin: protection is the comparator on the IR2110 SD pins. LCSC stock was 0 on 2026-12-21; Microchip lists about US$2.10
+C2967,15,15,"U202,U203,U204","IR2110PBF gate driver 500 V, 2 A",DIP-14,3,3,1,2.1701,2980,same,Cheapest through-hole driver found. At 50 A each driver drives two paralleled gates: check peak gate current against the 2 A rating. Check lifecycle (NRND on DigiKey)
+C2650,30,60,Q101-Q106,"IRFB4110PBF N-MOSFET 100 V, 4.5 mOhm",TO-220,6,6,1,0.6720,11978,CHANGED (was IRFB3206PBF),Populated at 30 A and 50 A. IRFB3206PBF is marked Last Time Buy on DigiKey. Check lifecycle
+C2650,,,Q107-Q112 (paralleled),"IRFB4110PBF N-MOSFET, 50 A option",TO-220,DNP,6,1,0.6720,11978,NEW footprints (DNP at 30 A),Fit only for the 50 A build. Each needs its own gate resistor. Keep the layout symmetrical for current sharing
+C105651,5,5,U205,L7812CV 12 V regulator,TO-220,1,1,5,0.2084,5075,same,Gate drive rail
+C111887,5,5,U206,L7805CV 5 V regulator,TO-220,1,1,5,0.3388,147765,"CHANGED (was LD1117V33, 3.3 V)",The AVR needs 5 V at 16 MHz. Back-EMF dividers must be redesigned for a 5 V ADC
+C7500566,5,5,Y201,"16 MHz crystal, HC-49S, 20 pF",HC-49S,1,1,5,0.0871,1450,NEW,MCU clock. Check the load capacitance against the datasheet
+C2832510,50,50,"C220,C221","22 pF 50 V C0G ceramic, radial",P=2.54 mm,2,2,50,0.0167,14200,NEW,Crystal load capacitors. Value depends on the crystal datasheet and board capacitance
+C2972615,10,10,"C1,C2","470 uF 50 V low-ESR electrolytic, 105C (EKY-500ETD471MJ30S)",Radial D10xL30,2,2,5,0.3548,560,"RESTORED (in the older ESC_BOM_LCSC.csv, missing from the card BOM)",Bridge bulk capacitors. 50 A likely needs more: size from the ripple current (not added to this BOM)
+C88726,60,60,"C103-C105,C201-C206,C213-C215","10 uF 50 V aluminium electrolytic, 105C (Rubycon 50YXF)",Radial D5xL11,12,12,10,0.0497,179010,CHANGED (was 13 x 10 uF X5R ceramic at about US$0.32 each),"Bootstrap, IR2110 VCC and regulator capacitors. Confirm ESR and bootstrap sizing"
+C5632437,50,50,"C207-C212,C217-C219","100 nF 50 V X7R ceramic, radial",P=5.08 mm,9,9,50,0.0221,27250,CHANGED (C600235 had 0 stock),"Decoupling. Count carried over from the dsPIC design: recount for the AVR (VCC, AVCC, AREF)"
+C54426167,60,80,"D101-D106,D201-D203",UF4007 ultrafast rectifier,DO-41,9,9,20,0.0239,3640,same,Gate turn-off diodes (6) and bootstrap diodes (3)
+C54426167,,,D110-D115 (50 A option),UF4007 gate turn-off diodes for Q107-Q112,DO-41,DNP,6,20,0.0239,3640,NEW (DNP at 30 A),One per paralleled gate
+C10256,5,5,D107,P6KE33A TVS 33 V,DO-15,1,1,5,0.0992,1640,same,Input clamp
+C2903235,100,100,R101-R106,10 Ohm 1/4 W 1% metal film,Axial,6,6,100,0.0081,9900,CHANGED (C57437 had 0 stock),"Gate resistors. At 50 A, 10 Ohm into two gates may exceed the IR2110 2 A peak: value probably goes up"
+C2903235,,,R130-R135 (50 A option),"10 Ohm 1/4 W 1% metal film, gates of Q107-Q112",Axial,DNP,6,100,0.0081,9900,NEW (DNP at 30 A),One per paralleled gate. Never share a gate resistor between FETs
+C172967,100,100,"R107-R117,R201-R209",10 kOhm 1/4 W 1% metal film (Yageo),Axial,13,13,50,0.0170,46900,CHANGED (C57436 had 0 stock),"Pull-downs, reset pull-up, back-EMF dividers"
+C57435,50,50,"R114,R116,R118,R203,R205,R208",1 kOhm 1/4 W 1% metal film,Axial,6,6,50,0.0142,99950,same,Back-EMF dividers and series resistors
+C695946,5,5,RS101,"1 mOhm 3 W current shunt, through-hole",THT,1,1,1,0.4323,58,same,"At 50 A this shunt dissipates about 2.5 W (83% of its rating): needs a different shunt or a redesign, see TBD lines. Low stock (58)"
+TBD,,,RS (50 A option),Higher-power shunt or second shunt in parallel for 50 A,TBD,,,,,,NOT PRICED,"Not priced. 1 mOhm at 50 A = 2.5 W. Paralleling halves the sense voltage (25 mV), smaller than the +-30 mV op-amp offset: the sensing and the trip level must be redesigned"
+TBD,,,"J1,J2","Battery input and motor output (XT60 at 30 A, XT90 or soldered 8-10 AWG pads at 50 A; not a 5.08 mm screw terminal)",TBD,,,,,,NOT PRICED,Not in the schematic export. Estimate US$1 to 2 per board
+TBD,,,J201,"Servo-PWM signal header, 1x3, 2.54 mm",TBD,,,,,,NOT PRICED,Not in the schematic export
+TBD,,,J203,"ICSP header, 1x6, 2.54 mm",TBD,,,,,,NOT PRICED,"Listed as ""pads"" in the card BOM"
+TBD,,,LED1,Status LED 3 mm + 1 kOhm,TBD,,,,,,NOT PRICED,"In the older ESC_BOM_LCSC.csv, not in the card BOM"
+TBD,,,-,"DIP-28 and DIP-14 sockets (optional, for the repair story)",TBD,,,,,,NOT PRICED,Not priced
+TBD,,,-,Aluminium cooling plate / heatsink,TBD,,,,,,NOT PRICED,Not on LCSC. Not priced. Sizing depends on the thermal simulation
+
+"TOTAL USD, priced lines only (excl. PCB, connectors, LED, sockets, heatsink)",,,,,,,,,,,,
+30 A build,,,1 board: US$27.74,5 boards: US$90.24 (US$18.05 per board),20 boards: US$288.16 (US$14.41 per board),,,,,,,
+50 A build,,,1 board: US$32.32,5 boards: US$104.77 (US$20.95 per board),20 boards: US$361.35 (US$18.07 per board),,,,,,,

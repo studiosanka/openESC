@@ -39,102 +39,148 @@ def main(path):
         elif got.lstrip("/") != net:
             bad.append("%s.%s: on %s, expected %s" % (ref, pin, got, net))
 
-    # 3.1 FETs: pins 1=G 2=D 3=S
-    fets = {101: ("G_AH", "VBAT", "PHASE_A"), 102: ("G_AL", "PHASE_A", "PGND"), 103: ("G_BH", "VBAT", "PHASE_B"),
-            104: ("G_BL", "PHASE_B", "PGND"), 105: ("G_CH", "VBAT", "PHASE_C"), 106: ("G_CL", "PHASE_C", "PGND")}
-    for n, (g, d, s) in fets.items():
-        expect("Q%d" % n, 1, g)
-        expect("Q%d" % n, 2, d)
-        expect("Q%d" % n, 3, s)
-    # 3.2 gate network. Diode: pin 1 = cathode (driver side), pin 2 = anode (gate side) per LCSC UF4007 symbol
-    gates = [("HO_A", "G_AH"), ("LO_A", "G_AL"), ("HO_B", "G_BH"), ("LO_B", "G_BL"), ("HO_C", "G_CH"), ("LO_C", "G_CL")]
-    pd = [("G_AH", "PHASE_A"), ("G_AL", "PGND"), ("G_BH", "PHASE_B"), ("G_BL", "PGND"), ("G_CH", "PHASE_C"), ("G_CL", "PGND")]
-    for i, (drv, gate) in enumerate(gates):
-        expect("R%d" % (101 + i), 1, drv)
-        expect("R%d" % (101 + i), 2, gate)
-        expect("D%d" % (101 + i), 1, drv)    # cathode at driver side
-        expect("D%d" % (101 + i), 2, gate)   # anode at gate side
-        expect("R%d" % (107 + i), 1, pd[i][0])
-        expect("R%d" % (107 + i), 2, pd[i][1])
-    # 3.3
-    for c in ("C103", "C104", "C105"):
+    # --- power stage. FET pins 1=G 2=D 3=S. Q101-Q106 = 30 A set, Q107-Q112 = 50 A option (same nets, own gate network)
+    phases = "ABC"
+    for opt in (0, 1):
+        for i, ph in enumerate(phases):
+            for hi in (True, False):
+                n = 101 + 2 * i + (0 if hi else 1) + 6 * opt
+                gate = "G_%s%s%s" % (ph, "H" if hi else "L", "2" if opt else "")
+                expect("Q%d" % n, 1, gate)
+                expect("Q%d" % n, 2, "VBAT" if hi else "PHASE_" + ph)
+                expect("Q%d" % n, 3, ("PHASE_" + ph) if hi else "PGND")
+                drv = ("HO_" if hi else "LO_") + ph
+                rg = (101 + 2 * i + (0 if hi else 1)) if not opt else (130 + 2 * i + (0 if hi else 1))
+                dd = (101 + 2 * i + (0 if hi else 1)) if not opt else (110 + 2 * i + (0 if hi else 1))
+                expect("R%d" % rg, 1, drv)
+                expect("R%d" % rg, 2, gate)
+                expect("D%d" % dd, 1, drv)      # UF4007 pin 1 = cathode, at the driver side
+                expect("D%d" % dd, 2, gate)     # pin 2 = anode, at the gate side
+                if not opt:
+                    rp = 107 + 2 * i + (0 if hi else 1)
+                    expect("R%d" % rp, 1, gate)
+                    expect("R%d" % rp, 2, ("PHASE_" + ph) if hi else "PGND")
+                # tab bolt follows the tab net (drain)
+                expect("H%d" % n, 1, "VBAT" if hi else "PHASE_" + ph)
+    for i, ph in enumerate(phases):      # back-EMF dividers 10k / 1k
+        expect("R%d" % (113 + 2 * i), 1, "PHASE_" + ph)
+        expect("R%d" % (113 + 2 * i), 2, "BEMF_" + ph)
+        expect("R%d" % (114 + 2 * i), 1, "BEMF_" + ph)
+        expect("R%d" % (114 + 2 * i), 2, "GND")
+        expect("TP%d" % (4 + i), 1, "PHASE_" + ph)
+    # --- DC bus: electrolytic pin 1 = +
+    for c in ("C101", "C102", "C103", "C104", "C105"):
         expect(c, 1, "VBAT")
         expect(c, 2, "PGND")
-    expect("D107", 2, "VBAT")   # K (LCSC P6KE33A: pin 1 = A, pin 2 = K)
-    expect("D107", 1, "GND")    # A
-    for p in (1, 3):
-        expect("RS101", p, "PGND")
-    for p in (2, 4):
-        expect("RS101", p, "GND")
+    expect("D107", 2, "VBAT")   # P6KE33A: pin 1 = A, pin 2 = K
+    expect("D107", 1, "GND")
+    for p_, n_ in {1: "PGND", 3: "PGND", 2: "GND", 4: "GND"}.items():
+        expect("RS101", p_, n_)
     expect("NT101", 1, "PGND")
     expect("NT101", 2, "ISENSE_P")
     expect("NT102", 1, "GND")
     expect("NT102", 2, "ISENSE_N")
-    # 3.4 BEMF
-    for ph, (rt, rb) in zip("ABC", ((113, 114), (115, 116), (117, 118))):
-        expect("R%d" % rt, 1, "PHASE_" + ph)
-        expect("R%d" % rt, 2, "BEMF_" + ph)
-        expect("R%d" % rb, 1, "BEMF_" + ph)
-        expect("R%d" % rb, 2, "GND")
-    # 4.1 MCU
-    mcu = {1: "MCLR", 8: "GND", 13: "+3V3", 19: "GND", 20: "VCAP", 27: "GND", 28: "+3V3",
-           25: "AH_IN", 26: "AL_IN", 23: "BH_IN", 24: "BL_IN", 21: "CH_IN", 22: "CL_IN",
-           5: "BEMF_A", 6: "BEMF_B", 7: "BEMF_C", 3: "ISNS_F", 4: "OA_FB", 2: "OA_OUT",
-           11: "SIG_MCU", 12: "TLM", 9: "DRV_SD", 14: "PGED", 15: "PGEC"}
-    for p, n in mcu.items():
-        expect("U201", p, n)
-    # 4.2 drivers
-    for i, ph in enumerate("ABC"):
+    for ref, net in (("P101", "VBAT"), ("P102", "GND"), ("P103", "PHASE_A"), ("P104", "PHASE_B"), ("P105", "PHASE_C")):
+        expect(ref, 1, net)
+    # --- MCU ATmega328P-PU (docs/PIN_ASSIGNMENT.md)
+    mcu = {1: "RESET", 3: "TLM", 4: "SIG_MCU", 5: "CL_IN", 6: "SD_MCU", 7: "+5V", 8: "GND", 9: "XTAL1", 10: "XTAL2",
+           11: "AL_IN", 12: "AH_IN", 13: "TRIP", 15: "BH_IN", 16: "BL_IN", 17: "CH_IN", 18: "MISO", 19: "SCK", 20: "AVCC",
+           21: "AREF", 22: "GND", 23: "BEMF_A", 24: "BEMF_B", 25: "BEMF_C", 26: "OA_OUT"}
+    for p_, n_ in mcu.items():
+        expect("U201", p_, n_)
+    for p_ in (2, 14, 27, 28):          # unused pins: must be unconnected
+        got = pin2net.get(("U201", str(p_)))
+        if got is not None and not got.lstrip("/").startswith("unconnected"):
+            bad.append("U201.%d should be unconnected, is on %s" % (p_, got))
+    expect("R201", 1, "RESET")
+    expect("R201", 2, "+5V")
+    expect("Y201", 1, "XTAL1")
+    expect("Y201", 2, "XTAL2")
+    expect("C220", 1, "XTAL1")
+    expect("C220", 2, "GND")
+    expect("C221", 1, "XTAL2")
+    expect("C221", 2, "GND")
+    expect("C217", 1, "+5V")
+    expect("C217", 2, "GND")
+    expect("C218", 1, "AVCC")
+    expect("C218", 2, "GND")
+    expect("R218", 1, "+5V")      # AVCC through a 10 R / 100 nF low-pass (ATmega datasheet 1.1.7)
+    expect("R218", 2, "AVCC")
+    expect("C219", 1, "AREF")
+    expect("C219", 2, "GND")
+    expect("R208", 1, "SIG_IN")
+    expect("R208", 2, "SIG_MCU")
+    expect("R209", 1, "SIG_MCU")
+    expect("R209", 2, "GND")
+    for ref, net in (("P201", "SIG_IN"), ("P202", "GND"), ("P203", "TLM")):
+        expect(ref, 1, net)
+    # ICSP 1x6: MISO, +5V, SCK, MOSI (= CH_IN), RESET, GND
+    for p_, n_ in {1: "MISO", 2: "+5V", 3: "SCK", 4: "CH_IN", 5: "RESET", 6: "GND"}.items():
+        expect("J203", p_, n_)
+    # --- IR2110 drivers: 1 LO, 2 COM, 3 VCC, 5 VS, 6 VB, 7 HO, 9 VDD, 10 HIN, 11 SD, 12 LIN, 13 VSS
+    for i, ph in enumerate(phases):
         u = "U%d" % (202 + i)
-        for p, n in {1: "LO_" + ph, 2: "GND", 3: "+12V", 5: "PHASE_" + ph, 6: "VB_" + ph, 7: "HO_" + ph, 9: "+3V3",
-                     10: ph + "H_IN", 11: "DRV_SD", 12: ph + "L_IN", 13: "GND"}.items():
-            expect(u, p, n)
-        # 4.3
-        expect("D%d" % (201 + i), 2, "+12V")     # anode (LCSC pin 2 = A)
-        expect("D%d" % (201 + i), 1, "VB_" + ph)  # cathode
+        for p_, n_ in {1: "LO_" + ph, 2: "GND", 3: "+12V", 5: "PHASE_" + ph, 7: "HO_" + ph, 9: "+5V",
+                       10: ph + "H_IN", 11: "DRV_SD", 12: ph + "L_IN", 13: "GND"}.items():
+            expect(u, p_, n_)
+        got = pin2net.get((u, "6"))
+        if got is None or not got.lstrip("/").startswith("VB_"):
+            bad.append("%s.6 (VB) should be on VB_%s, is on %s" % (u, ph, got))
+        # bootstrap: C pin 1 (+) at VB, pin 2 at VS; diode UF4007 anode (pin 2) on +12V, cathode (pin 1) at VB
         expect("C%d" % (201 + i), 1, "VB_" + ph)
         expect("C%d" % (201 + i), 2, "PHASE_" + ph)
+        expect("D%d" % (201 + i), 1, "VB_" + ph)
+        expect("D%d" % (201 + i), 2, "+12V")
         expect("C%d" % (204 + i), 1, "+12V")
+        expect("C%d" % (204 + i), 2, "GND")
         expect("C%d" % (207 + i), 1, "+12V")
-        expect("C%d" % (210 + i), 1, "+3V3")
-    expect("R202", 1, "DRV_SD")
-    expect("R202", 2, "+3V3")
-    # 4.4 supplies: L7812 1=IN 2=GND 3=OUT ; LD1117 1=GND 2=OUT 3=IN
-    for p, n in {1: "VBAT", 2: "GND", 3: "+12V"}.items():
-        expect("U205", p, n)
-    for p, n in {1: "GND", 2: "+3V3", 3: "+12V"}.items():
-        expect("U206", p, n)
-    expect("C216", 1, "VCAP")
-    # 4.5
-    pairs = {"R203": ("ISENSE_P", "ISNS_F"), "C219": ("ISNS_F", "ISENSE_N"), "R204": ("OA_OUT", "OA_FB"),
-             "R205": ("OA_FB", "ISENSE_N"), "R208": ("SIG_IN", "SIG_MCU"), "R209": ("SIG_MCU", "GND"),
-             "R201": ("MCLR", "+3V3")}
-    for r, (a, b) in pairs.items():
-        expect(r, 1, a)
-        expect(r, 2, b)
-    # J203
-    for p, n in {1: "MCLR", 2: "+3V3", 3: "GND", 4: "PGED", 5: "PGEC"}.items():
-        expect("J203", p, n)
-    # stack-build headers (always on the schematic; Build=Stack, not fitted in the card build)
-    if True:
-        gate = ["GND", "LO_A", "PHASE_A", "HO_A", "GND", "LO_B", "PHASE_B", "HO_B", "GND", "LO_C", "PHASE_C", "HO_C"]
-        sense = ["VBAT", "VBAT", "GND", "GND", "BEMF_A", "BEMF_B", "BEMF_C", None, "GND", "ISENSE_P", "ISENSE_N", None]
-        for j, lst in (("J101", gate), ("J201", gate), ("J102", sense), ("J202", sense)):
-            for i, n in enumerate(lst):
-                if n is None:  # reserved pin: must be unconnected
-                    got = pin2net.get((j, str(i + 1)))
-                    if got is not None and not got.lstrip("/").startswith("unconnected"):
-                        bad.append("%s.%d should be unconnected, is on %s" % (j, i + 1, got))
-                else:
-                    expect(j, i + 1, n)
-    # removed in spec v0.2 (option A): none of these may exist
-    for gone in ("R119", "R120", "R121", "R206", "R207", "R211", "RT101", "TP8", "C101", "C102", "R210", "LED201"):
+        expect("C%d" % (207 + i), 2, "GND")
+        expect("C%d" % (210 + i), 1, "+5V")
+        expect("C%d" % (210 + i), 2, "GND")
+        expect("R%d" % (212 + 2 * i), 1, ph + "H_IN")      # HIN pull-down
+        expect("R%d" % (212 + 2 * i), 2, "GND")
+        expect("R%d" % (213 + 2 * i), 1, ph + "L_IN")      # LIN pull-down
+        expect("R%d" % (213 + 2 * i), 2, "GND")
+    # --- supplies: 7812 and 7805 pins 1 IN, 2 GND, 3 OUT
+    for p_, n_ in {1: "VBAT", 2: "GND", 3: "+12V"}.items():
+        expect("U205", p_, n_)
+    for p_, n_ in {1: "+12V", 2: "GND", 3: "+5V"}.items():
+        expect("U206", p_, n_)
+    for ref, net in (("C213", "VBAT"), ("C214", "+12V"), ("C215", "+5V")):
+        expect(ref, 1, net)
+        expect(ref, 2, "GND")
+    # --- shunt amplifier + trip + SD logic. LM358P: 1 OUTA 2 -A 3 +A 4 GND 5 +B 6 -B 7 OUTB 8 V+
+    for p_, n_ in {1: "OA_OUT", 2: "OA_FB", 3: "ISNS_F", 4: "GND", 5: "OA_OUT", 6: "TRIP_REF", 7: "TRIP", 8: "+5V"}.items():
+        expect("U207", p_, n_)
+    pairs = {"R203": ("ISENSE_P", "ISNS_F"), "C222": ("ISNS_F", "ISENSE_N"), "R204": ("OA_OUT", "OA_FB"),
+             "R205": ("OA_FB", "ISENSE_N"), "R206": ("+5V", "TRIP_REF"), "R207": ("TRIP_REF", "GND"),
+             "R210": ("+5V", "TRIP"), "C223": ("+5V", "GND"), "R202": ("DRV_SD", "GND"), "R211": ("+5V", "SD_MCU"),
+             "D116": ("DRV_SD", "TRIP"), "D117": ("DRV_SD", "SD_MCU")}   # UF4007: pin 1 = cathode, pin 2 = anode
+    for r, (a_, b_) in pairs.items():
+        expect(r, 1, a_)
+        expect(r, 2, b_)
+    # --- stack-build headers (Build=Stack)
+    gate = ["GND", "LO_A", "PHASE_A", "HO_A", "GND", "LO_B", "PHASE_B", "HO_B", "GND", "LO_C", "PHASE_C", "HO_C"]
+    sense = ["VBAT", "VBAT", "GND", "GND", "BEMF_A", "BEMF_B", "BEMF_C", None, "GND", "ISENSE_P", "ISENSE_N", None]
+    for j, lst in (("J101", gate), ("J201", gate), ("J102", sense), ("J202", sense)):
+        for i, n in enumerate(lst):
+            if n is None:  # reserved pin: must be unconnected
+                got = pin2net.get((j, str(i + 1)))
+                if got is not None and not got.lstrip("/").startswith("unconnected"):
+                    bad.append("%s.%d should be unconnected, is on %s" % (j, i + 1, got))
+            else:
+                expect(j, i + 1, n)
+    # --- parts that must no longer exist (design B), and nets that must not exist
+    for gone in ("LED201", "R209A", "C216"):
         if gone in comps:
-            bad.append("%s should have been removed (spec v0.2)" % gone)
-    for gone in ("BEMF_N", "VBAT_SNS", "TEMP"):
-        if gone in nets:
-            bad.append("net %s should not exist (spec v0.2)" % gone)
-    # BOM counts (spec section 10)
+            bad.append("%s should not exist in design B" % gone)
+    for net in ("+3V3", "VCAP", "MCLR", "PGED", "PGEC", "LED_DRV"):
+        if net in nets:
+            bad.append("net %s is a dsPIC-era net and should not exist (design B)" % net)
+    # --- build fields: expected counts
+    expect_n = {"FETs": sum(1 for c in comps if re.fullmatch(r"Q1\d\d", c))}
+    if expect_n["FETs"] != 12:
+        bad.append("expected 12 FET footprints, found %d" % expect_n["FETs"])
     cnt = {}
     for r, v in comps.items():
         cnt.setdefault(v, 0)
